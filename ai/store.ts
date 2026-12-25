@@ -1,5 +1,5 @@
 import { ai } from '../config/ai.js';
-import type { Lang, PlaceId, WrittenCard } from '../shared/contracts.js';
+import type { Day, Lang, PlaceId, WrittenCard } from '../shared/contracts.js';
 import type { Supported } from './prompts/card-v1.js';
 import { fold, tidy } from './text.js';
 
@@ -161,13 +161,42 @@ export async function retire(db: D1Database, id: string): Promise<void> {
     .run();
 }
 
-/** Puts a retired card back. False when there is no text to put back. */
-export async function restore(db: D1Database, id: string): Promise<boolean> {
-  const row = await db
-    .prepare(`UPDATE cards SET status = 'live' WHERE card_id = ?1 AND body IS NOT NULL AND status IN ('live', 'retired') RETURNING card_id`)
-    .bind(id)
-    .first();
-  return row !== null;
+/**
+ * The same, on the word of one player. Only so many cards may go that way in a
+ * day, counted in the statement itself, so many reports at once cannot pass
+ * the limit. False when the limit is reached, or the card was already gone.
+ */
+export async function retireAtOnce(db: D1Database, id: string, day: Day, limit: number): Promise<boolean> {
+  const { results } = await db
+    .prepare(
+      `UPDATE cards SET status = 'retired', taken_down_on = CASE WHEN card_id = ?1 THEN ?2 ELSE taken_down_on END
+        WHERE status = 'live' AND ${SIBLINGS} AND prompt_version <= (SELECT prompt_version FROM cards WHERE card_id = ?1)
+          AND (SELECT status FROM cards WHERE card_id = ?1) = 'live'
+          AND (SELECT COUNT(*) FROM cards WHERE taken_down_on = ?2) < ?3
+       RETURNING card_id`,
+    )
+    .bind(id, day, limit)
+    .all();
+  return results.length > 0;
+}
+
+/** How many cards one report each has taken down on a day. */
+export async function takenDownAtOnce(db: D1Database, day: Day): Promise<number> {
+  const row = await db.prepare('SELECT COUNT(*) AS total FROM cards WHERE taken_down_on = ?1').bind(day).first<{ total: number }>();
+  return row?.total ?? 0;
+}
+
+/** Puts retired cards back, and says which. One without a text cannot be put back. */
+export async function restore(db: D1Database, ids: readonly string[]): Promise<string[]> {
+  const { results } = await db
+    .prepare(
+      `UPDATE cards SET status = 'live'
+        WHERE card_id IN (SELECT value FROM json_each(?1)) AND body IS NOT NULL AND status IN ('live', 'retired')
+       RETURNING card_id`,
+    )
+    .bind(JSON.stringify(ids))
+    .all<{ card_id: string }>();
+  return results.map((row) => row.card_id);
 }
 
 /** Clears a card away, so that it is written afresh the next time somebody asks for it. */

@@ -1,4 +1,5 @@
-import { locate, retire } from '../../../ai/store.js';
+import { locate, retire, retireAtOnce } from '../../../ai/store.js';
+import { limits as limit } from '../../../config/limits.js';
 import { dayOf, HttpError, noContent, readObject } from '../../../server/http.js';
 import { limits } from '../../../server/limits.js';
 import { log } from '../../../server/log.js';
@@ -8,10 +9,10 @@ import type { CardReport } from '../../../shared/contracts.js';
 
 const REASONS: readonly CardReport['reason'][] = ['wrong', 'unkind', 'broken', 'other'];
 
-/** This many different players take a card out of service. One is enough if it was unkind. */
+/** This many different players take a card out of service. One is enough if it was unkind, for the first few cards of a day. */
 const REPORTS_TO_RETIRE = 3;
 
-/** One report can hide a card from everyone, so nobody may send them by the hundred. */
+/** Reports can hide a card from everyone, so nobody may send them by the hundred. */
 const PER_PLAYER_HOUR = 10;
 const PER_NETWORK_HOUR = 60;
 const HOUR = 3600;
@@ -41,9 +42,14 @@ export const reportCard: Handler = async (request, ctx) => {
     ctx.env.GAME.prepare(`SELECT COUNT(*) AS total, SUM(reason = 'unkind') AS unkind FROM card_reports WHERE card_id = ?1`).bind(cardId),
   ]);
   const { total, unkind } = counted.results[0];
-  if (total >= REPORTS_TO_RETIRE || unkind > 0) {
+  if (total >= REPORTS_TO_RETIRE) {
     await retire(ctx.env.CONTENT, cardId);
     log.info('ai.card_retired', { count: total });
+  } else if (reason === 'unkind' && unkind > 0) {
+    const gone = await retireAtOnce(ctx.env.CONTENT, cardId, dayOf(ctx.now()), limit.cardsDownByOneReportPerDay);
+    if (gone) log.info('ai.card_retired', { count: total });
+    // Unless it was gone already, somebody may be emptying the library.
+    else if ((await locate(ctx.env.CONTENT, cardId))?.status === 'live') log.error('ai.takedown_limit', { count: limit.cardsDownByOneReportPerDay });
   }
   return noContent();
 };
