@@ -150,9 +150,15 @@ export async function locate(db: D1Database, id: string): Promise<{ status: Card
 /** The same place, path and language as a card: itself and its other prompt versions. */
 const SIBLINGS = `(place_id, lang, depth, path) IN (SELECT place_id, lang, depth, path FROM cards WHERE card_id = ?1)`;
 
-/** Takes a card out of service, with its older versions, which would otherwise be shown in its place. */
+/** Takes a card out of service, with its older versions, which would otherwise be shown in its place. A newer one stays. */
 export async function retire(db: D1Database, id: string): Promise<void> {
-  await db.prepare(`UPDATE cards SET status = 'retired' WHERE status = 'live' AND ${SIBLINGS}`).bind(id).run();
+  await db
+    .prepare(
+      `UPDATE cards SET status = 'retired'
+        WHERE status = 'live' AND ${SIBLINGS} AND prompt_version <= (SELECT prompt_version FROM cards WHERE card_id = ?1)`,
+    )
+    .bind(id)
+    .run();
 }
 
 /** Puts a retired card back. False when there is no text to put back. */
