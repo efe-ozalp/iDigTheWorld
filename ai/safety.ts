@@ -55,7 +55,7 @@ const NOT_FOR_CHILDREN =
   /\b(rap(e|ed|es|ist|ists|ing)|sex|sexual(ly)?|sexy|erotic\w*|porn\w*|prostitut\w*|brothels?|nud(e|es|ity)|genitals?|orgy|orgies|incest|p(a)?edophil\w*|suicid\w*|self-harm|decapitat\w*|behead\w*|dismember\w*|disembowel\w*|mutilat\w*|castrat\w*|impal(e|ed|ing)|flay(ed|ing)|gore|gory|entrails|severed (head|heads|hand|hands|limb|limbs)|corpses?|cannibal\w*|torture[ds]?|torturing|cocaine|heroin|methamphetamine|fuck\w*|shit\w*|bitch\w*|bastards?|whores?|sluts?|nigger\w*|faggots?|retard(ed|s)?)\b/i;
 
 /** Plain sentences only: no markup, addresses or links, and no talk of prompts. */
-const NOT_PLAIN_TEXT = /[<>{}[\]|\\]|```|https?:|www\.|\b[\w-]+\.(com|net|org|io|ru|info|biz)\b|@\w|[#*_]{2,}/i;
+const NOT_PLAIN_TEXT = /[<>{}[\]|\\]|```|https?:|www\.|\b[\w-]+\.(com|net|org|io|ru|info|biz)\b|@\w|[#*_=]{2,}/i;
 
 /** Why a text must not be shown, or null when it may. The reason is safe to give back to the model. */
 export function unsafeReason(text: string): string | null {

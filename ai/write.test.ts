@@ -167,5 +167,6 @@ describe('what children may read', () => {
     expect(unsafeReason('Farmers in Essex and Sussex grow rapeseed, grapes and mint.')).toBeNull();
     expect(unsafeReason('The prisoners were tortured in the square.')).toContain('children');
     expect(unsafeReason('Read more at history.com')).toContain('plain sentences');
+    expect(unsafeReason('== History == The town was founded in 1836.')).toContain('plain sentences');
   });
 });
