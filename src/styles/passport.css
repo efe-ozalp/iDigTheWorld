@@ -1,5 +1,11 @@
 /* Owner: passport. Built on the tokens in tokens.css, and on the passport rules in app.css. */
 
+/* On a short screen the passport can be scrolled to. */
+.passport-veil {
+  place-items: safe center;
+  overflow: auto;
+}
+
 /* The index tabs, the book and the buttons under it, one above the other. */
 .passport-desk {
   --book: min(58rem, 94vw, (100dvh - 9rem) * 1.42);
@@ -379,6 +385,14 @@
   min-height: 0;
   margin: auto 0 0;
   overflow: hidden;
+  container-type: size;
+}
+
+/* Too little room for it to be seen properly. */
+@container (max-height: 8rem) {
+  .passport__figure > * {
+    display: none;
+  }
 }
 
 .passport__figure svg {
@@ -605,7 +619,15 @@
 }
 
 .passport-desk--compact .passport__foot {
-  gap: 0.4rem;
+  gap: 0.3rem;
+  padding-inline: 0;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.passport-desk--compact .passport__foot .btn {
+  padding-inline: 0.55rem;
+  font-size: 0.8rem;
 }
 
 .passport-desk--compact .passport__close {
