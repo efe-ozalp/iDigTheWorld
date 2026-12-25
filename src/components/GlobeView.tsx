@@ -1,14 +1,18 @@
-import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
-import Globe, { type GlobeMethods } from 'react-globe.gl';
+import { lazy, Suspense, useImperativeHandle, useRef, type Ref } from 'react';
 import type { LatLon } from '../../shared/types';
-import { createMarkerElement, type MarkerKind } from './markers';
+import { t } from '../i18n';
+
+declare const __BUILD_ID__: string;
 
 export interface GlobeViewHandle {
   /** Swings the camera round until it looks straight down at a point, optionally changing its height. */
   flyTo: (point: LatLon, ms?: number, altitude?: number) => void;
 }
 
-interface Props {
+/** One camera move, as given to flyTo. */
+export type Flight = Parameters<GlobeViewHandle['flyTo']>;
+
+export interface GlobeViewProps {
   /** Where the explorer stands, or null before a spot is picked. */
   origin: LatLon | null;
   /** The antipode of origin, marked with a flag. */
@@ -24,129 +28,72 @@ interface Props {
   ref?: Ref<GlobeViewHandle>;
 }
 
-interface Marker extends LatLon {
-  kind: MarkerKind;
-}
+/** The slow push in on a newly picked spot. */
+export const APPROACH_MS = 3600;
 
-// globe.gl rebuilds every marker whenever these accessors change identity, so
-// they are defined once here instead of inline in the JSX.
-const markerElement = (d: object) => createMarkerElement((d as Marker).kind);
-
-// By default the library hides far-side markers with display: none, which
-// restarts their drop-in animation each time they come back round. Fading the
-// opacity keeps the element alive.
-const fadeMarker = (el: HTMLElement, isVisible: boolean) => {
-  el.style.opacity = isVisible ? '1' : '0';
+export const GLOBE_PICTURES = {
+  surface: `/textures/earth-blue-marble.jpg?v=${__BUILD_ID__}`,
+  relief: `/textures/earth-topology.png?v=${__BUILD_ID__}`,
 };
 
-const GLOBE_RADIUS = 100; // globe.gl's fixed scene units
-const FLY_MS = 1100;
+const RETRY_MS = 1500;
 
-/** The slow push in on a newly picked spot, and how close it ends (in globe radii above the surface). */
-export const APPROACH_MS = 3600;
-const APPROACH_ALTITUDE = 0.42;
-const CRUISE_ALTITUDE = 2;
+/** The globe library, asked for a second time if the connection drops the first. */
+const loadGlobe = () =>
+  import('./Globe3D').catch(async () => {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
+    return import('./Globe3D');
+  });
 
-export default function GlobeView({ origin, exit, locked, paused, onPick, ref }: Props) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const globeRef = useRef<GlobeMethods | undefined>(undefined);
-  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+// Both start now, side by side with the page, instead of one after the other once it is drawn.
+const arriving = loadGlobe();
+arriving.catch(() => {
+  // Reported where it is drawn, below: the error boundary around the globe takes over.
+});
+const Globe3D = lazy(() => arriving);
 
-  // react-globe.gl needs explicit pixel dimensions, so follow the wrapper's size.
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      if (width > 0 && height > 0) setSize({ width: Math.round(width), height: Math.round(height) });
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  // One-time camera setup, as soon as the globe exists.
-  const hasGlobe = size !== null;
-  useEffect(() => {
-    const globe = globeRef.current;
-    const el = wrapRef.current;
-    if (!hasGlobe || !globe || !el) return;
-
-    const controls = globe.controls();
-    controls.enablePan = false;
-    controls.minDistance = GLOBE_RADIUS * 1.35;
-    controls.maxDistance = GLOBE_RADIUS * 5.2;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.5;
-    const stopSpinning = () => {
-      controls.autoRotate = false;
-    };
-    controls.addEventListener('start', stopSpinning);
-
-    // Pull back on tall, narrow screens so the whole globe stays in frame.
-    const aspect = el.clientWidth / el.clientHeight;
-    globe.pointOfView({ lat: 22, lng: -35, altitude: Math.max(2, 2.1 / aspect) }, 0);
-
-    return () => controls.removeEventListener('start', stopSpinning);
-  }, [hasGlobe]);
-
-  useEffect(() => {
-    const globe = globeRef.current;
-    if (hasGlobe && globe) globe.controls().enableRotate = !locked;
-  }, [hasGlobe, locked]);
-
-  useEffect(() => {
-    const globe = globeRef.current;
-    if (!hasGlobe || !globe) return;
-    if (paused) globe.pauseAnimation();
-    else globe.resumeAnimation();
-  }, [hasGlobe, paused]);
-
-  const flyTo = useCallback((point: LatLon, ms = FLY_MS, altitude?: number) => {
-    const globe = globeRef.current;
-    if (!globe) return;
-    globe.controls().autoRotate = false;
-    globe.pointOfView({ lat: point.lat, lng: point.lon, ...(altitude === undefined ? {} : { altitude }) }, ms);
-  }, []);
-
-  useImperativeHandle(ref, () => ({ flyTo }), [flyTo]);
-
-  // Zoom slowly in on a freshly placed explorer; pull back out when the spot is cleared.
-  useEffect(() => {
-    if (origin) flyTo(origin, APPROACH_MS, APPROACH_ALTITUDE);
-    else globeRef.current?.pointOfView({ altitude: CRUISE_ALTITUDE }, FLY_MS);
-  }, [origin, flyTo]);
-
-  const markers = useMemo<Marker[]>(
-    () => (origin && exit ? [{ ...origin, kind: 'explorer' }, { ...exit, kind: 'flag' }] : []),
-    [origin, exit],
-  );
-
-  const handleClick = useCallback(
-    ({ lat, lng }: { lat: number; lng: number }) => onPick({ lat, lon: lng }),
-    [onPick],
-  );
-
+/** Stands where the globe will be, at the same size, while its library loads. */
+function GlobeOutline() {
   return (
-    <div className="globe" ref={wrapRef}>
-      {size && (
-        <Globe
-          ref={globeRef}
-          width={size.width}
-          height={size.height}
-          backgroundColor="rgba(0,0,0,0)"
-          globeImageUrl="/textures/earth-blue-marble.jpg"
-          bumpImageUrl="/textures/earth-topology.png"
-          atmosphereColor="#8fc1ff"
-          atmosphereAltitude={0.14}
-          onGlobeClick={handleClick}
-          htmlElementsData={markers}
-          htmlLng="lon"
-          htmlAltitude={0}
-          htmlElement={markerElement}
-          htmlElementVisibilityModifier={fadeMarker}
-          htmlTransitionDuration={0}
-        />
-      )}
+    <div className="globe globe-outline" role="status" aria-label={t('platform.globeLoading')}>
+      <svg className="globe-outline__sphere" viewBox="-101 -101 202 202" aria-hidden="true">
+        <circle r="100" />
+        {/* Parallels and meridians, as on a map's title page. */}
+        {[-60, -30, 0, 30, 60].map((lat) => {
+          const angle = (lat * Math.PI) / 180;
+          const [x, y] = [100 * Math.cos(angle), -100 * Math.sin(angle)];
+          return <line key={lat} x1={-x} x2={x} y1={y} y2={y} />;
+        })}
+        {[30, 60, 90].map((lon) => (
+          <ellipse key={lon} rx={100 * Math.sin((lon * Math.PI) / 180)} ry="100" />
+        ))}
+        <line y1="-100" y2="100" />
+      </svg>
+      <p className="globe-outline__caption">{t('platform.globeLoading')}</p>
     </div>
+  );
+}
+
+/**
+ * The globe on the first screen. This part is small and comes with the page;
+ * the library that draws the Earth follows in its own file (Globe3D).
+ */
+export default function GlobeView({ ref, ...props }: GlobeViewProps) {
+  const globe = useRef<GlobeViewHandle>(null);
+  const missed = useRef<Flight | null>(null);
+  useImperativeHandle(
+    ref,
+    () => ({
+      flyTo: (...flight) => {
+        if (globe.current) globe.current.flyTo(...flight);
+        else missed.current = flight;
+      },
+    }),
+    [],
+  );
+  return (
+    <Suspense fallback={<GlobeOutline />}>
+      <Globe3D {...props} ref={globe} missed={missed} />
+    </Suspense>
   );
 }
