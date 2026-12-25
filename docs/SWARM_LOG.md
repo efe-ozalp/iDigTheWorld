@@ -33,6 +33,7 @@ The running record: status, decisions, open questions. Newest entries at the top
 | 6 | `CLAUDE.md` | Restored |
 | 7 | Development dependencies | The five in ARCHITECTURE.md, section 11 |
 | 8 | Domain | Later, but before the first public player |
+| 9 | Databricks | **Dropped**, for hosting and for AI. The old server is removed now, not after the cutover |
 
 Decision 3 replaces the leaderboards in the original brief. Streaks, scores, hint penalties and generated display names went with them: each would add a stake, or only existed for the boards.
 
@@ -56,7 +57,8 @@ These stay in place for now. Before the public launch, each needs an origin and 
 | 2026-12-24 | The browser sends a place ID and a topic path, never source text | A card stored for good and shown to everyone can't rest on text a browser supplied |
 | 2026-12-24 | The sticker is picked 12 hours early, with a 7-day reserve | A failed job never leaves a day without a sticker |
 | 2026-12-24 | Foundation PR before the swarm starts | Agents build against real types and stubs, not a document |
-| 2026-12-24 | New handlers live in `worker/routes/`, and `api/` is frozen | Databricks can still build and run `main` until the cutover |
+| 2026-12-24 | No passport hand-off from the old site | It was never public, and its only sticker, Madison's, can be collected again on any day |
+| 2026-12-24 | New handlers live in `worker/routes/`, and `api/` is deleted | One server instead of two |
 | 2026-12-24 | Tests use `@cloudflare/vitest-plugin`, and the Vite plugin stays on 1.x | Cloudflare renamed the approved test package. Version 2 of the plugin needs a different tool, `cf`, in place of Wrangler |
 | 2026-12-24 | "Low temperature" becomes low effort, a strict schema and one stored copy | Current Claude models reject a custom temperature |
 
@@ -75,4 +77,3 @@ These stay in place for now. Before the public launch, each needs an origin and 
 
 - How does Wikimedia count requests that leave from Cloudflare's shared addresses? Tested in migration stage 2.
 - What does a card really cost, and how good is it? Answered by the evaluation set.
-- Which commit is deployed on Databricks right now? Needed for migration stage 0.

@@ -6,14 +6,16 @@ Related: [CONTRACTS.md](CONTRACTS.md) has the exact types, routes and tables. [M
 
 ## 1. The plan in short
 
-- Move from Databricks Apps to **Cloudflare Workers** on the paid plan (US$5 a month). Databricks keeps running, pinned to today's code, until the cutover is approved.
+- Move from Databricks Apps to **Cloudflare Workers** on the paid plan (US$5 a month). Databricks is no longer used, for hosting or for AI.
 - Keep the React app and its look. The changes are behind it: a database, a daily job, permanent AI cards and data sources whose terms allow a public app.
 - Replace both geocoders with an offline gazetteer we host ourselves (GeoNames), so naming a place costs nothing and never hits someone else's rate limit.
 - Write each AI card once, from sources our server fetched, then serve that same card to everyone.
 - Keep the daily sticker's location on the server only. No response, log, file name or script carries it.
 - Cap AI spending in our own database and again at the provider.
 
-## 2. What exists today
+## 2. The hackathon version
+
+This is the audit made on 2026-12-24, before any changes. It is kept because it explains why we moved. The code is at the tag `madhacks-2026`.
 
 ```mermaid
 flowchart LR
@@ -228,7 +230,6 @@ A domain adds roughly $10 to $15 a year (not checked). The AI rows are caps, not
 | **Wikipedia, Wikivoyage, Wikidata** | Allowed within limits: 200 requests a minute per identified client, few at once, obey `Retry-After` [13] | Fetch once per place on our server at 120 a minute or less, store, show the source |
 | **Wikimedia Commons** photos | Allowed with author and licence shown. Linking straight to their image servers is permitted but discouraged [14] | Keep the credit on every photo. Copy only the daily places' photos to R2 |
 | **Anthropic API** | Allowed. Apps used by minors need extra safeguards, disclosure that AI is used, and COPPA compliance [15] | Label AI cards, filter input to known places and topics, publish a privacy page |
-| **Databricks model endpoint** | Free Edition is non-commercial [2] | Legacy app only |
 
 **Limit to know about.** 120 calls a minute fills in roughly 14,000 to 17,000 new places a day. At 100,000 daily players that won't cover every obscure town on the day it is first clicked. Those places show as `thin`, load in the browser as they do today, and are stored later. If that becomes common, the next step is loading Wikipedia summaries in bulk from Wikimedia's published dumps.
 
@@ -275,7 +276,7 @@ At the cap, the app keeps working: stored cards are served as usual, and new one
 
 **Recommendation: Claude Haiku 5.5 to write and check cards, Claude Sonnet 5.6 for the once-a-day hints.** Both go through the existing `ai/provider.ts`. Haiku is $0.10 per million input tokens and $0.50 per million output; Sonnet is $2 and $10 [17]. If the evaluation set shows Haiku passing unsupported claims, the checker moves up to Sonnet.
 
-The brief asks for a low temperature. Current Claude models reject any custom temperature, so consistency comes from four other things: low effort, a strict JSON schema, source-only prompts and storing each card once. Temperature is still sent to models that accept it, such as Llama.
+The brief asks for a low temperature. Current Claude models reject any custom temperature, so consistency comes from four other things: low effort, a strict JSON schema, source-only prompts and storing each card once.
 
 ## 10. Performance
 
