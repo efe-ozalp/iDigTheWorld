@@ -76,6 +76,12 @@ const FROM_ORBIT = /Earth Science and Remote Sensing|Johnson Space Center|^File:
 const SCENIC =
   /view|panoram|skyline|landscape|street|town|village|city|lake|river|mountain|hill|valley|beach|coast|harbou?r|\bport\b|bridge|square|plaza|\bpark\b|forest|field|farm|road|church|mosque|temple|cathedral|castle|palace|tower|station|market|downtown|aerial|sunset|sunrise|countryside|canyon|desert|island|\bbay\b|waterfall|glacier|volcano|ruins|monument|courthouse|savanna|plain|plateau|steppe|dunes?|cliff|gorge|reef|lagoon|rainforest|jungle|pasture|vineyard|terrace|oasis|fjord|wetland|marsh|prairie|highway|rooftop|old town|centre|center|falls|creek|stream|pond|shore|\bsea\b|ocean|\bdam\b|cove|peak|ridge|summit|woods|grove|garden|meadow|trail|lookout|scenery|nature reserve|national park|iceberg|\bice\b|snow/i;
 
+/** The same for a sea or a lake, whose articles are as full of ports, ships and people as of water. */
+const WATER =
+  /\b(seas?|oceans?|waves?|surf|swell|waters?|beach|coast(line)?|shores?|shoreline|reefs?|lagoon|icebergs?|sea ice|islands?|islets?|atoll|bay|cove|cliffs?|lakes?|fjord|sunset|sunrise|horizon)\b/i;
+const NOT_WATER =
+  /\b(port|harbou?r|docks?|ships?|vessels?|fleet|containers?|navy|naval|tanker|ferry|boats?|street|city|town|market|people|men|women|fishermen|station|hotel|airport|museum|fish(es)?|birds?|sharks?|whales?)\b/i;
+
 /**
  * The licences a public app may show a picture under. Anything not on this list,
  * including no licence at all, counts as not free: "non-commercial", "no
@@ -111,7 +117,8 @@ export function toPhoto(info: ImageInfo): Photo | null {
   const artist = field(info, 'Artist');
   const author = artist.length > 70 ? `${artist.slice(0, 69).trimEnd()}…` : artist || 'unknown author';
   return {
-    url: info.thumburl ?? info.url,
+    // Without the campaign tags the API adds to every address.
+    url: (info.thumburl ?? info.url).split('?')[0],
     credit: `Photo: ${author}, ${licence.replace(/^public domain$/i, 'public domain')}, via Wikimedia Commons.`,
     pageUrl: info.descriptionurl,
   };
@@ -133,7 +140,7 @@ const sameFile = (a: string, b: string) => {
 export function bestPicture(
   pages: readonly PicturePage[],
   names: readonly string[],
-  { lead, trusted = false, scenicOnly = false }: { lead?: string; trusted?: boolean; scenicOnly?: boolean } = {},
+  { lead, trusted = false, of = 'town' }: { lead?: string; trusted?: boolean; of?: 'town' | 'area' | 'water' } = {},
 ): Photo | null {
   const lowered = names.filter(Boolean).map((n) => n.toLowerCase());
   const scored = pages
@@ -144,8 +151,8 @@ export function bestPicture(
       const text = `${page.title} ${field(info, 'ImageDescription').slice(0, 300)}`.toLowerCase();
       const isLead = !!lead && sameFile(page.title, lead);
       const named = lowered.some((n) => text.includes(n));
-      const scenic = SCENIC.test(text);
-      if (!isLead && !(scenicOnly ? scenic : named || scenic || trusted)) return null;
+      const scenic = of === 'water' ? WATER.test(text) && !NOT_WATER.test(text) : SCENIC.test(text);
+      if (!isLead && !(of === 'town' ? named || scenic || trusted : scenic)) return null;
       return { info, score: (isLead ? 10 : 0) + (named ? 2 : 0) + (scenic ? (trusted ? 3 : 1) : 0), pixels: info.width * info.height };
     })
     .filter((hit): hit is NonNullable<typeof hit> => hit !== null)

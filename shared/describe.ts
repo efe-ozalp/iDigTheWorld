@@ -50,10 +50,9 @@ export async function describe(subject: Subject, get: wikipedia.Get): Promise<De
 
   const photo = async (): Promise<Photo | null> => {
     const names = [name, region];
-    const scenicOnly = kind !== 'town';
     if (article) {
       const pages = got(await wikipedia.picturesIn(article.pageId, get)) ?? [];
-      const best = bestPicture(pages, names, { lead: article.lead, trusted: true, scenicOnly });
+      const best = bestPicture(pages, names, { lead: article.lead, trusted: true, of: kind });
       if (best) return best;
     }
     if (kind === 'town') {
@@ -61,7 +60,7 @@ export async function describe(subject: Subject, get: wikipedia.Get): Promise<De
       if (near) return near;
     }
     const terms = `"${name}" ${kind === 'town' ? region || country : ''}`.trim();
-    return bestPicture(got(await wikipedia.picturesNamed(terms, get)) ?? [], [name], { scenicOnly });
+    return bestPicture(got(await wikipedia.picturesNamed(terms, get)) ?? [], [name], { of: kind });
   };
 
   const { summary, facts } = article ? openingOf(article.text) : { summary: '', facts: [] };
