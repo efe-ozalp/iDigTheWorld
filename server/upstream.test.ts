@@ -110,6 +110,15 @@ describe('fetchJson', () => {
     expect(status.today.refused).toBeGreaterThanOrEqual(1);
   });
 
+  it('never stays quiet for more than an hour, whatever it is told', async () => {
+    wikimedia(() => new Response('go away', { status: 429, headers: { 'Retry-After': '31536000' } }));
+    expect(await upstream.fetchJson(ARTICLE, 1000, ctx)).toBeNull();
+    const { pausedUntil } = await governor().status();
+    const pause = Date.parse(pausedUntil!) - Date.now();
+    expect(pause).toBeGreaterThan(59 * 60_000);
+    expect(pause).toBeLessThanOrEqual(60 * 60_000);
+  });
+
   it('is null, not an error, when the queue itself is broken', async () => {
     wikimedia(() => json({}));
     const broken = { getByName: () => ({ acquire: async () => { throw new Error('gone'); } }) };

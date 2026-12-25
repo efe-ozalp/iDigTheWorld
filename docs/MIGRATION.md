@@ -26,7 +26,7 @@ All **owner**. Secrets go into the services named here, never into the repo, a P
 | Domain | Chosen later, but before stage 4. Bought, with its nameservers pointed at Cloudflare. A custom domain for a Worker needs an active Cloudflare zone |
 | Cloudflare API token | Workers, D1 and R2 edit rights on this one account only |
 | Anthropic API key | One for staging, one for production, each with a monthly limit in the console |
-| GitHub secrets | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and the staging Anthropic key, in protected environments |
+| GitHub secrets | `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, in protected environments. The Anthropic keys are not kept on GitHub; the owner enters them straight into Cloudflare |
 | GitHub branch rule | `main` needs a pull request and passing checks |
 | Contact address | A shared address, not a personal one. It is sent to Wikimedia and shown on the privacy page |
 
