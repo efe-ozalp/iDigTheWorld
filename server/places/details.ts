@@ -20,6 +20,8 @@ const PATIENCE_MS = 3800;
 const LEASE_MS = 25_000;
 const POLL_MS = 400;
 
+/** An ocean's article shows its ports, islands and birds. The bundled view of open water shows an ocean. */
+const OCEAN = /\bocean$/i;
 const LAKE_LIKE = /\b(lake|lago|lac|lagoon|reservoir|aral|dead|salton|caspian)\b/i;
 
 /** The place's wider region, then its country, for when nothing is written about the place itself. */
@@ -49,7 +51,7 @@ async function fetchDetails(row: PlaceRow, ctx: Ctx): Promise<Found> {
 
   const ownWords = !!found.summary;
   const words = ownWords ? found : ((await borrowed((d) => !!d.summary)) ?? found);
-  let { photo } = found;
+  let photo = OCEAN.test(row.name) ? OCEAN_FALLBACK : found.photo;
   if (!photo && kind === 'water') photo = LAKE_LIKE.test(row.name) ? null : OCEAN_FALLBACK;
   if (!photo) photo = (await borrowed((d) => !!d.photo))?.photo ?? null;
   const { summary, summaryUrl, facts } = words;

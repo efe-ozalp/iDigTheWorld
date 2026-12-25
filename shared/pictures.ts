@@ -151,7 +151,7 @@ export function bestPicture(
       const text = `${page.title} ${field(info, 'ImageDescription').slice(0, 300)}`.toLowerCase();
       const isLead = !!lead && sameFile(page.title, lead);
       const named = lowered.some((n) => text.includes(n));
-      const scenic = of === 'water' ? WATER.test(text) && !NOT_WATER.test(text) : SCENIC.test(text);
+      const scenic = of === 'water' ? WATER.test(page.title.replace(/_/g, ' ')) && !NOT_WATER.test(text) : SCENIC.test(text);
       if (!isLead && !(of === 'town' ? named || scenic || trusted : scenic)) return null;
       return { info, score: (isLead ? 10 : 0) + (named ? 2 : 0) + (scenic ? (trusted ? 3 : 1) : 0), pixels: info.width * info.height };
     })

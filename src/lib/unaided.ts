@@ -37,7 +37,7 @@ export async function completeAlone({ place, facts }: Found): Promise<Found> {
   const subject = { ...place, region: place.region ?? '', kind };
   const found = await describe(kind === 'town' ? subject : { ...subject, ...(await areaPage(place)) }, get);
   const words = found.summary ? found : { summary: place.summary, summaryUrl: place.summaryUrl, facts };
-  const photo = found.photo ?? (place.isOcean && !place.photoUrl ? OCEAN_FALLBACK : null);
+  const photo = (/\bocean$/i.test(place.name) ? OCEAN_FALLBACK : found.photo) ?? (place.isOcean && !place.photoUrl ? OCEAN_FALLBACK : null);
   return {
     place: {
       ...place,
