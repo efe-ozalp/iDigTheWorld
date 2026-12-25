@@ -449,8 +449,10 @@
 
 .passport__ticket ol {
   display: grid;
-  grid-template-columns: repeat(3, auto);
+  /* As many columns as fit the longest word, so that none is ever cut short: three on a desk, one or two on a phone. */
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   gap: 0.3rem 1.6rem;
+  max-width: 28rem;
   margin: 0 0 0.6rem;
   padding-left: 1.3rem;
 }
