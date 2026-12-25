@@ -1,27 +1,125 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "idigtheworld",
+
+  // Three separate Workers, with nothing in common but the code:
+  //   (top level)      local development. It is never deployed: it has no real databases.
+  //   env.staging      for trying things out, and the home of each pull request's preview.
+  //   env.production   the public site.
+  // docs/SETUP.md explains how to create what the REPLACE_ values stand for.
+  "name": "idigtheworld-dev",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "send_metrics": false,
 
-  // Static files are served without running the Worker. Only /api runs code.
+  // Static files are served without running the Worker. Only /api runs code,
+  // and an address with no file behind it (worker/index.ts, missingFile).
   "assets": {
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "none",
     "run_worker_first": ["/api/*"]
   },
 
-  // This top level is local development. Staging and production get their own
-  // databases, bucket and settings, added by the platform work.
-  "vars": { "ENVIRONMENT": "development" },
+  // Cloudflare keeps our public answers for as long as their Cache-Control
+  // allows, close to the players, and doesn't run the Worker for them again.
+  // Private answers and errors are never kept. A new release starts afresh.
+  "cache": { "enabled": true },
+
+  // Our own log lines only (server/log.ts). The automatic ones would record
+  // every address asked for, which can hold coordinates and visitors' networks.
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+
+  // UTC. Every time a job in worker/routes/*.ts uses must be listed here; a test checks.
+  "triggers": { "crons": ["0 12 * * *", "0 23 * * *", "20 0 * * *", "0 3 * * SUN"] },
+
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Governor"] }],
+
+  // ---------- Local development ----------
+  // Settings and bindings are not passed on to the environments below, so each lists its own.
+
+  "vars": { "ENVIRONMENT": "development", "NOINDEX": "true" },
   "d1_databases": [
     { "binding": "CONTENT", "database_name": "idig-content-dev", "database_id": "content-dev", "migrations_dir": "migrations/content" },
     { "binding": "GAME", "database_name": "idig-game-dev", "database_id": "game-dev", "migrations_dir": "migrations/game" }
   ],
   "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art-dev" }],
+  "durable_objects": { "bindings": [{ "name": "GOVERNOR", "class_name": "Governor" }] },
+  // How much one network may send in 10 seconds before it counts as a flood.
+  // A classroom of 30 digging hard sends about 200, and a whole school can share one address.
+  "ratelimits": [{ "name": "FLOOD", "namespace_id": "4101", "simple": { "limit": 2000, "period": 10 } }],
 
-  // UTC. Keep in step with worker/jobs.ts.
-  "triggers": { "crons": ["0 12 * * *", "0 23 * * *", "20 0 * * *", "0 3 * * SUN"] }
+  "env": {
+    // ---------- Staging ----------
+    "staging": {
+      "name": "idigtheworld-staging",
+      "workers_dev": true,
+      // Needed for the previews' addresses.
+      "preview_urls": true,
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "NOINDEX": "true",
+        "AI_PROVIDER": "anthropic",
+        "ANTHROPIC_MODEL": "claude-haiku-5-5",
+        "ANTHROPIC_CHECK_MODEL": "claude-haiku-5-5",
+        "ANTHROPIC_HINT_MODEL": "claude-sonnet-5-6",
+        "AI_DAILY_CAP_USD": "0.25"
+      },
+      // A deploy stops with an error while any of these has not been set.
+      "secrets": { "required": ["ANTHROPIC_API_KEY", "COOKIE_SECRET", "NETWORK_SALT", "ADMIN_TOKEN", "CONTACT"] },
+      // The preview ids are here only so that the previews' databases can be given their migrations.
+      "d1_databases": [
+        { "binding": "CONTENT", "database_name": "idig-content-staging", "database_id": "REPLACE_STAGING_CONTENT_ID", "preview_database_id": "REPLACE_PREVIEW_CONTENT_ID", "migrations_dir": "migrations/content" },
+        { "binding": "GAME", "database_name": "idig-game-staging", "database_id": "REPLACE_STAGING_GAME_ID", "preview_database_id": "REPLACE_PREVIEW_GAME_ID", "migrations_dir": "migrations/game" }
+      ],
+      "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art-staging" }],
+      "durable_objects": { "bindings": [{ "name": "GOVERNOR", "class_name": "Governor" }] },
+      "ratelimits": [{ "name": "FLOOD", "namespace_id": "4102", "simple": { "limit": 2000, "period": 10 } }],
+
+      // One temporary copy of the app per pull request. They share a pair of
+      // databases that nothing else uses, so an unfinished branch can break
+      // neither staging nor, ever, production. No AI key and a cap of zero:
+      // a preview can't spend money. Scheduled jobs don't run in previews.
+      "previews": {
+        "vars": { "ENVIRONMENT": "staging", "NOINDEX": "true", "AI_PROVIDER": "anthropic", "AI_DAILY_CAP_USD": "0" },
+        "d1_databases": [
+          { "binding": "CONTENT", "database_name": "idig-content-preview", "database_id": "REPLACE_PREVIEW_CONTENT_ID", "migrations_dir": "migrations/content" },
+          { "binding": "GAME", "database_name": "idig-game-preview", "database_id": "REPLACE_PREVIEW_GAME_ID", "migrations_dir": "migrations/game" }
+        ],
+        "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art-preview" }],
+        "durable_objects": { "bindings": [{ "name": "GOVERNOR", "class_name": "Governor" }] },
+        "ratelimits": [{ "name": "FLOOD", "namespace_id": "4103", "simple": { "limit": 2000, "period": 10 } }]
+      }
+    },
+
+    // ---------- Production ----------
+    "production": {
+      "name": "idigtheworld",
+      // On until the domain is attached, then off, so that the site has one address.
+      "workers_dev": true,
+      // These would open other versions of the code on the real players' data.
+      "preview_urls": false,
+      "vars": {
+        "ENVIRONMENT": "production",
+        // Change to "false" at the public launch, not before (docs/MIGRATION.md, stage 5).
+        "NOINDEX": "true",
+        "AI_PROVIDER": "anthropic",
+        "ANTHROPIC_MODEL": "claude-haiku-5-5",
+        "ANTHROPIC_CHECK_MODEL": "claude-haiku-5-5",
+        "ANTHROPIC_HINT_MODEL": "claude-sonnet-5-6"
+      },
+      "secrets": { "required": ["ANTHROPIC_API_KEY", "COOKIE_SECRET", "NETWORK_SALT", "ADMIN_TOKEN", "CONTACT"] },
+      "d1_databases": [
+        { "binding": "CONTENT", "database_name": "idig-content", "database_id": "REPLACE_PRODUCTION_CONTENT_ID", "migrations_dir": "migrations/content" },
+        { "binding": "GAME", "database_name": "idig-game", "database_id": "REPLACE_PRODUCTION_GAME_ID", "migrations_dir": "migrations/game" }
+      ],
+      "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art" }],
+      "durable_objects": { "bindings": [{ "name": "GOVERNOR", "class_name": "Governor" }] },
+      "ratelimits": [{ "name": "FLOOD", "namespace_id": "4104", "simple": { "limit": 2000, "period": 10 } }]
+    }
+  }
 }

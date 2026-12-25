@@ -10,7 +10,7 @@ This file records the team's decisions. Follow them. When a decision changes, up
 - `npm run typecheck`: type-checks client and server code. The builds do not type-check, so run this before committing.
 - `npm test`: unit and route tests. The server's run inside the Workers runtime with real local databases, and nothing reaches the network.
 - `npx playwright test`: plays a dig in a real browser. Run `npx playwright install chromium` once first.
-- `npm run build:worker`: builds the public app into `dist-worker/`.
+- `npm run build`: builds the app into `dist/`.
 
 The app runs with no settings. For AI cards, copy `.env.example` to `.env.local` and fill in a provider.
 

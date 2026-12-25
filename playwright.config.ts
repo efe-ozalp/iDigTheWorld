@@ -22,8 +22,9 @@ export default defineConfig({
   webServer: deployed
     ? undefined
     : {
-        command: `npm run db:local && npm run build:worker && npx vite preview --port ${port} --strictPort`,
-        url: `http://localhost:${port}/api/health`,
+        command: `npm run db:local && npm run build && npx vite preview --port ${port} --strictPort`,
+        // Not /api/health: that also needs a live daily sticker, and a fresh database has none.
+        url: `http://localhost:${port}/`,
         timeout: 120_000,
         reuseExistingServer: !process.env.CI,
       },

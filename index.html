@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fffdf7" />
     <meta
       name="description"
       content="Set an explorer down anywhere on Earth, tunnel straight through the planet, and learn about the place where you come out."
@@ -12,7 +13,65 @@
     <title>iDigTheWorld</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- The first thing painted, before any script has run. React replaces it with the same masthead. -->
+      <header class="masthead">
+        <h1 class="wordmark"><i>i</i>DigTheWorld</h1>
+        <p class="strapline">What’s on the other side of the world from you?</p>
+      </header>
+      <noscript>
+        <main class="boot">
+          <h2>This tunnel needs JavaScript</h2>
+          <p>
+            Here you set an explorer down anywhere on Earth, dig straight through the planet, and find out about the
+            place where you come out. Drawing the globe and digging the hole takes JavaScript, and it is switched off in
+            your browser. Switch it on for this site, then reload the page.
+          </p>
+          <h3>Until then, dig with a pencil</h3>
+          <p>The point exactly opposite you is called your antipode. You can find it with an atlas:</p>
+          <ol>
+            <li>Look up the latitude and longitude of where you are.</li>
+            <li>Keep the number of the latitude, and swap north for south, or south for north.</li>
+            <li>Take the longitude away from 180, and swap east for west, or west for east.</li>
+          </ol>
+          <table>
+            <caption>
+              Three tunnels worked out this way
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Dig here</th>
+                <th scope="col">Come out here</th>
+                <th scope="col">You are in</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Madrid, Spain<br />40° N, 4° W</td>
+                <td>40° S, 176° E</td>
+                <td>The North Island of New Zealand</td>
+              </tr>
+              <tr>
+                <td>Madison, United States<br />43° N, 89° W</td>
+                <td>43° S, 91° E</td>
+                <td>The Indian Ocean. Bring a towel</td>
+              </tr>
+              <tr>
+                <td>Nairobi, Kenya<br />1° S, 37° E</td>
+                <td>1° N, 143° W</td>
+                <td>The Pacific Ocean</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Expect to get wet. Only about one seventh of the world’s land has land on its far side.
+          </p>
+        </main>
+      </noscript>
+      <p class="boot boot__slow">
+        Still unpacking. If nothing happens, <a href="/">try again</a>, or try a newer browser.
+      </p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
