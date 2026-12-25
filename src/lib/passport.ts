@@ -298,14 +298,11 @@ export function collectSticker(found: Pick<PassportSticker, 'id' | 'image' | 'pl
   void sync();
 }
 
-/** Shows a sticker the server has just put in the passport, such as the day's after a claim. */
+/** Shows a sticker the server has just put in the passport, such as the day's after a claim. One already held stays where it is. */
 export function keepSticker(sticker: PassportSticker): void {
+  if (state.stickers.some((each) => each.id === sticker.id)) return;
   added += 1;
-  const held = state.stickers.some((each) => each.id === sticker.id);
-  set({
-    stickers: held ? state.stickers.map((each) => (each.id === sticker.id ? sticker : each)) : [...state.stickers, sticker],
-    unsent: state.unsent.filter((id) => id !== sticker.id),
-  });
+  set({ stickers: [...state.stickers, sticker] });
 }
 
 /** Sticks a sticker down somewhere else on the two pages. Call it when the sticker is let go, not while it is carried. */
