@@ -1,5 +1,6 @@
 import areas from '../data/world/areas.tsv?raw';
 import articles from '../data/world/articles.tsv?raw';
+import known from '../data/known.sql?raw';
 import outlines from '../data/world/outlines.tsv?raw';
 import regions from '../data/world/regions.tsv?raw';
 import towns from '../data/world/towns.tsv?raw';
@@ -52,6 +53,7 @@ export async function loadWorld(db: D1Database): Promise<void> {
   const visited = [...FIXTURE_LAND, fixtureOcean(-30, 80)];
   await db.batch([
     db.prepare(`UPDATE places SET area = 'land:' || cc WHERE cc <> '' AND place_id <> 'land:' || cc`),
+    db.prepare(known),
     ...visited.map((p) =>
       db
         .prepare(

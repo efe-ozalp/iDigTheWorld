@@ -5,6 +5,9 @@ import { places } from '../server/places.js';
 import { refreshCandidates } from '../server/places/candidatesJob.js';
 import { shoresNear } from '../server/places/coast.js';
 import { compose, tokensIn } from '../server/places/sources.js';
+import marine from '../src/data/marine.json';
+import { MOCK_DIGS } from '../src/data/mock.js';
+import { seaPlaceId } from '../src/lib/ocean.js';
 import { testCtx, testEnv, Visitor } from './helpers.js';
 
 const POINTS = points
@@ -52,6 +55,23 @@ describe('every point on Earth has a name', () => {
   it('puts a sea or a region where the explorer is, and a town where the town is', async () => {
     expect((await places.at({ lat: -30, lon: 80 }, testCtx(), quick)).place).toMatchObject({ lat: -30, lon: 80, isOcean: true });
     expect((await places.at({ lat: 40.45, lon: -3.65 }, testCtx(), quick)).place).toMatchObject({ lat: 40.4165 });
+  });
+});
+
+describe('the places bundled with the app', () => {
+  const bundled = MOCK_DIGS.flatMap((dig) => [dig.origin, dig.destination]);
+
+  it.each(bundled.map((place) => [place.name, place] as const))('%s has the id the server gives it', async (name, place) => {
+    // Known from the start, without anybody having been there.
+    expect(await places.byId(place.placeId!, testCtx())).toMatchObject({ name, isOcean: place.isOcean });
+    expect((await places.at(place, testCtx(), quick)).place.placeId).toBe(place.placeId);
+  });
+
+  it('has a server id for every sea the browser can name by itself', async () => {
+    const ids = [...new Set((marine as { name: string }[]).map((sea) => seaPlaceId(sea.name)))];
+    const known = new Set<string>();
+    for (let i = 0; i < ids.length; i += 100) for (const id of (await places.many(ids.slice(i, i + 100), testCtx())).keys()) known.add(id);
+    expect(ids.filter((id) => !known.has(id))).toEqual([]);
   });
 });
 

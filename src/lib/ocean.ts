@@ -60,3 +60,23 @@ export async function marineNameAt({ lat, lon }: LatLon): Promise<string | null>
     return null;
   }
 }
+
+/** The bundled seas are drawn coarser than the server's, and ten go by another name there. */
+const SERVER_NAMES: Record<string, string> = {
+  'Bahía de Campeche': 'Bay of Campeche',
+  'Bo Hai': 'Bohai Sea',
+  'Golfe du Lion': 'Gulf of Lion',
+  'Golfo San Jorge': 'San Jorge Gulf',
+  'Golfo de California': 'Gulf of California',
+  'Golfo de Panamá': 'Gulf of Panama',
+  'Inner Sea': 'Seto Inland Sea',
+  'Inner Seas': 'Sea of the Hebrides',
+  'Shelikhova Gulf': 'Shelikhov Gulf',
+  'The North Western Passages': 'Northwest Passage',
+};
+
+/** The id the server knows a bundled sea by, made as data/outlines.py makes it. */
+export function seaPlaceId(name: string): string {
+  const plain = (SERVER_NAMES[name] ?? name).normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  return `sea:${plain.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+}

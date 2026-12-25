@@ -49,6 +49,7 @@
 18.0179 -76.8099 | Kingston | Jamaica | America/Jamaica
 34.5553 69.2075 | Kabul | Afghanistan | Asia/Kabul
 -19.0544 -169.9187 | Alofi | Niue | Pacific/Niue
+-40.4169 176.2967 | Weber | New Zealand | Pacific/Auckland
 
 # Nobody lives here: the region or the country answers.
 23.5000 13.0000 | land:LY-MQ | Libya | Africa/Tripoli

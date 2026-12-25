@@ -2,7 +2,7 @@ import { describe, type Subject } from '../../shared/describe';
 import { OCEAN_FALLBACK } from '../../shared/pictures';
 import type { LatLon, Place } from '../../shared/types';
 import { type Get, openingNear } from '../../shared/wikipedia';
-import { marineNameAt } from './ocean';
+import { marineNameAt, seaPlaceId } from './ocean';
 
 /**
  * What the browser can find out about a place without our server, for when it
@@ -71,9 +71,10 @@ export async function findAlone(point: LatLon): Promise<Found | null> {
     photoCredit: '',
     timeZone,
   };
-  if (sea) return completeAlone({ place: { ...place, name: sea, oceanName: sea, isOcean: true, timeZone: nauticalZone(point.lon) }, facts: [] });
+  if (sea) return completeAlone({ place: { ...place, placeId: seaPlaceId(sea), name: sea, oceanName: sea, isOcean: true, timeZone: nauticalZone(point.lon) }, facts: [] });
   // Neither a sea nor an answer from Wikipedia: nothing can be said about this spot.
   if (near === undefined) return null;
+  // No id: only the server can say which town this is. Cards for it show encyclopedia text.
   const name = near?.title ?? (point.lat < -60 ? 'Antarctica' : 'Uncharted land');
   return completeAlone({ place: { ...place, name }, facts: [] });
 }

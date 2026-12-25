@@ -76,6 +76,8 @@ SMALL.push(
 );
 const KEEP = `ON CONFLICT (place_id) DO UPDATE SET ${AREA_COLUMNS.slice(1).map((c) => `${c} = excluded.${c}`).join(', ')}`;
 
+const KNOWN = readFileSync(join(here, 'known.sql'), 'utf8');
+
 const big = work ? new DatabaseSync(join(work, 'gazetteer.sqlite'), { readOnly: true }) : null;
 const BIG = {
   gazetteer: 'SELECT cell, id, name, lat, lon, code, cc, admin1, population, tz FROM gazetteer ORDER BY cell, id',
@@ -118,6 +120,7 @@ function loadLocal() {
     else insert(name, columns, rows());
   }
   insert('places', AREA_COLUMNS, AREAS, KEEP);
+  db.exec(KNOWN);
   db.exec('COMMIT');
   db.close();
   console.log(`Loaded ${written.toLocaleString('en')} rows in ${((Date.now() - began) / 1000).toFixed(1)} s.`);
@@ -167,6 +170,7 @@ async function writeSql() {
     else await insert(name, columns, rows());
   }
   await insert('places', AREA_COLUMNS, AREAS, KEEP);
+  await say(KNOWN);
   await new Promise((done) => out.end(done));
   console.log(`Wrote ${written.toLocaleString('en')} rows to ${part} files in ${sqlFolder}. Send them in order:`);
   console.log(`  for f in ${sqlFolder}/*.sql; do npx wrangler d1 execute CONTENT --remote --env staging --yes --file "$f" || break; done`);
