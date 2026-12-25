@@ -47,6 +47,10 @@
   animation: boot-slow 0.4s 10s forwards;
 }
 
+.boot__slow a {
+  color: inherit;
+}
+
 /* With JavaScript off, the page inside <noscript> is real and says what to do instead. */
 noscript:has(.boot) ~ .boot__slow {
   display: none;
