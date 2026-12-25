@@ -31,9 +31,10 @@ export interface GlobeViewProps {
 /** The slow push in on a newly picked spot. */
 export const APPROACH_MS = 3600;
 
+/** Lighter copies of the .jpg and .png beside them, which are kept as the originals. */
 export const GLOBE_PICTURES = {
-  surface: `/textures/earth-blue-marble.jpg?v=${__BUILD_ID__}`,
-  relief: `/textures/earth-topology.png?v=${__BUILD_ID__}`,
+  surface: `/textures/earth-blue-marble.webp?v=${__BUILD_ID__}`,
+  relief: `/textures/earth-topology.webp?v=${__BUILD_ID__}`,
 };
 
 const RETRY_MS = 1500;
