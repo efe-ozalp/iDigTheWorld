@@ -54,7 +54,9 @@ export default function TopicCards({ place, topic, topicName, grounding, prepare
 
   // A long card may have been scrolled; the next one starts at its top.
   const plate = useRef<HTMLElement>(null);
-  useEffect(() => plate.current?.scrollTo({ top: 0 }), [trailKey]);
+  useEffect(() => {
+    plate.current?.scrollTo({ top: 0 });
+  }, [trailKey]);
 
   return (
     <aside
