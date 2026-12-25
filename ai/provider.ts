@@ -19,7 +19,7 @@ export type AiErrorKind =
   | 'not_found' // no such model
   | 'rate_limit'
   | 'timeout'
-  | 'network' // the provider could not be reached at all
+  | 'network' // the connection could not be made, or was lost
   | 'refusal' // the model declined to answer
   | 'unusable' // it answered, but was cut off or never matched the schema
   | 'upstream'; // any other failure on the provider's side
@@ -37,12 +37,15 @@ export class AiError extends Error {
   readonly kind: AiErrorKind;
   /** Set when the model did answer, so the call was billed even though it is no use. */
   readonly usage?: TokenUsage;
+  /** Whether it is certain that nothing was billed: the API answered with an error status, or was never asked. */
+  readonly free: boolean;
 
-  constructor(kind: AiErrorKind, message: string, usage?: TokenUsage) {
+  constructor(kind: AiErrorKind, message: string, { usage, free = false }: { usage?: TokenUsage; free?: boolean } = {}) {
     super(message);
     this.name = 'AiError';
     this.kind = kind;
     this.usage = usage;
+    this.free = free || kind === 'config';
   }
 }
 
@@ -125,22 +128,41 @@ const usageOf = (usage: Anthropic.Usage): TokenUsage => ({
   cacheWrite: usage.cache_creation_input_tokens ?? 0,
 });
 
+/** Only an answer with an error status is certain not to be billed. After a lost connection the model may still have done the work. */
 function anthropicFailure(err: unknown): AiError {
   if (err instanceof AiError) return err;
-  if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
-    return new AiError('auth', 'The Anthropic API rejected the key in ANTHROPIC_API_KEY.');
+  const status = err instanceof Anthropic.APIError ? (err.status as number | undefined) : undefined;
+  if (status !== undefined && status >= 400) {
+    if (status === 401 || status === 403) return new AiError('auth', 'The Anthropic API rejected the key in ANTHROPIC_API_KEY.', { free: true });
+    if (status === 404) return new AiError('not_found', 'The Anthropic API does not know the configured model.', { free: true });
+    if (status === 429) return new AiError('rate_limit', 'Anthropic API rate limit reached.', { free: true });
+    // It gave up on work it had begun, which is not a refusal.
+    if (status === 504) return new AiError('timeout', 'The Anthropic API took too long to answer.');
+    // Only the status: the API's own message can quote the prompt, which may be about the daily sticker.
+    return new AiError('upstream', `The Anthropic API answered HTTP ${status}.`, { free: true });
   }
-  if (err instanceof Anthropic.NotFoundError) {
-    return new AiError('not_found', 'The Anthropic API does not know the configured model.');
-  }
-  if (err instanceof Anthropic.RateLimitError) return new AiError('rate_limit', 'Anthropic API rate limit reached.');
-  if (err instanceof Anthropic.APIConnectionTimeoutError) {
-    return new AiError('timeout', 'The Anthropic API took too long to answer.');
-  }
-  if (err instanceof Anthropic.APIConnectionError) return new AiError('network', 'Could not reach the Anthropic API.');
-  // Only the status: the API's own message can quote the prompt, which may be about the daily sticker.
-  if (err instanceof Anthropic.APIError) return new AiError('upstream', `The Anthropic API answered HTTP ${err.status}.`);
+  if (err instanceof Anthropic.APIConnectionTimeoutError || err instanceof Anthropic.APIUserAbortError) return tooLate();
+  if (err instanceof Anthropic.APIConnectionError) return new AiError('network', 'The connection to the Anthropic API failed.');
   return new AiError('upstream', 'Unexpected failure while calling the Anthropic API.');
+}
+
+const tooLate = () => new AiError('timeout', 'The Anthropic API took too long to answer.');
+
+/** Settles with the work, or fails when time is up, whatever the work is still waiting for. */
+async function within<T>(timeoutMs: number, work: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const stop = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(tooLate());
+      stop.abort();
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([work(stop.signal), late]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function anthropicProvider(env: AiSettings, job: AiJob): AiProvider {
@@ -154,26 +176,29 @@ function anthropicProvider(env: AiSettings, job: AiJob): AiProvider {
   const ask = async (request: CompletionRequest): Promise<Completion> => {
     const { system, user, timeoutMs, schema, effort = 'low' } = request;
     try {
-      const response = await client.messages.create(
-        {
-          model,
-          max_tokens: outputCeiling(request),
-          output_config: { effort, ...(schema ? { format: { type: 'json_schema' as const, schema } } : {}) },
-          ...(system ? { system } : {}),
-          messages: [{ role: 'user', content: user }],
-        },
-        { timeout: timeoutMs },
+      // The SDK's own timeout ends when the headers arrive. This one also covers an answer that stalls halfway.
+      const response = await within(timeoutMs, (signal) =>
+        client.messages.create(
+          {
+            model,
+            max_tokens: outputCeiling(request),
+            output_config: { effort, ...(schema ? { format: { type: 'json_schema' as const, schema } } : {}) },
+            ...(system ? { system } : {}),
+            messages: [{ role: 'user', content: user }],
+          },
+          { timeout: timeoutMs, signal },
+        ),
       );
       const usage = usageOf(response.usage);
-      if (response.stop_reason === 'refusal') throw new AiError('refusal', 'The model declined to answer.', usage);
+      if (response.stop_reason === 'refusal') throw new AiError('refusal', 'The model declined to answer.', { usage });
       // Anything but a normal finish may be cut short, or not match the schema.
       if (response.stop_reason !== 'end_turn') {
-        throw new AiError('unusable', `The model stopped early (${response.stop_reason}).`, usage);
+        throw new AiError('unusable', `The model stopped early (${response.stop_reason}).`, { usage });
       }
       const blocks = response.content.flatMap((block) => (block.type === 'text' ? [block.text] : []));
       // With a schema, the JSON is the last text block.
       const text = schema ? (blocks.at(-1) ?? '') : blocks.join('');
-      if (!text.trim()) throw new AiError('unusable', 'The model returned no text.', usage);
+      if (!text.trim()) throw new AiError('unusable', 'The model returned no text.', { usage });
       return { text, usage };
     } catch (err) {
       throw anthropicFailure(err);

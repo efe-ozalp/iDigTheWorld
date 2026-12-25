@@ -67,7 +67,7 @@ describe('the spending cap', () => {
 
 describe('a paid call', () => {
   const day = '2027-01-07';
-  const spentBy = async (answer: () => unknown, ctx = ctxAt(`${day}T10:00:00Z`)) => {
+  const spentBy = async (answer: () => unknown, ctx = ctxAt(`${day}T10:00:00Z`, '1')) => {
     const before = await committedMicrousd(ctx);
     vi.restoreAllMocks();
     const sent = fakeModel({ other: answer });
@@ -92,6 +92,37 @@ describe('a paid call', () => {
 
   it('counts at its worst case when it timed out, because the model may have finished', async () => {
     const { cost, error } = await spentBy(() => new Promise((_, reject) => setTimeout(() => reject(new DOMException('late', 'AbortError')), 1100)));
+    expect(error).toMatchObject({ kind: 'timeout' });
+    expect(cost).toBe(worstCaseMicrousd('claude-haiku-5-5', request));
+  });
+
+  it('counts at its worst case when the connection is lost or the answer is cut off', async () => {
+    const worst = worstCaseMicrousd('claude-haiku-5-5', request);
+    const lost = await spentBy(() => Promise.reject(new TypeError('Network connection lost.')));
+    expect(lost).toMatchObject({ cost: worst, error: { kind: 'network' } });
+    const half = await spentBy(() => new Response('{"id":"msg_1","type":"mess', { headers: { 'Content-Type': 'application/json' } }));
+    expect(half.cost).toBe(worst);
+    const page = await spentBy(() => new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html' } }));
+    expect(page.cost).toBe(worst);
+    // The API gave up on work it had begun.
+    expect((await spentBy(() => new Response('{}', { status: 504 }))).cost).toBe(worst);
+    for (const status of [400, 401, 404, 413, 429, 500, 529]) expect((await spentBy(() => new Response('{}', { status }))).cost).toBe(0);
+  });
+
+  it('cannot pass the cap when every connection is lost', async () => {
+    const ctx = ctxAt('2027-01-08T10:00:00Z', '0.01');
+    vi.restoreAllMocks();
+    const sent = fakeModel({ other: () => Promise.reject(new TypeError('Network connection lost.')) });
+    for (let i = 0; i < 40; i++) await paidModels(ctx, 1)('card', request).catch(() => {});
+    expect(sent).toHaveLength(Math.floor(10_000 / worstCaseMicrousd('claude-haiku-5-5', request)));
+    expect(await committedMicrousd(ctx)).toBeLessThanOrEqual(10_000);
+  });
+
+  it('gives up on an answer that stalls after its headers', async () => {
+    const stalled = () => new Response(new ReadableStream({ start: (c) => c.enqueue(new TextEncoder().encode('{"id":')) }), { headers: { 'Content-Type': 'application/json' } });
+    const started = Date.now();
+    const { cost, error } = await spentBy(stalled);
+    expect(Date.now() - started).toBeLessThan(1500);
     expect(error).toMatchObject({ kind: 'timeout' });
     expect(cost).toBe(worstCaseMicrousd('claude-haiku-5-5', request));
   });

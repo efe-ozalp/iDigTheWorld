@@ -12,8 +12,10 @@ import { AiError, getProvider, type AiJob, type Completion, type CompletionReque
  * call that cannot be reserved is not made.
  *
  * The cap is a promise about money, so a call whose cost is unknown counts at
- * its worst case. That is a call that timed out, or one whose request died
- * before it could settle: the model may well have done the work.
+ * its worst case. That is a call that timed out, lost its connection or got half
+ * an answer, or one whose request died before it could settle: the model may
+ * well have done the work. Only a call that the API refused with an error
+ * status, or that was never sent, counts as nothing.
  */
 
 /** The day's money is gone, or the part of it this caller may use. */
@@ -122,7 +124,7 @@ export async function settle(ctx: Ctx, id: string, microusd: number): Promise<vo
 function costOfFailure(err: unknown, model: string, reserved: number): number {
   if (!(err instanceof AiError)) return reserved;
   if (err.usage) return costMicrousd(model, err.usage);
-  return err.kind === 'timeout' ? reserved : 0;
+  return err.free ? 0 : reserved;
 }
 
 /** The models, paid for from today's budget up to a share of the cap. */
