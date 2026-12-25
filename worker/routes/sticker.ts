@@ -3,7 +3,7 @@ import { requireAdmin } from '../../server/admin.js';
 import { preview, skip } from '../../server/daily/admin.js';
 import { serveArt } from '../../server/daily/artwork.js';
 import { startDig, surface, swim } from '../../server/daily/digs.js';
-import { checkTomorrow, fillReserve } from '../../server/daily/reserve.js';
+import { checkTomorrow, fillReserve, rescueToday } from '../../server/daily/reserve.js';
 import { claim, daily, myDaily, openHint } from '../../server/daily/today.js';
 import { HttpError, privateJson, publicJson, readObject, readPoint } from '../../server/http.js';
 import type { Ctx, Route } from '../../server/modules.js';
@@ -102,6 +102,7 @@ export const stickerRoutes: Route[] = [
 ];
 
 export const stickerJobs: Job[] = [
+  { cron: '5 0 * * *', name: 'sticker: rescue today', run: (ctx) => rescueToday(ctx) },
   { cron: '0 12 * * *', name: 'sticker: fill the reserve', run: (ctx) => fillReserve(ctx) },
   { cron: '0 23 * * *', name: 'sticker: check tomorrow', run: (ctx) => checkTomorrow(ctx) },
 ];

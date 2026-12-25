@@ -1,13 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Hint } from '../../shared/contracts.js';
 import { testCtx, testEnv } from '../../test/helpers.js';
+import { antipode } from '../../shared/geo.js';
 import { addDays } from '../http.js';
 import type { Candidate, HintModule } from '../modules.js';
 import { places } from '../places.js';
 import { skip } from './admin.js';
-import { plainHints } from './plainHints.js';
+import { plainHints, whereToStart } from './plainHints.js';
 import { readyPick } from './picks.js';
-import { checkTomorrow, fillReserve, type Suppliers } from './reserve.js';
+import { checkTomorrow, fillReserve, rescueToday, type Suppliers } from './reserve.js';
 
 const db = testEnv.GAME;
 const TODAY = '2026-12-24';
@@ -33,11 +34,20 @@ const make = (i: number, over: Partial<Candidate> = {}): Candidate => ({
 });
 const pool = Array.from({ length: 40 }, (_, i) => make(i));
 
+/** As the hint writer reports a place it can say nothing safe about. */
+const aboutThePlace = (message: string) => Object.assign(new Error(message), { name: 'HintError' });
+/** As it reports that it cannot be used at all: here, the day's money is gone. */
+const noBudget: HintModule['write'] = async () => {
+  throw Object.assign(new Error('The AI budget is used up.'), { name: 'BudgetError' });
+};
+
 /** Fixed places and hints, with the clock still the test's own. */
-function suppliers(list: Candidate[] = pool, write: HintModule['write'] = async () => HINTS): Suppliers & { sources: string[] } {
+function suppliers(list: Candidate[] = pool, write: HintModule['write'] = async () => HINTS): Suppliers & { sources: string[]; lookups: string[] } {
   const sources: string[] = [];
+  const lookups: string[] = [];
   return {
     sources,
+    lookups,
     candidates: { list: async () => list },
     hints: { write },
     places: {
@@ -45,6 +55,10 @@ function suppliers(list: Candidate[] = pool, write: HintModule['write'] = async 
       byId: async (id) => {
         const found = list.find((one) => one.placeId === id);
         return found ? { ...found, summary: 'A town.', photoUrl: '', photoCredit: '' } : null;
+      },
+      at: async (point, ctx) => {
+        lookups.push(`${point.lat},${point.lon}`);
+        return places.at(point, ctx);
       },
       sources: async (id) => {
         sources.push(id);
@@ -119,7 +133,7 @@ describe('filling the reserve', () => {
     const bad = new Set(pool.slice(0, 20).map((place) => place.placeId));
     const from = suppliers(pool, async (place) => {
       if (!bad.has(place.placeId!)) return HINTS;
-      if (Number(place.placeId!.slice(3)) % 2) throw new Error(`Cannot write about ${place.name}`);
+      if (Number(place.placeId!.slice(3)) % 2) throw aboutThePlace(`Cannot write about ${place.name}`);
       return [HINTS[0], HINTS[1], { ...HINTS[2], text: `It is ${place.name.toUpperCase()}!` }, HINTS[3]];
     });
     // A day may give up after five bad places; the next run tries again.
@@ -130,20 +144,54 @@ describe('filling the reserve', () => {
   });
 
   it('never writes a place name to the log, even when everything fails', async () => {
-    await fillReserve(ctx, suppliers(pool, async (place) => { throw new Error(place.name); }));
+    await fillReserve(ctx, suppliers(pool, async (place) => { throw aboutThePlace(place.name); }));
     vi.spyOn(testEnv.ART, 'put').mockRejectedValue(new Error('gn:1003 failed'));
     await fillReserve(ctx, suppliers());
     const text = printed.join('\n');
     expect(text).toContain('daily.hints_failed');
+    await db.prepare('DELETE FROM daily').run();
+    await fillReserve(ctx, suppliers(pool, async (place) => { throw new Error(place.name); }));
+    expect(printed.join('\n')).toContain('daily.writer_down');
     expect(text).toContain('daily.pick_failed');
     expect(text).not.toMatch(/town|gn:|Farland/);
   });
 
-  it('leaves the later days for the next run when no hints come, but not today', async () => {
-    await fillReserve(ctx, suppliers(pool, async () => { throw new Error('model down'); }));
+  it('leaves the later days for the next run when no place gets safe hints, but not today', async () => {
+    await fillReserve(ctx, suppliers(pool, async () => { throw aboutThePlace('nothing safe to say'); }));
     const all = await rows();
     expect(all.map((row) => row.day)).toEqual([TODAY]);
     expect(JSON.parse(all[0].why)).toMatchObject({ hints: 'plain' });
+  });
+
+  it('stops at the first sign that the writer cannot be used, with plain hints for that day', async () => {
+    let asked = 0;
+    const from = suppliers(pool, (...given) => {
+      asked += 1;
+      return noBudget(...given);
+    });
+    await fillReserve(ctx, from);
+    expect((await rows()).map((row) => row.day)).toEqual([TODAY]);
+    expect(asked).toBe(1);
+    // One place and its company, with five texts asked for each.
+    expect(from.sources).toHaveLength(25);
+
+    // The same with only the last day missing: it is filled too.
+    await fillReserve(ctx, suppliers());
+    await db.prepare('DELETE FROM daily WHERE day = ?1').bind(addDays(TODAY, 7)).run();
+    await fillReserve(ctx, from);
+    const last = (await rows()).at(-1)!;
+    expect([last.day, JSON.parse(last.why).hints]).toEqual([addDays(TODAY, 7), 'plain']);
+  });
+
+  it('stops when pictures cannot be kept, before paying for more hints', async () => {
+    let asked = 0;
+    vi.spyOn(testEnv.ART, 'put').mockRejectedValue(new Error('down'));
+    await fillReserve(ctx, suppliers(pool, async () => {
+      asked += 1;
+      return HINTS;
+    }));
+    expect(asked).toBe(1);
+    expect(await rows()).toEqual([]);
   });
 
   it('recovers a day left half made by a job that died', async () => {
@@ -171,6 +219,15 @@ describe('filling the reserve', () => {
     expect(read).toContain(chosen);
     expect(read.size).toBe(5);
   });
+
+  it('looks up other digging spots too when it makes plain hints', async () => {
+    const from = suppliers(pool, noBudget);
+    await checkTomorrow(ctx, from);
+    const pick = (await readyPick(addDays(TODAY, 1), ctx))!;
+    const { lat, lon } = antipode(pick);
+    expect(from.lookups).toContain(`${lat},${lon}`);
+    expect(new Set(from.lookups).size).toBe(5);
+  });
 });
 
 describe('the check at 23:00', () => {
@@ -186,7 +243,7 @@ describe('the check at 23:00', () => {
   });
 
   it('raises an alert and falls back to plain hints when the writer is down', async () => {
-    await checkTomorrow(late, suppliers(pool, async () => { throw new Error('model down'); }));
+    await checkTomorrow(late, suppliers(pool, noBudget));
     const pick = await readyPick(tomorrow, late);
     expect(pick!.hints.map((hint) => [hint.level, hint.kind])).toEqual([[1, 'region'], [2, 'culture'], [3, 'giveaway'], [4, 'antipode']]);
     expect(pick!.hints.map((hint) => hint.text).join(' ')).not.toContain(pick!.place);
@@ -198,9 +255,40 @@ describe('the check at 23:00', () => {
   });
 });
 
+describe('the rescue after midnight', () => {
+  const midnight = testCtx(`${TODAY}T00:05:00Z`);
+
+  it('does nothing when today has its sticker, however empty the rest is', async () => {
+    await rescueToday(midnight, suppliers());
+    const before = await rows();
+    expect(before.map((row) => row.day)).toEqual([TODAY]);
+    printed = [];
+    await rescueToday(midnight, suppliers(pool, async () => { throw new Error('not needed'); }));
+    expect(await rows()).toEqual(before);
+    expect(printed).toEqual([]);
+  });
+
+  it('gives today a sticker after the check at 23:00 failed', async () => {
+    const eve = testCtx(`${addDays(TODAY, -1)}T23:00:00Z`);
+    const store = vi.spyOn(testEnv.ART, 'put').mockRejectedValue(new Error('down'));
+    await expect(checkTomorrow(eve, suppliers())).rejects.toThrow('Tomorrow has no sticker');
+    store.mockRestore();
+    await rescueToday(midnight, suppliers());
+    expect(await readyPick(TODAY, midnight)).not.toBeNull();
+    expect(printed.join('\n')).toContain('daily.today_missing');
+  });
+
+  it('makes do with plain hints, and fails loudly when there is nothing to pick from', async () => {
+    await expect(rescueToday(midnight, suppliers([]))).rejects.toThrow('Today has no sticker');
+    await rescueToday(midnight, suppliers(pool, noBudget));
+    expect((await readyPick(TODAY, midnight))!.hints).toHaveLength(4);
+  });
+});
+
 describe('plain hints', () => {
   it('say where without saying what', async () => {
-    const texts = (await plainHints(make(3, { name: 'Bogotá', continent: 'SA', lat: 4.6, lon: -74.1 }), places, ctx)).map((hint) => hint.text);
+    const bogota = make(3, { name: 'Bogotá', continent: 'SA', lat: 4.6, lon: -74.1 });
+    const texts = plainHints(bogota, await whereToStart(bogota, places, ctx)).map((hint) => hint.text);
     expect(texts).toEqual([
       'Look in South America, north of the Equator and in the tropics.',
       'When the sun stands at noon over Greenwich, a sundial there would say about 7 in the morning.',

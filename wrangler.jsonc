@@ -35,7 +35,7 @@
   },
 
   // UTC. Every time a job in worker/routes/*.ts uses must be listed here; a test checks.
-  "triggers": { "crons": ["0 12 * * *", "0 23 * * *", "20 0 * * *", "0 3 * * SUN"] },
+  "triggers": { "crons": ["0 12 * * *", "0 23 * * *", "5 0 * * *", "20 0 * * *", "0 3 * * SUN"] },
 
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Governor"] }],
 

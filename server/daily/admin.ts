@@ -87,7 +87,7 @@ export async function skip(
   if (!old) throw new HttpError(404, 'not_found');
 
   const others = (await from.candidates.list(ctx)).filter((place) => place.placeId !== old.placeId);
-  const next = await prepare(day, others, day === today, from, ctx, Date.now() + PATIENCE_MS);
+  const next = await prepare(day, others, day === today ? 'always' : 'never', from, ctx, Date.now() + PATIENCE_MS);
   // Nothing else to choose, or no hints could be written. The old pick stays.
   if (!next) throw new HttpError(503, 'unavailable', { message: 'No other place could be prepared. The pick has not changed.' });
 

@@ -1,4 +1,5 @@
 import { ai } from '../../../config/ai.js';
+import { sticker } from '../../../config/sticker.js';
 import { requireAdmin } from '../../../server/admin.js';
 import type { GovernorStatus } from '../../../server/governor.js';
 import { addDays, dayOf, privateJson } from '../../../server/http.js';
@@ -12,6 +13,8 @@ interface AdminHealth {
   databases: Record<'content' | 'game', { ok: boolean; ms: number }>;
   /** Whether there is a sticker today, and how many of the coming days are ready. Never which place. */
   daily: { live: boolean; readyAhead: number } | null;
+  /** What needs somebody's attention before players notice. Empty when all is well. */
+  warnings: string[];
   /** The latest run of each scheduled job. */
   jobs: { name: string; ranAt: string; ok: boolean; ms: number }[] | null;
   wikimedia: GovernorStatus | null;
@@ -44,6 +47,16 @@ async function daily(ctx: Ctx): Promise<AdminHealth['daily']> {
     .all<{ day: string }>();
   const days = results.map((row) => row.day);
   return { live: days.includes(today), readyAhead: days.filter((day) => day > today).length };
+}
+
+function dailyWarnings(daily: AdminHealth['daily']): string[] {
+  if (!daily) return ['The daily stickers could not be checked.'];
+  const warnings = [];
+  if (!daily.live) warnings.push('There is no sticker today.');
+  if (daily.readyAhead < sticker.lowReserveDays) {
+    warnings.push(`Stickers are ready for only ${daily.readyAhead} of the coming days. Below ${sticker.lowReserveDays} is too few.`);
+  }
+  return warnings;
 }
 
 async function jobs(ctx: Ctx): Promise<AdminHealth['jobs']> {
@@ -95,6 +108,7 @@ export async function adminHealth(request: Request, ctx: Ctx): Promise<Response>
     checkedAt: ctx.now().toISOString(),
     databases: { content, game },
     daily: parts[0],
+    warnings: dailyWarnings(parts[0]),
     jobs: parts[1],
     wikimedia: parts[2],
     model: {

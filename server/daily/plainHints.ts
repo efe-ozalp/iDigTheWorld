@@ -30,17 +30,22 @@ function sunTime(lon: number): string {
   return hour < 12 ? `about ${hour} in the morning` : hour < 18 ? `about ${hour - 12} in the afternoon` : `about ${hour - 12} at night`;
 }
 
-/**
- * Hints made from nothing but a place's position and the letters of its name.
- * The last resort: used only when a day is about to begin and no written hints
- * could be had, so that a silent AI provider never costs the world a sticker.
- */
-export async function plainHints(target: Candidate, places: PlaceModule, ctx: Ctx): Promise<Hint[]> {
+/** Where to dig from to come up at a place, in words that fit after "set your explorer down". */
+export async function whereToStart(target: Candidate, places: PlaceModule, ctx: Ctx): Promise<string> {
   const start = antipode(target);
   const from = await places
     .at(start, ctx)
     .then(({ place }) => (place.isOcean ? `in the ${place.name.replace(/^the /i, '')}` : `in ${place.country || place.name}`))
     .catch(() => `${half(start.lat)} of the Equator`);
+  return `${from}, ${belt(start.lat)}`;
+}
+
+/**
+ * Hints made from nothing but a place's position and the letters of its name.
+ * The last resort: used only when a day is about to begin and no written hints
+ * could be had, so that a silent AI provider never costs the world a sticker.
+ */
+export function plainHints(target: Candidate, start: string): Hint[] {
   const letters = Array.from(target.name.normalize('NFC')).filter((letter) => /\p{L}/u.test(letter));
 
   return [
@@ -57,6 +62,6 @@ export async function plainHints(target: Candidate, places: PlaceModule, ctx: Ct
       kind: 'giveaway',
       text: `The name on the sticker begins with “${letters[0]?.toUpperCase() ?? '?'}” and has ${letters.length} letters.`,
     },
-    { level: 4, kind: 'antipode', text: `To come up there, set your explorer down ${from}, ${belt(start.lat)}.` },
+    { level: 4, kind: 'antipode', text: `To come up there, set your explorer down ${start}.` },
   ];
 }
