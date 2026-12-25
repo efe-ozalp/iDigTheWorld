@@ -1,4 +1,3 @@
-import { ai } from '../config/ai.js';
 import { log } from '../server/log.js';
 import type { Ctx, HintModule, SourceText } from '../server/modules.js';
 import { places } from '../server/places.js';
@@ -277,8 +276,6 @@ export const hints: HintModule = {
       log.error('config.missing', { setting: 'ANTHROPIC_API_KEY' });
       throw new AiError('config', 'No model is set up to write hints.');
     }
-    const set = await writeHints(place, sources, await antipodeFacts(place, ctx), paidModels(ctx, SHARES.hints));
-    log.info('ai.hints_written', { count: ai.hintPromptVersion });
-    return set;
+    return writeHints(place, sources, await antipodeFacts(place, ctx), paidModels(ctx, SHARES.hints));
   },
 };
