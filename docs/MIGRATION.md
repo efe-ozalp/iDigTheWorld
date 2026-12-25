@@ -1,26 +1,19 @@
-# Migration: Databricks to Cloudflare
+# Migration: from the hackathon app to Cloudflare
 
 Status: **approved** on 2026-12-24. The cutover itself (stage 5) still needs its own go-ahead. See [ARCHITECTURE.md](ARCHITECTURE.md) for why and [CONTRACTS.md](CONTRACTS.md) for what.
 
-**Owner** steps need someone with the Databricks, Cloudflare, GitHub or domain account. **Lead** steps are done by the lead engineer through pull requests. Nobody starts stage 5 without the owner's written go-ahead.
+**Owner** steps need someone with the Cloudflare, GitHub or domain account. **Lead** steps are done by the lead engineer through pull requests. Nobody starts stage 5 without the owner's written go-ahead.
 
 Two facts shape this plan:
 
-- **Nothing needs copying from Databricks.** It holds no database. The only data to bring over is in players' own browsers (stage 6).
+- **There is nothing to copy.** The hackathon app had no database, and it was never open to the public.
 - **A passport belongs to a web address.** The cookie and the old browser storage don't follow players to a new domain. So the final domain must be chosen *before* the first public player, not after.
 
-## Stage 0. Protect the live app
+## Stage 0. Keep the hackathon version
 
-Do this before the first swarm PR is merged, because `main` will stop being something Databricks can run.
+*Done on 2026-12-24.* The code as it was at MadHacks is kept as the tag `madhacks-2026` and the branch `legacy/databricks`. It is a record only: Databricks is no longer used, so nothing has to be kept working there, and `main` is free to change.
 
-1. **Owner:** in Databricks, note the commit that is deployed now. Check that "auto deploy on push" is off.
-2. **Lead:** tag today's code `madhacks-2026` and create the branch `legacy/databricks` from it. Push both. No history is changed. *Done on 2026-12-24, at commit `5913854`.*
-3. **Owner:** set the app's Git reference to the branch `legacy/databricks` and deploy once.
-4. **Owner:** open the app, make one dig, and check that `/api/health` is happy.
-
-*Undo:* set the Git reference back to the noted commit and deploy.
-
-From here, `main` and Databricks are independent. `server.js` and `app.yaml` stay on `main` until stage 7, but only `legacy/databricks` is promised to run there.
+Until staging is up, the app runs only on a developer's machine.
 
 ## Stage 1. Accounts and secrets
 
@@ -98,24 +91,11 @@ Everything here must pass before production is set up.
 - [ ] `/api/health` answers 200.
 - [ ] The privacy page and credits open.
 
-## Stage 6. Bring old passports across
+## Stage 6. After launch
 
-The new site can't read storage that belongs to the Databricks address, so the player carries it over.
-
-1. **Lead:** on `legacy/databricks`, add one small notice: "We've moved. Take your passport with you." The button opens the new site with the passport in the link's fragment (`#passport=…`), a part of the address that browsers don't send to servers.
-2. **Owner:** deploy that branch on Databricks.
-3. The new site shows what it found, asks, then calls `POST /api/passport/import`. Only sticker IDs we issued are accepted. Everything else about the sticker is looked up on the server.
-4. On the new site, any passport already in that browser's own storage is imported the same way on first load. The stored copy is left alone.
-
-Importing twice changes nothing. *Undo:* remove the notice and redeploy the branch. The old passport is never deleted from the old address.
-
-Expect few of these. Databricks apps can't be opened by the public, so only people with access to that workspace have a passport there.
-
-## Stage 7. Retire Databricks
-
-1. **Owner:** leave the app in place, marked legacy. Free Edition stops it after 24 hours anyway. **Don't delete it.**
-2. **Lead:** after 30 quiet days, remove `server.js`, `app.yaml` and the Databricks notes from `main`. The Databricks model provider stays in `ai/provider.ts`, and the branch and tag stay for good.
-3. **Lead:** update the README (live link, how to play, architecture, credits, "Built at MadHacks 2026, 1st place") and `CLAUDE.md`.
+1. **Lead:** update the README (live link, how to play, architecture, credits, "Built at MadHacks 2026, 1st place") and `CLAUDE.md`.
+2. **Lead:** after the first week, compare real traffic and spending with the estimates in the architecture, and adjust the limits.
+3. **Owner:** the Databricks app can be deleted whenever it suits. Nothing depends on it.
 
 ## Rolling back after launch
 
@@ -129,17 +109,14 @@ Expect few of these. Databricks apps can't be opened by the public, so only peop
 | Hosting spending runs away | The Cloudflare limit blocks API calls. The globe still digs, without stamps | Stamps and claims while blocked |
 | `game` data damaged | Close the API, restore with Time Travel to the minute before, reopen | Play since that minute |
 | `content` data damaged | Reload the gazetteer. Places and cards refill as they are visited | Stored cards, about $0.0015 each to rewrite |
-| Everything is down | Serve the static app alone | Stamps, cards and the daily sticker until fixed |
+| Everything is down | There is no older site to fall back to. Serve the static app alone | Stamps, cards and the daily sticker until fixed |
 
 **A rollback doesn't undo database changes.** So every schema change comes in two releases. The first only adds, and works with both the old and new code. The second removes the old part at least a week later. A PR that adds and removes in one go is refused.
-
-**Going back to Databricks isn't a public fallback**, because that app can't be opened by the public. It remains available to the people who can open it today.
 
 ## Sources
 
 Read on 2026-12-24.
 
-- Databricks, deploying a branch, tag or commit: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/deploy
 - Cloudflare, rollbacks and their limits: https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/
 - Cloudflare, custom domains: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 - Cloudflare, deploying from GitHub Actions: https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/

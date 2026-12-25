@@ -11,7 +11,6 @@ This file records the team's decisions. Follow them. When a decision changes, up
 - `npm test`: unit and route tests. The server's run inside the Workers runtime with real local databases, and nothing reaches the network.
 - `npx playwright test`: plays a dig in a real browser. Run `npx playwright install chromium` once first.
 - `npm run build:worker`: builds the public app into `dist-worker/`.
-- `npm run build`, `npm start`, `npm run dev:node`: the hackathon version for Databricks, built into `dist/` and `dist-server/`. Kept working until the cutover.
 
 The app runs with no settings. For AI cards, copy `.env.example` to `.env.local` and fill in a provider.
 
@@ -31,18 +30,18 @@ The app runs with no settings. For AI cards, copy `.env.example` to `.env.local`
 
 ## Going worldwide (in progress)
 
-The app is being moved from Databricks to Cloudflare and opened to the public. `docs/ARCHITECTURE.md` says why and how, `docs/CONTRACTS.md` defines every type, route and table, and `docs/SWARM_LOG.md` records progress. Where they differ from the older notes in this file, they win. The rules on this page about design, naming, photo licences and fallbacks still apply in full.
+The app is moving to Cloudflare and being opened to the public. Databricks is no longer used for anything, neither hosting nor AI. `docs/ARCHITECTURE.md` says why and how, `docs/CONTRACTS.md` defines every type, route and table, and `docs/SWARM_LOG.md` records progress. Where they differ from the older notes in this file, they win. The rules on this page about design, naming, photo licences and fallbacks still apply in full.
 
 - One hidden sticker a day for the whole world. The only stake is missing it: no leaderboards, scores, ranks or streaks, and hints are free.
 - The day's location stays on the server. It must never appear in a response, header, log or built file before the player finds it.
 - No names, emails or free text from players. They may be children.
 - The bundled objects and particles stay for now. The team is looking for free replacements, and that has to be settled before the public launch.
-- Databricks runs the branch `legacy/databricks`, which holds the hackathon version. Every change to `main` goes through a pull request.
+- The hackathon version is kept as the tag `madhacks-2026` and the branch `legacy/databricks`, as a record only. Every change to `main` goes through a pull request.
 
 ## Phases
 
 1. Done. Scaffold, shared types, mock data, globe, pin drop, antipode.
-2. Done. Dig animation and its three triggers; Node server, `app.yaml` and `/api/health` for Databricks.
+2. Done. Dig animation and its three triggers; the hackathon's Node server, since removed.
 3. Done. Real data: geocoding, ocean detection, photo lookup with fallbacks, surface screen, origin card. `src/lib/place.ts` looks a coordinate up and never rejects. Still to come from this list: Wikivoyage text (wanted as AI grounding, so it moves to phase 4) and bundled fallback photos for land (a land place with no photo shows the plain paper page; open water falls back to one bundled ocean photo).
 4. Done. AI: `/api/card` writes a card from the place, the trail and the grounding text (`ai/card.ts` holds the prompt and the validation). The browser side is `src/lib/ai.ts` (memory and `localStorage` cache, encyclopedia summary when the model fails) and `TopicCards.tsx` (the recursive cards, ending in bedrock at depth 5). Each topic's opening card is requested as soon as a place's page opens.
 5. Ocean arrival screen with details about the body of water, and "Swim to nearest land". The swim is built: an ocean arrival has a "Swim to nearest coast" button, which finds the nearest named coast from the bundled coastline (`src/lib/coast.ts`) and opens that place's page. Still to do: approximate depth and what lives there.
@@ -76,38 +75,31 @@ Interaction decisions:
 - React, Vite and TypeScript. The globe is `react-globe.gl`.
 - Antipode: latitude is negated; longitude gets 180 added and is wrapped to the range -180 to 180.
 - Shared data shapes live in `shared/types.ts` (`Place`, `TopicCard`, `Dig`). `Place` carries an IANA `timeZone`, and the UI renders the local clock live from it.
-- Reverse geocoding: `/api/geocode` calls Nominatim with a User-Agent (contact from `NOMINATIM_CONTACT`) and caches results by rounded latitude and longitude so we stay under 1 request per second. If it fails or times out, the browser falls back to BigDataCloud's free client endpoint.
+- Place names come from our own copy of the GeoNames gazetteer, through `/api/place`. Nominatim and BigDataCloud are not used: their terms don't allow a public app like this one.
 - Until the AI cards exist, a place's summary is the opening of its Wikipedia article and its facts are the sentences that follow.
 - Time zones come from the `tz-lookup` package on land and from nautical time (one hour per 15° of longitude) at sea.
 - Photos, in order (`src/lib/photos.ts`): the photographs in the place's own Wikipedia article (lead image, then the rest), the place's Wikidata image, Commons photos taken within 10 km, a Commons search for the place's name, then one bundled ocean photo for open water. Maps, flags and charts are skipped, and so are astronaut photos in the coordinate search, because they are tagged with the point under the spacecraft and show somewhere else.
 - Photo credits: photos fetched live may carry any Commons licence. Always show the credit: the author and licence name, linked to the Commons file page, in a small italic caption.
 - Text may be laid over photos. Never edit or crop the image file itself; `object-fit` only changes how it is framed on screen.
 - Grounding text: the Wikipedia REST summary, plus Wikivoyage when available.
-- Wikipedia, Wikivoyage, Commons and BigDataCloud are called from the browser, because outbound internet from Databricks may be restricted. `/api` is for AI and geocoding only.
+- Our server fetches a place's text and photo from Wikimedia once, stores them, and serves them to everyone. The browser calls Wikimedia itself only when our server is slow or down, and what it finds that way is shown but never stored.
 
 ## AI
 
-- `ai/provider.ts` picks the backend from `AI_PROVIDER` (`databricks` or `anthropic`).
-- Databricks, the default: the Foundation Model API through OpenAI-compatible chat completions at `{DATABRICKS_HOST}/serving-endpoints`. The endpoint name comes from `DATABRICKS_MODEL_ENDPOINT` and defaults to `databricks-llama-4-maverick`, because Claude and GPT endpoints are rate-limited to zero on Free Edition. On Databricks the app's service principal authenticates; locally use `DATABRICKS_TOKEN`.
-- Anthropic: the key comes from `ANTHROPIC_API_KEY`, and the model only from `ANTHROPIC_MODEL` with nothing hardcoded (`claude-haiku-5-5` in `.env.example`; `claude-sonnet-5-5` is the step up). Use the official SDK.
+- `ai/provider.ts` is the one place that talks to a model. Anthropic is the only backend; the interface is kept so another could be added.
+- Anthropic: the key comes from `ANTHROPIC_API_KEY`, and the model only from `ANTHROPIC_MODEL` with nothing hardcoded (`claude-haiku-5-5` for writing and checking cards, `claude-sonnet-5-6` for the daily hints). Use the official SDK.
 - The topics are `cuisine`, `culture`, `history` and `biosphere` (`TOPICS` in `shared/types.ts`); the AI writes cards for these four. Open water offers only `biosphere`.
-- Cards must be specific. Before each card request the browser gathers reference text about that card's own subject (`src/lib/grounding.ts`): the matching sections of the place's Wikipedia article and the articles found by searching for the subject. The prompt bans filler and guesses ("likely", "rich heritage") and asks for named peoples, events, dishes and species, falling back to true facts about the region when the town is obscure.
-- Every card request sends the place name, the topic path so far and the Wikipedia grounding text. Tell the model to stay consistent with the grounding text and not to invent specific names, dates or statistics it cannot support.
-- Require JSON matching `TopicCard`, validate it, and retry once on bad JSON. For Llama, give a JSON-only instruction and strip code fences before parsing.
-- Cache responses by place and topic path, in memory and in `localStorage`.
+- Cards must be specific. Before each card is written the server gathers reference text about that card's own subject: the matching sections of the place's Wikipedia article and the articles found by searching for the subject. The prompt bans filler and guesses ("likely", "rich heritage") and asks for named peoples, events, dishes and species, falling back to true facts about the region when the town is obscure.
+- The browser sends only a place ID and a topic path. The server gathers the source text, and every fact on a card must be supported by it.
+- Require JSON matching `TopicCard`, validate it, and retry once if it doesn't match.
+- Each card is written once per place and topic path, stored, and served to everyone.
 - If the model is slow or fails, show the Wikipedia summary as the card instead of an error.
 
 ## Deployment
 
-- Primary: Databricks Apps (Free Edition), deployed from the public GitHub repo, for the Databricks prize track. Vercel is the backup and uses the same code.
-- `server.js` serves `dist/` and mounts the `/api` handlers. It listens on `DATABRICKS_APP_PORT`, then `PORT`, then 8000. `app.yaml` runs `npm run start`.
-- On deploy, Databricks runs `npm install`, then `npm run build`, then the `app.yaml` command. It may skip `devDependencies`, so anything the build needs (Vite and its React plugin) stays in `dependencies`.
-- `/api` handlers stay in the format Vercel runs: one file per route directly in `api/`, exporting functions named after HTTP methods that take a `Request` and return a `Response`. `server/adapter.js` runs the same handlers under `server.js` and under the Vite dev middleware.
-- In server-side TypeScript (`api/`, `ai/`, `server/`), write relative imports with a `.js` extension (`../ai/provider.js`). Vercel needs it, and Vite resolves it to the `.ts` file.
-- `/api/health` reports whether the model endpoint answers and whether `nominatim.openstreetmap.org`, `en.wikipedia.org` and `api.anthropic.com` are reachable from the server. Check it after every deploy.
-- To deploy to Databricks: create a custom app from the Git repository, add the serving endpoint as a Model resource with "Can query", then Deploy > From Git with branch `main`. Build and app logs are at `<app-url>/logz`.
-- Free Edition stops an app 24 hours after it was last started or deployed, so restart it before a demo.
-- Databricks' docs (November 2026) mark the `databricks-*` foundation model serving endpoints as Legacy in the app resource picker and steer new work to Unity Gateway model services. We use the serving endpoint because it is what Free Edition is known to answer on. If it stops answering, check `/api/health` first, then look at the Unity Gateway route.
+- Cloudflare Workers, deployed by GitHub Actions. `docs/MIGRATION.md` has the steps to launch and to roll back. Nothing is deployed to production without the owner's go-ahead.
+- In server-side TypeScript (`worker/`, `ai/`, `server/`), write relative imports with a `.js` extension (`../ai/provider.js`).
+- `/api/health` says whether the database answers and today's sticker is live. It never calls the model.
 
 ## Design direction: Utopian Scholastic
 
@@ -128,12 +120,10 @@ Think 1990s DK Eyewitness books and Encarta CD-ROMs: optimistic, wonder-driven, 
 ```
 worker/     the public app's server: router, routes/ (one file per area), scheduled jobs
 server/     modules the routes share: players, places, limits. modules.ts says what each offers
-ai/         provider.ts (the Databricks and Anthropic backends), card and hint writing
+ai/         provider.ts (the model backend), card and hint writing
 shared/     types.ts, contracts.ts and geo.ts, imported by both the client and the server
 config/     settings for the sticker, AI and limits
 migrations/ the two databases: content (the world) and game (players)
-api/, server.js, server/adapter.js, server/routes.ts, app.yaml
-            the hackathon server for Databricks. Frozen; removed after the cutover
 src/        the React app: components/, lib/, data/, styles/
 public/     Earth textures, bundled photos, the topic objects (objects/), particles/ and stickers/
 ```
