@@ -19,8 +19,5 @@
     "shared",
     "test",
     "vitest.config.ts"
-  ],
-  "exclude": [
-    "server/routes.ts"
   ]
 }

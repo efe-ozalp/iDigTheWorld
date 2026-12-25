@@ -1,0 +1,127 @@
+name: Preview
+
+# A temporary copy of the app for each pull request, at its own address. It has
+# its own databases and no AI key (see "previews" in wrangler.jsonc), and goes
+# away when the pull request is closed.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions: {}
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+
+env:
+  WRANGLER_HIDE_BANNER: 'true'
+  PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+
+jobs:
+  ready:
+    name: Is there somewhere to deploy to?
+    # Never for a pull request from a fork: that is somebody else's code, asking to run with our keys.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: check
+        run: .github/scripts/ready.sh STAGING PREVIEW
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+
+  deploy:
+    name: Deploy the preview
+    needs: ready
+    if: needs.ready.outputs.ready == 'true' && github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run build
+        env:
+          CLOUDFLARE_ENV: staging
+      - name: Update the previews' own databases
+        run: |
+          for database in CONTENT GAME; do
+            npx wrangler d1 migrations apply "$database" --remote --preview --env staging --config wrangler.jsonc
+          done
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - id: deploy
+        run: |
+          answer="$(npx wrangler preview --name "$PREVIEW_NAME" --var "VERSION:${GITHUB_SHA::12}" --json)"
+          echo "url=$(jq -er '.preview.urls[0]' <<<"$answer")" >> "$GITHUB_OUTPUT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  comment:
+    name: Post the address
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - run: |
+          gh pr comment "$NUMBER" --edit-last --create-if-none --body "Preview of this pull request: $URL"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          URL: ${{ needs.deploy.outputs.url }}
+
+  browser:
+    name: Browser, against the preview
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --workers=2
+        env:
+          E2E_BASE_URL: ${{ needs.deploy.outputs.url }}
+
+  remove:
+    name: Remove the preview
+    needs: ready
+    if: needs.ready.outputs.ready == 'true' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npx wrangler preview delete --env staging --name "$PREVIEW_NAME" --skip-confirmation
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

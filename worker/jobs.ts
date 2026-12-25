@@ -1,5 +1,6 @@
 import { log } from '../server/log.js';
 import type { Ctx } from '../server/modules.js';
+import { recordJob } from '../server/ops.js';
 import type { Env } from './env.js';
 import * as ai from './routes/ai.js';
 import * as data from './routes/data.js';
@@ -53,6 +54,7 @@ export async function runScheduled(
       log.error('job.failed', { job: job.name, ms: Date.now() - started, error });
       failed.push(job.name);
     }
+    await recordJob(job.name, !failed.includes(job.name), Date.now() - started, ctx);
   }
   // Marks the run as failed in Cloudflare's own list of scheduled runs.
   if (failed.length > 0) throw new Error(`Failed: ${failed.join(', ')}`);

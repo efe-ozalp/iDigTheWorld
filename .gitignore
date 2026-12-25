@@ -1,8 +1,6 @@
 # Dependencies and build output
 node_modules
 dist
-dist-server
-dist-worker
 .wrangler
 worker/runtime.d.ts
 test-results
@@ -15,7 +13,5 @@ playwright-report
 !.env.example
 
 # Tooling
-.vercel
-.databricks
 *.log
 .DS_Store

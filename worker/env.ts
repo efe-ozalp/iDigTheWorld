@@ -1,3 +1,5 @@
+import type { Governor } from '../server/governor.js';
+
 /**
  * Everything the Worker is given: databases, storage and settings. Bindings are
  * declared in wrangler.jsonc; every setting is described in .env.example.
@@ -11,9 +13,15 @@ export interface Env {
   ART: R2Bucket;
   /** The built app. */
   ASSETS?: Fetcher;
+  /** The one queue for calls to Wikimedia. Used only by server/upstream.ts. */
+  GOVERNOR: DurableObjectNamespace<Governor>;
+  /** Cloudflare's own counter, against floods. Used only by server/limits.ts. */
+  FLOOD?: RateLimit;
 
   /** "development", "staging" or "production". */
   ENVIRONMENT: string;
+  /** "true" asks search engines to leave the site out. Read when the site is built, not here. */
+  NOINDEX?: string;
 
   AI_PROVIDER?: string;
   ANTHROPIC_API_KEY?: string;
@@ -28,6 +36,6 @@ export interface Env {
   NETWORK_SALT?: string;
   ADMIN_TOKEN?: string;
   CONTACT?: string;
-  /** Set at build time, shown by /api/health. */
+  /** The commit that was deployed. Set by the deploy workflow, shown by /api/health. */
   VERSION?: string;
 }
