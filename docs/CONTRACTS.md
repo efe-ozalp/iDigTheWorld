@@ -230,10 +230,6 @@ interface CoastResponse {
 
 409 `wrong_state` if the point is on land.
 
-### `GET /api/geocode?lat=&lon=`
-
-Kept with exactly today's request and response (`GeocodeResult`), answered from the gazetteer. Removed once nothing calls it. *Public, 1 day.* Owner: data.
-
 ### `GET /api/cards?placeId=&lang=en`
 
 The opening cards already stored for a place, zero to four of them. Never writes a card. *Public, 5 minutes.* Owner: AI.
@@ -808,7 +804,7 @@ interface UpstreamModule {
 }
 ```
 
-`ai/provider.ts` keeps `getProvider()` and `complete()`. The AI agent may add an optional JSON schema and token usage to it, as long as both backends still work.
+`ai/provider.ts` keeps `getProvider()` and `complete()`. The AI agent may add an optional JSON schema and token usage to it, as long as the interface stays small enough to add another backend.
 
 **Rules for hints.** A hint fails if it contains the place's name, any alternate name the gazetteer has for it, its region, its country, that country's adjective or capital, or any coordinate. This is checked by code against the gazetteer, not left to the model.
 
@@ -832,7 +828,7 @@ Each new one goes into `.env.example` with a comment, in the PR that adds it. No
 | Name | Secret | For |
 |---|---|---|
 | `ENVIRONMENT` | | `development`, `staging` or `production`. Set in `wrangler.jsonc`. Outside development a missing secret is an error |
-| `AI_PROVIDER` | | `anthropic` in production |
+| `AI_PROVIDER` | | `anthropic`, the only one and the default |
 | `ANTHROPIC_API_KEY` | yes | Card and hint writing |
 | `ANTHROPIC_MODEL`, `ANTHROPIC_CHECK_MODEL`, `ANTHROPIC_HINT_MODEL` | | One per job |
 | `AI_DAILY_CAP_USD` | | Overrides `config/ai.ts`, so staging can be lower |
@@ -842,7 +838,6 @@ Each new one goes into `.env.example` with a comment, in the PR that adds it. No
 | `CONTACT` | | Address sent in our User-Agent and shown on the privacy page. Replaces `NOMINATIM_CONTACT` |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | first one | GitHub Actions only |
 
-Databricks variables stay documented for the legacy app.
 
 ## 12. Who owns what
 
@@ -861,7 +856,7 @@ An agent edits only its own files. If it needs a change elsewhere, it says so in
 Rules that prevent clashes:
 
 - Each agent registers its routes in its own `worker/routes/<name>.ts`, which already exists.
-- `api/`, `server/routes.ts`, `server/adapter.js`, `server.js` and `app.yaml` are the hackathon server. They are frozen and go away after the cutover. New handlers never go in `api/`.
+- `api/`, `server/routes.ts`, `server/adapter.js`, `server.js` and `app.yaml` are the hackathon server and are being deleted: `api/geocode.ts` by data, `api/card.ts` by AI, the rest by platform. New handlers never go in `api/`.
 - `src/styles/app.css` and `tokens.css` are shared. Add new rules to your own stylesheet and change an old rule only when you must.
 - Migration numbers: passport 0100 to 0199, sticker 0200 to 0299, AI 0300 to 0399, data 0400 to 0499.
 - New text on screen goes through `t('key')`, in the message file named after your area in `src/i18n/en/`. The data agent moves the older strings over.
