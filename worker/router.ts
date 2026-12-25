@@ -1,6 +1,10 @@
 import { errorResponse, HttpError } from '../server/http.js';
+import { floodCheck } from '../server/limits.js';
+import { log } from '../server/log.js';
 import type { Ctx, Route } from '../server/modules.js';
+import { countError } from '../server/ops.js';
 import type { Env } from './env.js';
+import { apiHeaders } from './headers.js';
 
 /** Requests carry small JSON bodies; anything bigger is refused. */
 const MAX_BODY_BYTES = 16 * 1024;
@@ -54,6 +58,17 @@ async function limitBody(request: Request): Promise<Request> {
   return new Request(request.url, { method: request.method, headers: request.headers, body: new Blob(chunks) });
 }
 
+/**
+ * Adds the headers every answer has, unless the route set its own. An answer
+ * that says nothing about caching is private, and one that sets a cookie always is.
+ */
+function finish(response: Response, environment: string): Response {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(apiHeaders(environment))) if (!headers.has(name)) headers.set(name, value);
+  if (!headers.has('Cache-Control') || headers.has('Set-Cookie')) headers.set('Cache-Control', 'private, no-store');
+  return new Response(response.body, { status: response.status, headers });
+}
+
 export function createRouter(routes: readonly Route[]) {
   const table = routes.map(compile);
 
@@ -63,29 +78,34 @@ export function createRouter(routes: readonly Route[]) {
     const method = request.method === 'HEAD' ? 'GET' : request.method;
     const matches = table.filter((route) => route.pattern.test(url.pathname));
     const route = matches.find((candidate) => candidate.method === method);
+    const ctx: Ctx = { env, params: {}, waitUntil: (work) => exec.waitUntil(work), now: () => new Date() };
 
     let response: Response;
     try {
       if (matches.length === 0) throw new HttpError(404, 'not_found');
       if (!route) throw new HttpError(405, 'bad_request');
       if (method !== 'GET') checkOrigin(request, url);
+      if (await floodCheck(request, ctx)) throw new HttpError(429, 'rate_limited', { retryAfter: 10 });
 
       const values = route.pattern.exec(url.pathname)!.slice(1);
-      let params: Record<string, string>;
       try {
-        params = Object.fromEntries(route.names.map((name, i) => [name, decodeURIComponent(values[i])]));
+        ctx.params = Object.fromEntries(route.names.map((name, i) => [name, decodeURIComponent(values[i])]));
       } catch {
         throw new HttpError(400, 'bad_request');
       }
-      const ctx: Ctx = { env, params, waitUntil: (work) => exec.waitUntil(work), now: () => new Date() };
       response = await route.handler(method === 'GET' ? request : await limitBody(request), ctx);
-    } catch (err) {
-      if (!(err instanceof HttpError)) {
+    } catch (error) {
+      const known = error instanceof HttpError ? error : null;
+      if (!known || known.status >= 500) {
         // The route's pattern, never the address itself: that can hold coordinates or ids.
-        console.error(`[api] ${method} ${route?.path ?? 'unknown'} failed:`, err instanceof Error ? err.name : 'error');
+        const where = route?.path ?? 'unknown';
+        const code = known?.code ?? 'crash';
+        log[known ? 'warn' : 'error']('api.failed', { method, route: where, code, error });
+        ctx.waitUntil(countError(where, code, ctx));
       }
-      response = errorResponse(err);
+      response = errorResponse(error);
     }
+    response = finish(response, env.ENVIRONMENT);
     return request.method === 'HEAD' ? new Response(null, response) : response;
   };
 }

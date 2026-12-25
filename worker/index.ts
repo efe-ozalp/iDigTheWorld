@@ -17,3 +17,6 @@ export default {
   fetch: (request, env, exec) => handle(request, env, exec),
   scheduled: (event, env, exec) => runScheduled(event.cron, new Date(event.scheduledTime), env, exec),
 } satisfies ExportedHandler<Env>;
+
+/** Cloudflare looks for the class behind the GOVERNOR binding here. */
+export { Governor } from '../server/governor.js';
