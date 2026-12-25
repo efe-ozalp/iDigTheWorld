@@ -3,7 +3,7 @@ import { antipode } from '../../shared/geo.js';
 import type { LatLon } from '../../shared/types.js';
 import { candidates } from '../candidates.js';
 import { hints as writtenHints } from '../../ai/hints.js';
-import { addDays, dayOf, HttpError } from '../http.js';
+import { addDays, dayOf, HttpError, readPoint } from '../http.js';
 import type { Ctx } from '../modules.js';
 import { places } from '../places.js';
 import { randomId } from '../secrets.js';
@@ -37,6 +37,7 @@ const isDay = (value: unknown): value is Day =>
 
 async function describe(pick: Pick, ctx: Ctx): Promise<DailyPreview> {
   const today = dayOf(ctx.now());
+  const far = antipode(pick);
   return {
     day: pick.day,
     state: pick.day < today ? 'over' : pick.day === today ? 'live' : 'upcoming',
@@ -45,7 +46,7 @@ async function describe(pick: Pick, ctx: Ctx): Promise<DailyPreview> {
     country: pick.country,
     isOcean: pick.isOcean,
     at: { lat: pick.lat, lon: pick.lon },
-    digFrom: antipode(pick),
+    digFrom: readPoint(far.lat, far.lon),
     radiusKm: pick.radiusKm,
     hints: pick.hints,
     art: { url: artUrl(pick.artId), svg: await readArt(pick.artId, ctx) },
