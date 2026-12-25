@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.worker.json",
+  "include": ["*.ts", "../worker/runtime.d.ts", "../worker/raw.d.ts"]
+}

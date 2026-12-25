@@ -11,7 +11,7 @@
     "build": "vite build",
     "db:local": "wrangler d1 migrations apply CONTENT --local && wrangler d1 migrations apply GAME --local",
     "types": "wrangler types worker/runtime.d.ts --include-env=false",
-    "typecheck": "npm run types --silent && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
+    "typecheck": "npm run types --silent && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p eval",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { bannedFor, leaksIn } from '../ai/leaks.js';
-import { HintError, writeHints } from '../ai/hints.js';
+import { HintError, writeHints } from '../ai/write-hints.js';
 import { costMicrousd, worstCaseMicrousd } from '../ai/prices.js';
 import type { CardDraft } from '../ai/prompts/card-v1.js';
 import type { HintDraft } from '../ai/prompts/hint-v1.js';

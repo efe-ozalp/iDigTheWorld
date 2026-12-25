@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { places } from '../server/places.js';
 import type { Place } from '../shared/types.js';
 import { testCtx } from '../test/helpers.js';
-import { antipodeFacts, directionFrom, hints, isReadable } from './hints.js';
+import { antipodeFacts, directionFrom, hints } from './hints.js';
+import { isReadable } from './write-hints.js';
 import { bannedFor, everydayWordsToAvoid, guessIsRight, leaksIn, namesInSources } from './leaks.js';
 import { fakeModel, keyedEnv, MADRID_SOURCES, source, type Answers } from './test-kit.js';
 

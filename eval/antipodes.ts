@@ -1,4 +1,4 @@
-import type { AntipodeFacts } from '../ai/hints.js';
+import type { AntipodeFacts } from '../ai/write-hints.js';
 
 /**
  * Where a hole must start to come out at each place that hints are written
