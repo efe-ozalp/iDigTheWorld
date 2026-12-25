@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KEY_WORDS, keyLetters, onThePages, restingSpot } from './passport';
+import { checkKey, KEY_WORDS, keyLetters, onThePages, restingSpot } from './passport';
 import { PASSPORT_WORDS } from './passportWords';
 
 describe('passport words', () => {
@@ -39,6 +39,17 @@ describe('the passport', () => {
       expect(keyLetters(typed)).toBe('badgerquartzlantern');
     }
     expect(keyLetters('PİNK pınk')).toBe('pinkpink');
+  });
+
+  it('spots a slip in a key before it is sent', () => {
+    const check = (typed: string) => checkKey(typed, PASSPORT_WORDS);
+    for (const good of ['walrus quarry lantern pebble otter comet', '1. Walrus 2. Quarry 3. Lantern 4. Pebble 5. Otter 6. Comet', 'WalrusQuarryLanternPebbleOtterComet']) {
+      expect(check(good), good).toEqual({ ok: true });
+    }
+    expect(check('walrus quary lantern pebble otter comet')).toEqual({ ok: false, word: 'quary', meant: 'quarry' });
+    expect(check('walrus qwxyz lantern pebble otter comet')).toEqual({ ok: false, word: 'qwxyz', meant: null });
+    expect(check('walrus quarry')).toEqual({ ok: false, count: 2 });
+    expect(check('')).toEqual({ ok: false, count: 0 });
   });
 
   it('keeps every sticker on the pages', () => {
