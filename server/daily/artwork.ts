@@ -18,7 +18,7 @@ export async function drawArt(artId: string, day: Day, target: Candidate, places
     country: target.country,
     day,
     scene: sceneFor(
-      { name: target.name, isOcean: target.isOcean, lat: target.lat, subregion: target.subregion, text: place?.summary ?? '' },
+      { isOcean: target.isOcean, lat: target.lat, text: place?.summary ?? '' },
       secureRandom,
     ),
     random: secureRandom,

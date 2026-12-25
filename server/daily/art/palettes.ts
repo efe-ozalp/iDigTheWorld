@@ -11,6 +11,8 @@ export interface Palette {
   far: string;
   mid: string;
   near: string;
+  /** Bare mountains. */
+  rock: string;
   leaf: string;
   leafDark: string;
   water: string;
@@ -41,6 +43,7 @@ export const PALETTES: readonly Palette[] = [
     far: '#7393cc',
     mid: '#55ab5f',
     near: '#2f7f46',
+    rock: '#8d97c0',
     leaf: '#2f8f3f',
     leafDark: '#1b6233',
     water: '#1f74c4',
@@ -64,6 +67,7 @@ export const PALETTES: readonly Palette[] = [
     far: '#c4476a',
     mid: '#8c3168',
     near: '#5a2158',
+    rock: '#a03a68',
     leaf: '#2f6b57',
     leafDark: '#1d4740',
     water: '#2b7ba6',
@@ -87,6 +91,7 @@ export const PALETTES: readonly Palette[] = [
     far: '#3576ad',
     mid: '#1f9490',
     near: '#15616c',
+    rock: '#5b5fae',
     leaf: '#1f8a68',
     leafDark: '#125546',
     water: '#1c86b0',
@@ -110,6 +115,7 @@ export const PALETTES: readonly Palette[] = [
     far: '#93bba6',
     mid: '#5f9f74',
     near: '#33705a',
+    rock: '#c98f6c',
     leaf: '#3c8c55',
     leafDark: '#235c3e',
     water: '#2f9db5',
@@ -133,6 +139,7 @@ export const PALETTES: readonly Palette[] = [
     far: '#7c55b8',
     mid: '#e35d86',
     near: '#6a3f9a',
+    rock: '#8a5cc4',
     leaf: '#239a5b',
     leafDark: '#15653f',
     water: '#205fc4',
@@ -156,6 +163,7 @@ export const PALETTES: readonly Palette[] = [
     far: '#bf9263',
     mid: '#84994d',
     near: '#4a6b33',
+    rock: '#a57f55',
     leaf: '#4f7c39',
     leafDark: '#2f5226',
     water: '#3b8c9e',
@@ -179,6 +187,7 @@ export const PALETTES: readonly Palette[] = [
     far: '#86aed6',
     mid: '#5b8ec4',
     near: '#32639c',
+    rock: '#5b8ec4',
     leaf: '#2b7566',
     leafDark: '#184b45',
     water: '#1f62a6',
@@ -202,6 +211,7 @@ export const PALETTES: readonly Palette[] = [
     far: '#cf6c97',
     mid: '#97468e',
     near: '#5c2a72',
+    rock: '#a9508f',
     leaf: '#2f8560',
     leafDark: '#1b5640',
     water: '#3a80d2',
