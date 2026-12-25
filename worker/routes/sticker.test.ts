@@ -229,7 +229,7 @@ describe('GET /api/daily', () => {
     at('23:59:40');
     expect((await new Visitor().get('/api/daily')).headers.get('Cache-Control')).toBe('public, max-age=20');
     at('23:59:59.900');
-    expect((await new Visitor().get('/api/daily')).headers.get('Cache-Control')).toBe('public, max-age=1');
+    expect((await new Visitor().get('/api/daily')).headers.get('Cache-Control')).toBe('public, max-age=0');
     at('00:00:00', '2026-12-25');
     expect(await json<DailyResponse>(await new Visitor().get('/api/daily'))).toMatchObject({ day: '2026-12-25', live: true, yesterday: { place: 'Madrid' } });
   });

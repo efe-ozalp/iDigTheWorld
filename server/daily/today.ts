@@ -34,7 +34,7 @@ export async function daily(ctx: Ctx): Promise<{ body: DailyResponse; maxAgeSeco
       yesterday: before && { day: before.day, place: before.place, country: before.country },
     },
     // Never kept past midnight, or a stored copy would go on offering a sticker that has gone.
-    maxAgeSeconds: Math.max(1, Math.min(60, Math.floor((midnight - now.getTime()) / 1000))),
+    maxAgeSeconds: Math.max(0, Math.min(60, Math.floor((midnight - now.getTime()) / 1000))),
   };
 }
 
