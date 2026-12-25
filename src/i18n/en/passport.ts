@@ -10,7 +10,7 @@ export const passport = {
   'passport.tab.safe': 'Safekeeping',
   'passport.back': 'Turn back',
   'passport.forward': 'Turn the page',
-  'passport.where': '{section}, opening {n} of {count}',
+  'passport.where': '{section}, {n} of {count}',
   'passport.behind': 'This is the last saved copy. It will catch up when our records can be reached.',
 
   // Stickers
@@ -91,6 +91,9 @@ export const passport = {
   'passport.delete.yes': 'Delete it for good',
   'passport.delete.no': 'Keep my passport',
   'passport.delete.done': 'Your passport has been deleted.',
+
+  'passport.figure.key': 'A brass key, and a label for its six words',
+  'passport.figure.disk': 'A floppy disk, for keeping copies',
 
   'passport.unreachable': 'Our records can’t be reached right now. Nothing was changed. Try again in a little while.',
 

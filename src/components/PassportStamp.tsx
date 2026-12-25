@@ -128,7 +128,7 @@ const SEA_SHAPES: Shape[] = [
 
 /** A long name on two lines, broken at the space nearest its middle. */
 function twoLines(name: string): string[] {
-  if (name.length <= 12 || !name.includes(' ')) return [name];
+  if (name.length <= 10 || !name.includes(' ')) return [name];
   const middle = name.length / 2;
   const spaces = [...name].flatMap((letter, i) => (letter === ' ' ? [i] : []));
   const cut = spaces.reduce((best, i) => (Math.abs(i - middle) < Math.abs(best - middle) ? i : best));
@@ -136,7 +136,7 @@ function twoLines(name: string): string[] {
 }
 
 /** The largest size at which a line of capitals fits, up to a limit. */
-const fit = (line: string, width: number, most: number) => Math.max(6, Math.min(most, width / (line.length * 0.74)));
+const fit = (line: string, width: number, most: number) => Math.max(6, Math.min(most, width / (line.length * 0.72)));
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const inkDate = (day: string) => `${Number(day.slice(8))} ${MONTHS[Number(day.slice(5, 7)) - 1] ?? ''} ${day.slice(0, 4)}`;
@@ -151,19 +151,24 @@ export const longDate = (day: string): string => {
 export default function PassportStamp({ stamp }: { stamp: Stamp }) {
   const number = numberFrom(stamp.placeId);
   const pick = <T,>(from: readonly T[], shift: number): T => from[(number >>> shift) % from.length];
-  const { frame, wide, narrow, reach } = pick(stamp.isOcean ? SEA_SHAPES : LAND_SHAPES, 0);
   const ink = pick(stamp.isOcean ? SEA_INKS : LAND_INKS, 5);
   const tilt = ((number >>> 9) % 25) - 12;
   const shift = { x: ((number >>> 14) % 9) - 4, y: ((number >>> 18) % 9) - 4 };
 
   const name = twoLines(stamp.name.toLocaleUpperCase('en'));
-  const size = Math.min(...name.map((line) => fit(line, wide, name.length > 1 ? 21 : 27)));
   const above = (stamp.country || t('passport.stamp.sea')).toLocaleUpperCase('en');
+  const sizeIn = (width: number) => Math.min(...name.map((line) => fit(line, width, name.length > 1 ? 23 : 32)));
+  // A long name goes on one of the wider stamps, where it can still be read.
+  const shapes = stamp.isOcean ? SEA_SHAPES : LAND_SHAPES;
+  const readable = shapes.filter((shape) => sizeIn(shape.wide) >= 14 && fit(above, shape.narrow, 13) >= 8.5);
+  const widest = shapes.filter((shape) => shape.wide === Math.max(...shapes.map((each) => each.wide)));
+  const { frame, wide, narrow, reach } = pick(readable.length > 0 ? readable : widest, 0);
+  const size = sizeIn(wide);
   const print = (
     <g fill="none" stroke="currentColor">
       {frame}
       <g fill="currentColor" stroke="none" textAnchor="middle" className="passport-stamp__text">
-        <text x="100" y={80 - reach + 4} fontSize={fit(above, narrow, 11)} letterSpacing="1">
+        <text x="100" y={80 - reach + 4} fontSize={fit(above, narrow, 13)} letterSpacing="1">
           {above}
         </text>
         {name.map((line, i) => (
@@ -171,7 +176,7 @@ export default function PassportStamp({ stamp }: { stamp: Stamp }) {
             {line}
           </text>
         ))}
-        <text x="100" y={80 + reach + 4} fontSize="12" className="passport-stamp__date">
+        <text x="100" y={80 + reach + 4} fontSize="13.5" className="passport-stamp__date">
           {inkDate(stamp.firstVisit)}
         </text>
       </g>

@@ -22,11 +22,11 @@ export default function PassportStickers({ stickers, compact }: { stickers: read
 
   const entries = stickers.length > 0 && (
     <div className="passport__entries">
-      <ul>
+      <ol start={stickers.length - newest.length + 1}>
         {newest.map((sticker) => (
           <li key={sticker.id}>{sticker.place}</li>
         ))}
-      </ul>
+      </ol>
       {stickers.length > LISTED && <p>{t('passport.entries.more', { count: stickers.length - LISTED })}</p>}
     </div>
   );

@@ -2,11 +2,14 @@ import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { checkKey } from '../../shared/passport';
 import { t } from '../i18n';
 import { deletePassport, exportPassport, makePassportKey, openWithKey, type PassportCopy } from '../lib/passport';
+import { DiskFigure, KeyFigure } from './PassportFigures';
 
 /** A question asked in place of the button that raised it, with the safe answer offered first to the keyboard. */
-function Sure({ title, children, yes, no, onYes, onNo, busy = false, blocked = false }: {
+function Sure({ title, question, children, yes, no, onYes, onNo, busy = false, blocked = false }: {
   title?: string;
-  children: ReactNode;
+  question: string;
+  /** Anything that has to be filled in first. */
+  children?: ReactNode;
   yes: string;
   no: string;
   onYes: () => void;
@@ -19,8 +22,9 @@ function Sure({ title, children, yes, no, onYes, onNo, busy = false, blocked = f
     <div className="passport__sure" role="group" aria-labelledby={id}>
       <div id={id}>
         {title && <strong className="passport__sure-title">{title}</strong>}
-        {children}
+        <p>{question}</p>
       </div>
+      {children}
       <p className="passport__actions">
         <button type="button" className="btn btn--small" autoFocus onClick={onNo} disabled={busy}>
           {no}
@@ -77,9 +81,13 @@ export function KeyPage({ copy, fresh, onFresh }: KeyProps) {
           </button>
         </div>
       ) : step === 'replace' ? (
-        <Sure yes={t('passport.key.new')} no={t('passport.key.new.no')} onYes={make} onNo={() => setStep('idle')}>
-          {t('passport.key.new.sure')}
-        </Sure>
+        <Sure
+          question={t('passport.key.new.sure')}
+          yes={t('passport.key.new')}
+          no={t('passport.key.new.no')}
+          onYes={make}
+          onNo={() => setStep('idle')}
+        />
       ) : exists ? (
         <>
           {copy.player?.hasKey && <p className="passport__aside">{t('passport.key.has')}</p>}
@@ -101,6 +109,7 @@ export function KeyPage({ copy, fresh, onFresh }: KeyProps) {
         </p>
       )}
       <UseKey />
+      <KeyFigure />
     </>
   );
 }
@@ -168,14 +177,13 @@ function UseKey() {
       ) : (
         <Sure
           title={t('passport.use.sure.title')}
+          question={t('passport.use.sure')}
           yes={t(step === 'joining' ? 'passport.use.joining' : 'passport.use.sure.yes')}
           no={t('passport.use.sure.no')}
           busy={step === 'joining'}
           onYes={join}
           onNo={() => setStep('typing')}
-        >
-          <p>{t('passport.use.sure')}</p>
-        </Sure>
+        />
       )}
       {trouble && step === 'typing' && (
         <p className="passport__trouble" role="alert" id={`${id}-trouble`}>
@@ -251,6 +259,7 @@ export function KeepingPage({ copy }: { copy: PassportCopy }) {
         <h3>{t('passport.delete')}</h3>
         {step === 'sure' || step === 'busy' ? (
           <Sure
+            question={t('passport.delete.sure')}
             yes={t('passport.delete.yes')}
             no={t('passport.delete.no')}
             busy={step === 'busy'}
@@ -261,7 +270,6 @@ export function KeepingPage({ copy }: { copy: PassportCopy }) {
               setStep('idle');
             }}
           >
-            <p>{t('passport.delete.sure')}</p>
             <label htmlFor={`${id}-word`}>{t('passport.delete.type', { word })}</label>
             <input
               id={`${id}-word`}
@@ -290,6 +298,7 @@ export function KeepingPage({ copy }: { copy: PassportCopy }) {
           </p>
         )}
       </section>
+      <DiskFigure />
     </>
   );
 }

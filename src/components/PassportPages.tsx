@@ -61,7 +61,7 @@ export function RecordPage({ copy }: { copy: PassportCopy }) {
     [t('passport.record.places'), stampCount],
     [t('passport.record.stickers'), stickers.length],
   ];
-  const strip = (text: string) => text.padEnd(30, '<').slice(0, 30);
+  const strip = (text: string) => text.padEnd(44, '<');
   return (
     <>
       <h2 className="passport__heading">{t('passport.record')}</h2>
