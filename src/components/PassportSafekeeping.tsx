@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { checkKey } from '../../shared/passport';
 import { t } from '../i18n';
-import { deletePassport, exportPassport, makePassportKey, openWithKey, type PassportCopy } from '../lib/passport';
+import { answered, deletePassport, exportPassport, makePassportKey, openWithKey, type PassportCopy } from '../lib/passport';
 import { DiskFigure, KeyFigure } from './PassportFigures';
 
 /** A question asked in place of the button that raised it, with the safe answer offered first to the keyboard. */
@@ -57,7 +57,7 @@ interface KeyProps {
 
 /** Making a key for this passport, and using one made on another device. */
 export function KeyPage({ copy, fresh, onFresh }: KeyProps) {
-  const [step, setStep] = useState<'idle' | 'replace' | 'making' | 'failed'>('idle');
+  const [step, setStep] = useState<'idle' | 'replace' | 'making' | 'failed' | 'unsure'>('idle');
   const [copied, setCopied] = useState(false);
   const exists = copy.player !== null || copy.unsent.length > 0;
 
@@ -73,7 +73,8 @@ export function KeyPage({ copy, fresh, onFresh }: KeyProps) {
     waiting.current = true;
     setStep('making');
     const answer = await makePassportKey();
-    setStep(answer.ok ? 'idle' : 'failed');
+    // With no answer, the old key may already have been replaced by one that nobody saw.
+    setStep(answer.ok ? 'idle' : answered(answer) ? 'failed' : 'unsure');
     setCopied(false);
     if (answer.ok) onFresh(answer.data.key);
   };
@@ -123,9 +124,9 @@ export function KeyPage({ copy, fresh, onFresh }: KeyProps) {
       ) : (
         <p className="passport__aside">{t('passport.key.none')}</p>
       )}
-      {step === 'failed' && (
+      {(step === 'failed' || step === 'unsure') && (
         <p className="passport__trouble" role="alert">
-          {t('passport.unreachable')}
+          {t(step === 'unsure' ? 'passport.key.unsure' : 'passport.unreachable')}
         </p>
       )}
       <UseKey />
@@ -166,7 +167,7 @@ function UseKey() {
       setDone(t(stickers + stamps > 0 ? 'passport.use.done.added' : 'passport.use.done'));
     } else if (answer.status === 404) setTrouble(t('passport.use.wrong'));
     else if (answer.status === 429) setTrouble(t('passport.use.wait', { minutes: Math.ceil((answer.retryAfterMs ?? 3_600_000) / 60_000) }));
-    else setTrouble(t('passport.unreachable'));
+    else setTrouble(t(answered(answer) ? 'passport.unreachable' : 'passport.use.unsure'));
   };
 
   return (
@@ -314,7 +315,7 @@ export function KeepingPage({ copy }: { copy: PassportCopy }) {
         )}
         {step === 'failed' && (
           <p className="passport__trouble" role="alert">
-            {t('passport.unreachable')}
+            {t('passport.delete.unsure')}
           </p>
         )}
       </section>

@@ -54,6 +54,8 @@ export const passport = {
   'passport.key.new.no': 'Keep the old one',
   'passport.key.words': 'Your passport key',
   'passport.key.once': 'Write these words down now. They are shown only once. Anyone who has them can open your passport.',
+  'passport.key.unsure':
+    'We couldn’t reach our records, so we can’t tell whether a new key was made. A key you wrote down before may have stopped working. Make another one in a little while, and write that one down.',
   'passport.key.copy': 'Copy the words',
   'passport.key.copied': 'Copied',
 
@@ -72,6 +74,8 @@ export const passport = {
   'passport.use.joining': 'Opening the passport…',
   'passport.use.wrong': 'That key doesn’t open a passport. Check each word and try again.',
   'passport.use.wait': 'That’s a lot of tries from here. Wait {minutes} minutes, then try again.',
+  'passport.use.unsure':
+    'We couldn’t reach our records, so we can’t tell whether the passports were joined. Use the same key again in a little while. Using it twice does no harm.',
   'passport.use.done': 'Your passport is open on this device.',
   'passport.use.done.added': 'Your passport is open on this device, with everything this device had collected added to it.',
 
@@ -85,12 +89,14 @@ export const passport = {
   'passport.delete.about': 'Removes everything we keep about you. We never had your name, only this passport.',
   'passport.delete.go': 'Delete everything…',
   'passport.delete.sure':
-    'Every sticker, stamp and dig will be gone, on every device that shares this passport. Nobody can bring them back, not even us.',
+    'Every sticker, stamp and dig will be gone, on every device that shares this passport, and you can’t get them back. We keep safety copies of our records for 30 days. Yours will be gone from those within 30 days too.',
   'passport.delete.type': 'Type the word “{word}” to go ahead',
   'passport.delete.word': 'delete',
   'passport.delete.yes': 'Delete it for good',
   'passport.delete.no': 'Keep my passport',
-  'passport.delete.done': 'Your passport has been deleted.',
+  'passport.delete.unsure':
+    'We couldn’t reach our records, so we can’t tell whether your passport was deleted. Try again in a little while.',
+  'passport.delete.done': 'Your passport has been deleted. It will be gone from our safety copies within 30 days.',
 
   'passport.figure.key': 'A brass key, and a label for its six words',
   'passport.figure.disk': 'A floppy disk, for keeping copies',
