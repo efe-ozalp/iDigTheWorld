@@ -89,10 +89,10 @@ export async function usedAround(day: Day, ctx: Ctx): Promise<Used[]> {
 }
 
 /**
- * How long a half-made pick keeps its day to itself. Longer than writing the
- * hints can take, so only a job that died is ever overruled.
+ * How long a half-made pick keeps its day to itself. Longer than Cloudflare
+ * lets a job run (15 minutes), so only a job that died is ever overruled.
  */
-const DRAFT_MS = 10 * 60_000;
+const DRAFT_MS = 20 * 60_000;
 
 /**
  * Takes a day for a place, before the slow work of writing its hints. False if

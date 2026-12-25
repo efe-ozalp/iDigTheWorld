@@ -1,3 +1,4 @@
+/// <reference types="vite/types/importMeta.d.ts" />
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DigResponse, SurfaceResponse } from '../../shared/contracts.js';
 import { antipode, distanceKm } from '../../shared/geo.js';

@@ -63,6 +63,9 @@ export async function preview(day: string | null, ctx: Ctx): Promise<DailyPrevie
   return describe(pick, ctx);
 }
 
+/** How long an admin is kept waiting for hints before no further place is tried. */
+const PATIENCE_MS = 60_000;
+
 /**
  * Drops a pick and puts another in its place in one step, so the day is never
  * without a sticker in between. Once the day has begun this needs `force`, and
@@ -83,7 +86,7 @@ export async function skip(
   if (!old) throw new HttpError(404, 'not_found');
 
   const others = (await from.candidates.list(ctx)).filter((place) => place.placeId !== old.placeId);
-  const next = await prepare(day, others, day === today, from, ctx);
+  const next = await prepare(day, others, day === today, from, ctx, Date.now() + PATIENCE_MS);
   // Nothing else to choose, or no hints could be written. The old pick stays.
   if (!next) throw new HttpError(503, 'unavailable', { message: 'No other place could be prepared. The pick has not changed.' });
 

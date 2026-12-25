@@ -25,6 +25,21 @@ const REAL: Suppliers = { candidates, places, hints: writtenHints };
 const MAX_TRIES = 5;
 
 /**
+ * Cloudflare stops a job after 15 minutes. One place gets a few of them, and
+ * no new one is started late, so there is always time left for the last resort.
+ */
+const TRY_MS = 4 * 60_000;
+const WRITING_MS = 8 * 60_000;
+
+function within<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('Too slow')), ms);
+  });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}
+
+/**
  * For every place whose texts are read to write hints, this many others are
  * read too, in a shuffled order. Reading a place stores it, which makes later
  * lookups there faster. Without company, the day's place would be the one spot
@@ -100,7 +115,8 @@ const explain = ({ candidate, relaxed, pool }: Choice, hints: 'written' | 'plain
 });
 
 /**
- * Chooses a place for a day and gets its hints. `reserve` is called once per
+ * Chooses a place for a day and gets its hints, starting no new try after
+ * `stopAt`. `reserve` is called once per
  * place tried, before the slow part, and says whether to go on with it;
  * `release` gives the day back when the hints fail.
  */
@@ -110,20 +126,21 @@ export async function prepare(
   lastResort: boolean,
   from: Suppliers,
   ctx: Ctx,
+  stopAt: number,
   reserve: (choice: Choice) => Promise<'mine' | 'again' | 'stop'> = async () => 'mine',
   release: () => Promise<void> = async () => {},
 ): Promise<Prepared | null> {
   const tried = new Set<string>();
   const next = async (left: ReadonlySet<string>) => choosePlace(day, all, await usedAround(day, ctx), { tried: left });
 
-  for (let tries = 1; tries <= MAX_TRIES; tries++) {
+  for (let tries = 1; tries <= MAX_TRIES && Date.now() < stopAt; tries++) {
     const choice = await next(tried);
     if (!choice) break;
     const turn = await reserve(choice);
     if (turn === 'stop') return null;
     if (turn === 'again') continue;
     try {
-      const hints = await hintsFor(choice.candidate, all, from, ctx);
+      const hints = await within(hintsFor(choice.candidate, all, from, ctx), TRY_MS);
       return { choice, hints, why: explain(choice, 'written', tries) };
     } catch (error) {
       log.warn('daily.hints_failed', { error });
@@ -145,8 +162,8 @@ export async function prepare(
   return null;
 }
 
-/** Fills one day. False when it still has no sticker afterwards and nobody else is working on it. */
-async function fillDay(day: Day, all: readonly Candidate[], lastResort: boolean, from: Suppliers, ctx: Ctx): Promise<boolean> {
+/** Fills one day, until `stopAt` if its hints will not come. False when it still has no sticker afterwards and nobody else is working on it. */
+async function fillDay(day: Day, all: readonly Candidate[], lastResort: boolean, from: Suppliers, ctx: Ctx, stopAt: number): Promise<boolean> {
   let artId = '';
   let othersTurn = false;
   const release = () => dropDraft(day, artId, ctx);
@@ -158,6 +175,7 @@ async function fillDay(day: Day, all: readonly Candidate[], lastResort: boolean,
       lastResort,
       from,
       ctx,
+      stopAt,
       async (choice) => {
         artId = randomId(16);
         if (await takeDay(day, choice, artId, ctx)) return 'mine';
@@ -188,10 +206,11 @@ async function fillDays(days: readonly Day[], lastResort: (day: Day) => boolean,
   if (missing.length === 0) return 0;
 
   const all = await from.candidates.list(ctx);
+  const stopAt = Date.now() + WRITING_MS;
   let empty = 0;
   // One after another: each pick has to know the ones before it.
   for (const day of missing) {
-    if (!(await fillDay(day, all, lastResort(day), from, ctx))) empty += 1;
+    if (!(await fillDay(day, all, lastResort(day), from, ctx, stopAt))) empty += 1;
   }
   return empty;
 }
