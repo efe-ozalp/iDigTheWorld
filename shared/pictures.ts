@@ -1,0 +1,154 @@
+/**
+ * Which Wikimedia pictures may stand for a place, and how they are credited.
+ * Shared by the server, which picks and stores them, and the browser, which
+ * picks one itself only when the server has nothing yet.
+ */
+
+/** A photograph with the credit that must always be shown beside it. */
+export interface Photo {
+  url: string;
+  /** Author and licence, e.g. "Photo: A. Author, CC BY-SA 4.0, via Wikimedia Commons." */
+  credit: string;
+  /** The photo's file page on Wikimedia Commons. */
+  pageUrl: string;
+}
+
+/** Bundled, public domain: the last resort for an ocean landing. */
+export const OCEAN_FALLBACK: Photo = {
+  url: '/photos/indian-ocean.jpg',
+  credit: 'Open ocean seen from the International Space Station. Photo: NASA, public domain, via Wikimedia Commons.',
+  pageUrl: 'https://commons.wikimedia.org/wiki/File:ISS006-E-44031_-_View_of_the_Indian_Ocean.jpg',
+};
+
+export interface ImageInfo {
+  thumburl?: string;
+  url: string;
+  descriptionurl: string;
+  width: number;
+  height: number;
+  mime: string;
+  extmetadata?: Record<string, { value?: unknown } | undefined>;
+}
+
+export interface PicturePage {
+  title: string;
+  /** "shared" for a file on Commons; "local" for one kept on a single Wikipedia, which is often not free. */
+  imagerepository?: string;
+  imageinfo?: ImageInfo[];
+}
+
+/** What to ask the API for, so that everything needed below comes back. */
+export const IMAGE_FIELDS =
+  'prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata&iiurlwidth=1920&iiextmetadatafilter=Artist%7CLicenseShortName%7CImageDescription%7CNonFree%7CRestrictions&iiextmetadatalanguage=en';
+
+const plain = (value: unknown) =>
+  (typeof value === 'string' ? value : '')
+    .replace(/<(style|script)[^>]*>.*?<\/\1>/gis, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&(nbsp|#160);/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const field = (info: ImageInfo, name: string) => plain(info.extmetadata?.[name]?.value);
+
+/** File names that give away a map, flag, chart, scan or other non-view. */
+const NOT_A_VIEW =
+  /map|flag|locat|coat[_ ]of|emblem|seal[_ ]of|logo|icon|diagram|chart|graph|symbol|blason|wappen|orthographic|relief|topograph|bathymetr|\bcia\b|ortelius|mercator|atlas|carte|karte|mappa|maris|projection|visuali|modis|currents|gyre|monsoon|plates?[_ ]|portrait|earthquake|seismic|velocit|insar|sentinel|landsat|radar|infograph|scheme|poster|stamp|banknote|\bcoin|manuscript|newspaper|screenshot|census|population|election|\bplot\b/i;
+
+/** The same giveaways in a file's description or author line, where only whole words are safe to match. */
+const DESCRIBED_AS_NOT_A_VIEW =
+  /\b(map|maps|chart|diagram|visuali[sz]ation|engraving|painting|painted|drawing|illustration|lithograph|figure|graph|plot|velocities|interferogram|satellite image|earthquakes?|portrait|close-?up|macro|logo|poster|scan|scanned)\b/i;
+
+/** Pictures a children's page should not open with, however well they illustrate an article. */
+const NOT_FOR_CHILDREN =
+  /\b(corpses?|dead bod(y|ies)|massacre|executions?|executed|lynching|mass grave|genocide|atrocit(y|ies)|nude|naked|nudity|torture|hanging of|casualties|wounded|blood(y|shed)|slaughter(ed|ing)?)\b/i;
+
+/**
+ * Astronaut photographs are tagged with the point below the spacecraft, so a
+ * search by coordinates returns them for places they do not show.
+ */
+const FROM_ORBIT = /Earth Science and Remote Sensing|Johnson Space Center|^File:ISS[-\d]|^File:STS[-\d]|\bNASA\b|\bESA\b/i;
+
+/** Words that mark a picture as a view of a place, not of a thing that happens to be there. */
+const SCENIC =
+  /view|panoram|skyline|landscape|street|town|village|city|lake|river|mountain|hill|valley|beach|coast|harbou?r|\bport\b|bridge|square|plaza|\bpark\b|forest|field|farm|road|church|mosque|temple|cathedral|castle|palace|tower|station|market|downtown|aerial|sunset|sunrise|countryside|canyon|desert|island|\bbay\b|waterfall|glacier|volcano|ruins|monument|courthouse|savanna|plain|plateau|steppe|dunes?|cliff|gorge|reef|lagoon|rainforest|jungle|pasture|vineyard|terrace|oasis|fjord|wetland|marsh|prairie|highway|rooftop|old town|centre|center|falls|creek|stream|pond|shore|\bsea\b|ocean|\bdam\b|cove|peak|ridge|summit|woods|grove|garden|meadow|trail|lookout|scenery|nature reserve|national park|iceberg|\bice\b|snow/i;
+
+/**
+ * The licences a public app may show a picture under. Anything not on this list,
+ * including no licence at all, counts as not free: "non-commercial", "no
+ * derivatives" and "fair use" files are never shown and never stored.
+ */
+const FREE_LICENCE =
+  /^(cc0( 1\.0)?|cc[ -]by([ -]sa)?([ -]\d(\.\d)?.*)?|public domain.*|pd([ -].*)?|no (known copyright )?restrictions|attribution([ -]share ?alike)?|copyrighted free use|gfdl( \d.*)?|gnu free documentation license.*|fal|free art license.*|ogl.*|open government licence.*|kogl type ?1|godl-india|mit|bsd.*|gpl.*|lgpl.*|apache.*|odbl.*)$/i;
+
+const NOT_FREE = /\b(nc|nd)\b|non-?commercial|no ?deriv|fair use|non-?free/i;
+
+export function licenceOf(info: ImageInfo): string | null {
+  const licence = field(info, 'LicenseShortName');
+  if (!licence || field(info, 'NonFree').toLowerCase() === 'true') return null;
+  return FREE_LICENCE.test(licence) && !NOT_FREE.test(licence) ? licence : null;
+}
+
+/** Large, wide, a JPEG, freely licensed, and not a map, scan, artwork or close-up by its name, author or description. */
+export function isUsable(page: PicturePage, info: ImageInfo): boolean {
+  const shape = info.width / info.height;
+  if (info.mime !== 'image/jpeg' || info.width < 1000 || shape < 1.15 || shape > 2.6) return false;
+  if (page.imagerepository === 'local' || !licenceOf(info)) return false;
+  if (!isPossible(page.title)) return false;
+  const described = `${field(info, 'Artist')} ${field(info, 'ImageDescription').slice(0, 300)}`;
+  return !DESCRIBED_AS_NOT_A_VIEW.test(described) && !NOT_FOR_CHILDREN.test(`${page.title.replace(/_/g, ' ')} ${described}`);
+}
+
+/** Whether a file is worth asking about at all, going by its name. */
+export const isPossible = (title: string) => /\.jpe?g$/i.test(title) && !NOT_A_VIEW.test(title);
+
+export function toPhoto(info: ImageInfo): Photo | null {
+  const licence = licenceOf(info);
+  if (!licence) return null;
+  const artist = field(info, 'Artist');
+  const author = artist.length > 70 ? `${artist.slice(0, 69).trimEnd()}…` : artist || 'unknown author';
+  return {
+    url: info.thumburl ?? info.url,
+    credit: `Photo: ${author}, ${licence.replace(/^public domain$/i, 'public domain')}, via Wikimedia Commons.`,
+    pageUrl: info.descriptionurl,
+  };
+}
+
+const sameFile = (a: string, b: string) => {
+  const flat = (title: string) => title.replace(/^(File|Image):/i, '').replace(/_/g, ' ').toLowerCase();
+  return flat(a) === flat(b);
+};
+
+/**
+ * The best picture among those found.
+ *
+ * `trusted` pages come from the place's own article: they show it, so its lead
+ * picture wins and the rest rank by how much they look like a view. Pictures
+ * found by coordinates or by name can be of anything (a pair of hands, a dinner
+ * plate), so there one only counts if it names the place or reads as a view.
+ */
+export function bestPicture(
+  pages: readonly PicturePage[],
+  names: readonly string[],
+  { lead, trusted = false, scenicOnly = false }: { lead?: string; trusted?: boolean; scenicOnly?: boolean } = {},
+): Photo | null {
+  const lowered = names.filter(Boolean).map((n) => n.toLowerCase());
+  const scored = pages
+    .map((page) => {
+      const info = page.imageinfo?.[0];
+      if (!info || !isUsable(page, info)) return null;
+      if (!trusted && FROM_ORBIT.test(`${page.title} ${field(info, 'Artist')}`)) return null;
+      const text = `${page.title} ${field(info, 'ImageDescription').slice(0, 300)}`.toLowerCase();
+      const isLead = !!lead && sameFile(page.title, lead);
+      const named = lowered.some((n) => text.includes(n));
+      const scenic = SCENIC.test(text);
+      if (!isLead && !(scenicOnly ? scenic : named || scenic || trusted)) return null;
+      return { info, score: (isLead ? 10 : 0) + (named ? 2 : 0) + (scenic ? (trusted ? 3 : 1) : 0), pixels: info.width * info.height };
+    })
+    .filter((hit): hit is NonNullable<typeof hit> => hit !== null)
+    .sort((a, b) => b.score - a.score || b.pixels - a.pixels);
+  return scored[0] ? toPhoto(scored[0].info) : null;
+}
