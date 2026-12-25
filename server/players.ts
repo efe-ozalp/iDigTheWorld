@@ -130,7 +130,7 @@ export const players: PlayerModule = {
     const { hash, setCookie } = await newToken(request, ctx);
     const playerId = newPlayerId();
     const day = dayOf(ctx.now());
-    // Both rows or neither. Two first requests at once make two players, each whole, and the browser keeps one cookie.
+    // Both rows or neither. Two first requests at once would make two players, so the browser sends them one at a time (src/lib/api.ts).
     await ctx.env.GAME.batch([
       ctx.env.GAME.prepare('INSERT INTO players (player_id, created_day, seen_day) VALUES (?1, ?2, ?2)').bind(playerId, day),
       ctx.env.GAME.prepare('INSERT INTO devices (token_hash, player_id, created_day) VALUES (?1, ?2, ?3)').bind(hash, playerId, day),
