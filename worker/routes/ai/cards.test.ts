@@ -203,6 +203,14 @@ describe('when there is no card', () => {
     expect(await (await ask(['cuisine'])).json()).toHaveProperty('card');
   });
 
+  it('never shows a vandalised summary either', async () => {
+    env = { ...testEnv };
+    const madrid = (await places.byId(MADRID, testCtx()))!;
+    vi.mocked(places.sources).mockResolvedValue([]);
+    vi.spyOn(places, 'byId').mockResolvedValueOnce({ ...madrid, summary: 'Madrid is full of wankers.' });
+    expect((await instead(await ask(['cuisine']))).encyclopedia.text).toBe('There is nothing to read here about Madrid yet.');
+  });
+
   it('declines requests made ahead past half the cap, but still writes for a click, up to the part kept for hints', async () => {
     const sent = fakeModel(good);
     await setSpent(0.5);

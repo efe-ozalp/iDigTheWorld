@@ -9,6 +9,7 @@ import { players } from '../server/players.js';
 import type { CardResponse, CardSource, EncyclopediaCard, Lang, PlaceId, WrittenCard } from '../shared/contracts.js';
 import type { Place } from '../shared/types.js';
 import { AiError, aiReady, getProvider } from './provider.js';
+import { unsafeReason } from './safety.js';
 import { BudgetError, committedMicrousd, capMicrousd, paidModels, SHARES } from './spend.js';
 import { cardKey, offeredPath, publish, reject, release, stored, takeLease, type CardKey, type Lease } from './store.js';
 import { encyclopediaPassage, writeCard } from './write.js';
@@ -167,7 +168,8 @@ async function encyclopedia(place: Place, topicPath: string[], ctx: Ctx): Promis
     placeId: place.placeId!,
     topicPath,
     title: place.name,
-    text: place.summary,
+    // Also the encyclopedia's words, and nobody has read them first either.
+    text: place.summary && !unsafeReason(place.summary) ? place.summary : `There is nothing to read here about ${place.name} yet.`,
     source: {
       title: place.name,
       url: place.summaryUrl || `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(place.name)}`,

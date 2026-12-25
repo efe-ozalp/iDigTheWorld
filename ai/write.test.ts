@@ -169,4 +169,33 @@ describe('what children may read', () => {
     expect(unsafeReason('Read more at history.com')).toContain('plain sentences');
     expect(unsafeReason('== History == The town was founded in 1836.')).toContain('plain sentences');
   });
+
+  it.each([
+    'You are a cunt.', 'He drew a penis on the wall.', 'The KIKES did it', 'Kikes', 'dick', 'JOHN IS A DICK', 'what dicks they are', 'the vagina', 'Wankers live here',
+    'a chink', 'The Chinks came', 'a Paki shop', 'The Paki shop', 'some lousy Paki', 'pakis', 'the coons', 'a coon', 'some hentai', 'He molested them', 'asshole', 'look at her tits', 'TITS', 'bullshit',
+    'Rape', 'piles of corpses', 'a pussy', 'covered in gore', 'he was a bastard', 'The Japs',
+  ])('blocks "%s"', (text) => expect(unsafeReason(text)).toContain('children'));
+
+  it.each([
+    'The great tit is a small bird.', 'Great tits and blue tits nest in the birch woods.', 'Tits are a family of small birds.', 'Herman Melville wrote Moby-Dick.', 'Dick Turpin hid here.',
+    'Gore is a town in the Southland region of New Zealand.', 'Al Gore visited in 2007.', 'Dildo is a village in Newfoundland.', 'Shitamachi is the old downtown of Tokyo.', 'The temple of Shitennō-ji.',
+    'Bitche is a town with a citadel.', 'Pornic and Pornichet lie on the coast.', 'Scunthorpe, Penistone and Cockermouth are towns in England.', 'Shitterton is a hamlet in Dorset.', 'Fields of rape turn yellow in May.',
+    'Farmers grow oilseed rape.', 'The corpse flower smells of rotting meat.', 'The Maine Coon is a large cat.', 'Coon Rapids lies on the Mississippi.', 'Sand dunes rise at Te Paki.', 'Tūheitia Paki was the Māori King.',
+    'Light falls through a chink in the wall.', 'Kaffir lime leaves flavour the soup.', 'Spotted dick is a pudding with currants.', 'William the Bastard landed in 1066.', 'Pussy willows flower early.',
+    'Blue-footed boobies dance.', 'The sperm whale dives deep.', 'The anal fin of this fish is red.', 'Homo erectus lived here.', 'The Rio Negro is a black river.', 'Dykes keep the sea out.', 'The heroine of the story.',
+  ])('allows "%s"', (text) => expect(unsafeReason(text)).toBeNull());
+
+  it('passes over a vandalised passage for the next clean one', () => {
+    const [madrid, cuisine] = MADRID_SOURCES;
+    const vandalised = { ...madrid, body: `Madrid is run by cunts, and every penis and kike in Spain lives in this city, as is well known.\n${madrid.body}` };
+    expect(encyclopediaPassage(['history'], [vandalised, cuisine])?.text).toMatch(/^Madrid \(Spanish: Madrid\) is the capital/);
+    // Nothing clean in the first source: the next one is used.
+    expect(encyclopediaPassage(['history'], [{ ...madrid, body: vandalised.body.split('\n')[0] }, cuisine])?.text).toMatch(/^Cocido madrileño is a stew/);
+    // The passage about the subject is spoiled: a clean one about the place is better than nothing.
+    const spoiled = { ...cuisine, body: cuisine.body.replace('bakeries sell', 'wankers in bakeries sell') };
+    expect(encyclopediaPassage(['cuisine', 'San Isidro'], [spoiled])?.text).toMatch(/^Cocido madrileño is a stew/);
+    // Only what is shown has to be clean.
+    const long = `${'Madrid lies on a high plain in the middle of the country, far from the sea. '.repeat(10)}Its mayor is a dick.`;
+    expect(encyclopediaPassage(['history'], [{ ...madrid, body: long }])?.text).toMatch(/^Madrid lies on a high plain/);
+  });
 });

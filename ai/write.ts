@@ -286,12 +286,17 @@ export function encyclopediaPassage(
   const wanted = topicPath.length > 1 ? words(topicPath.at(-1)!) : '';
   let best: { source: SourceText; text: string } | null = null;
   for (const source of cleanSources(texts)) {
-    // Prose only: headings and list items are shorter than this.
-    const paragraphs = source.body.split('\n').filter((p) => p.length >= 60 && !/^=+/.test(p) && !unsafeReason(p));
-    const about = wanted ? paragraphs.find((p) => ` ${words(p)} `.includes(` ${wanted} `)) : paragraphs[0];
+    if (unsafeReason(source.title)) continue;
+    // Prose only: headings and list items are shorter than this. What is not fit for children is passed over for the next one.
+    const passages = source.body
+      .split('\n')
+      .filter((p) => p.length >= 60 && !/^=+/.test(p))
+      .map((paragraph) => ({ paragraph, text: opening(paragraph) }))
+      .filter(({ text }) => !unsafeReason(text));
+    const about = wanted ? passages.find(({ paragraph }) => ` ${words(paragraph)} `.includes(` ${wanted} `)) : passages[0];
     const original = texts.find((text) => text.url === source.url) ?? source;
-    if (about) return { source: original, text: opening(about) };
-    if (!best && paragraphs[0]) best = { source: original, text: opening(paragraphs[0]) };
+    if (about) return { source: original, text: about.text };
+    if (!best && passages[0]) best = { source: original, text: passages[0].text };
   }
   return best;
 }
