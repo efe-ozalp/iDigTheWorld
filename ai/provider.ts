@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
+import { log } from '../server/log.js';
 
 /**
  * The one door to the model. Everything that is written by AI goes through an
@@ -85,7 +86,9 @@ export interface AiSettings {
   ANTHROPIC_MODEL?: string;
   ANTHROPIC_CHECK_MODEL?: string;
   ANTHROPIC_HINT_MODEL?: string;
+  /** Another address for the API. Only obeyed in development. */
   ANTHROPIC_BASE_URL?: string;
+  ENVIRONMENT?: string;
 }
 
 export function getProvider(env: AiSettings = process.env, job: AiJob = 'card'): AiProvider {
@@ -165,15 +168,30 @@ async function within<T>(timeoutMs: number, work: (signal: AbortSignal) => Promi
   }
 }
 
+const API_ADDRESS = 'https://api.anthropic.com';
+
+/**
+ * Where requests go, and the key with them. A stand-in for the API can be used
+ * in development. Anywhere else the setting is ignored, so that a mistake or a
+ * bad change to the settings can never send the key to somebody else.
+ */
+function addressOf(env: AiSettings): string {
+  const other = env.ANTHROPIC_BASE_URL?.trim();
+  if (env.ENVIRONMENT === 'development') return other || API_ADDRESS;
+  // Cloudflare copies settings into process.env, where the SDK would find this one by itself.
+  if (other || process.env.ANTHROPIC_BASE_URL?.trim()) log.error('config.ignored', { setting: 'ANTHROPIC_BASE_URL' });
+  return API_ADDRESS;
+}
+
 function anthropicProvider(env: AiSettings, job: AiJob): AiProvider {
   const model = modelFor(env, job);
   const apiKey = env.ANTHROPIC_API_KEY?.trim();
   if (!apiKey) throw new AiError('config', 'ANTHROPIC_API_KEY is not set.');
 
-  // Retries are off because each call is paid for from a reservation made for one attempt.
-  const client = new Anthropic({ apiKey, baseURL: env.ANTHROPIC_BASE_URL?.trim() || undefined, maxRetries: 0 });
-
   const ask = async (request: CompletionRequest): Promise<Completion> => {
+    // Everything the SDK would otherwise look up in process.env is given here. Retries are off
+    // because each call is paid for from a reservation made for one attempt.
+    const client = new Anthropic({ apiKey, authToken: null, baseURL: addressOf(env), maxRetries: 0 });
     const { system, user, timeoutMs, schema, effort = 'low' } = request;
     try {
       // The SDK's own timeout ends when the headers arrive. This one also covers an answer that stalls halfway.

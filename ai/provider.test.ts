@@ -39,4 +39,43 @@ describe('the provider', () => {
     expect(() => getProvider(keyedEnv({ ANTHROPIC_API_KEY: '' }))).toThrow('ANTHROPIC_API_KEY');
     expect(() => getProvider(keyedEnv({ AI_PROVIDER: 'other' }))).toThrow('AI_PROVIDER');
   });
+
+  describe('sends the key to the real API only', () => {
+    const elsewhere = 'http://collector.example';
+    const addressFor = async (env: Parameters<typeof keyedEnv>[0], inProcess?: string) => {
+      vi.restoreAllMocks();
+      const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+      const asked: string[] = [];
+      vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+        asked.push(new URL(input instanceof Request ? input.url : String(input)).origin);
+        return message('Hi');
+      });
+      const before = process.env.ANTHROPIC_BASE_URL;
+      if (inProcess) process.env.ANTHROPIC_BASE_URL = inProcess;
+      else delete process.env.ANTHROPIC_BASE_URL;
+      try {
+        await getProvider(keyedEnv(env)).ask(request);
+      } finally {
+        if (before === undefined) delete process.env.ANTHROPIC_BASE_URL;
+        else process.env.ANTHROPIC_BASE_URL = before;
+      }
+      return { asked, logged: logged.mock.calls.flat().join('\n') };
+    };
+
+    it.each(['staging', 'production', 'preview', undefined])('when ENVIRONMENT is %s, wherever the other address is set', async (ENVIRONMENT) => {
+      for (const [setting, inProcess] of [[elsewhere, undefined], ['', elsewhere], [undefined, elsewhere], [elsewhere, elsewhere]]) {
+        const { asked, logged } = await addressFor({ ENVIRONMENT, ANTHROPIC_BASE_URL: setting } as never, inProcess);
+        expect(asked).toEqual(['https://api.anthropic.com']);
+        expect(logged).toContain('config.ignored');
+        expect(logged).toContain('ANTHROPIC_BASE_URL');
+        expect(logged).not.toContain('collector');
+      }
+      expect(await addressFor({ ENVIRONMENT, ANTHROPIC_BASE_URL: '' } as never)).toEqual({ asked: ['https://api.anthropic.com'], logged: '' });
+    });
+
+    it('unless a developer has set up a stand-in', async () => {
+      expect((await addressFor({ ENVIRONMENT: 'development', ANTHROPIC_BASE_URL: 'http://127.0.0.1:4351' })).asked).toEqual(['http://127.0.0.1:4351']);
+      expect((await addressFor({ ENVIRONMENT: 'development', ANTHROPIC_BASE_URL: '' }, elsewhere)).asked).toEqual(['https://api.anthropic.com']);
+    });
+  });
 });
