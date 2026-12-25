@@ -1,8 +1,8 @@
-import { bestPicture, OCEAN_FALLBACK, type Photo } from '../../shared/pictures.js';
-import { openingOf } from '../../shared/text.js';
+import { describe, type Description } from '../../shared/describe.js';
+import { OCEAN_FALLBACK } from '../../shared/pictures.js';
 import type { Ctx } from '../modules.js';
 import { type Details, type PlaceRow, readDetails, readPlace } from './rows.js';
-import * as wikimedia from './wikimedia.js';
+import { wikimediaFor } from './wikimedia.js';
 
 /**
  * The words and the picture for a place: fetched once from Wikipedia and
@@ -20,21 +20,7 @@ const PATIENCE_MS = 3800;
 const LEASE_MS = 25_000;
 const POLL_MS = 400;
 
-/** How far from a town the article that shares its name may place itself. */
-const TOWN_KM = 40;
-
 const LAKE_LIKE = /\b(lake|lago|lac|lagoon|reservoir|aral|dead|salton|caspian)\b/i;
-
-interface Found {
-  details: Details;
-  /** False when a source did not answer, so that something better may still be found. */
-  complete: boolean;
-  /** True when the words are the place's own, not its region's or its country's. */
-  ownWords: boolean;
-  /** The article that is about the place itself, once it is known. */
-  page?: number;
-  wikidata?: string;
-}
 
 /** The place's wider region, then its country, for when nothing is written about the place itself. */
 async function widerPlaces(row: PlaceRow, ctx: Ctx): Promise<PlaceRow[]> {
@@ -43,28 +29,15 @@ async function widerPlaces(row: PlaceRow, ctx: Ctx): Promise<PlaceRow[]> {
   return rows.filter((r): r is PlaceRow => r !== null);
 }
 
+type Found = Description & {
+  /** True when the words are the place's own, not its region's or its country's. */
+  ownWords: boolean;
+};
+
 async function fetchDetails(row: PlaceRow, ctx: Ctx): Promise<Found> {
-  const isTown = row.place_id.startsWith('gn:');
-  const water = row.is_ocean === 1;
-  let complete = true;
-  /** Notes when a source did not answer, and carries on without it. */
-  const got = <T>(value: T | undefined): T | null => {
-    if (value === undefined) complete = false;
-    return value ?? null;
-  };
-
-  // The place's own article: by its known page, by its name, or failing both the one about whatever is nearest.
-  let own = row.page ? got(await wikimedia.openingById(row.page, ctx)) : null;
-  if (!own && isTown) {
-    const { name, region, country } = row;
-    const titles = [region && region !== name ? `${name}, ${region}` : '', `${name}, ${country}`, name];
-    own = got(await wikimedia.openingByName(titles, row, TOWN_KM, ctx));
-  }
-  const page = own?.pageId;
-  const wikidata = own?.wikidata;
-  if (!own && isTown) own = got(await wikimedia.openingNear(row, ctx));
-
-  const wider = isTown || !row.place_id.startsWith(`land:${row.cc}`) ? await widerPlaces(row, ctx) : [];
+  const kind = row.is_ocean ? 'water' : row.place_id.startsWith('gn:') ? 'town' : 'area';
+  const found = await describe({ ...row, kind }, wikimediaFor(ctx));
+  const wider = await widerPlaces(row, ctx);
   /** The details of a wider place, fetched and stored for all its towns the first time one needs them. */
   const borrowed = async (pick: (details: Details) => boolean): Promise<Details | null> => {
     for (const place of wider) {
@@ -74,34 +47,13 @@ async function fetchDetails(row: PlaceRow, ctx: Ctx): Promise<Found> {
     return null;
   };
 
-  const text = own ? openingOf(own.text) : null;
-  const words = text?.summary ? { ...text, summaryUrl: own!.url } : await borrowed((d) => !!d.summary);
-
-  const photo = async (): Promise<Photo | null> => {
-    const names = [row.name, row.region];
-    if (own) {
-      const pages = got(await wikimedia.picturesIn(own.pageId, ctx)) ?? [];
-      const best = bestPicture(pages, names, { lead: own.lead, trusted: true, scenicOnly: !isTown });
-      if (best) return best;
-    }
-    if (isTown) {
-      const near = bestPicture(got(await wikimedia.picturesNear(row, ctx)) ?? [], names);
-      if (near) return near;
-    }
-    const terms = `"${row.name}" ${isTown ? row.region || row.country : ''}`.trim();
-    const named = bestPicture(got(await wikimedia.picturesNamed(terms, ctx)) ?? [], [row.name], { scenicOnly: !isTown });
-    if (named) return named;
-    if (water) return LAKE_LIKE.test(row.name) ? null : OCEAN_FALLBACK;
-    return (await borrowed((d) => !!d.photo))?.photo ?? null;
-  };
-
-  return {
-    details: { summary: words?.summary ?? '', summaryUrl: words?.summaryUrl ?? '', facts: words?.facts ?? [], photo: await photo() },
-    complete,
-    ownWords: !!text?.summary,
-    page,
-    wikidata,
-  };
+  const ownWords = !!found.summary;
+  const words = ownWords ? found : ((await borrowed((d) => !!d.summary)) ?? found);
+  let { photo } = found;
+  if (!photo && kind === 'water') photo = LAKE_LIKE.test(row.name) ? null : OCEAN_FALLBACK;
+  if (!photo) photo = (await borrowed((d) => !!d.photo))?.photo ?? null;
+  const { summary, summaryUrl, facts } = words;
+  return { ...found, summary, summaryUrl, facts, photo, ownWords };
 }
 
 interface Answer {
@@ -112,7 +64,7 @@ interface Answer {
 
 /** Fetches and stores a place's details. */
 async function refresh(row: PlaceRow, ctx: Ctx): Promise<Answer> {
-  const { details, complete, ownWords, page, wikidata } = await fetchDetails(row, ctx);
+  const { complete, ownWords, page, wikidata, ...details } = await fetchDetails(row, ctx);
   const before = readDetails(row);
   // A bad day at Wikimedia must not cost a place the words or the picture it already has.
   if (!complete && before) {

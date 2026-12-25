@@ -1,9 +1,10 @@
 import type { Topic } from '../../shared/types.js';
+import * as wikipedia from '../../shared/wikipedia.js';
 import type { Ctx, SourceText } from '../modules.js';
 import { COUNTRIES } from './countries.js';
 import { ensureDetails } from './details.js';
 import { type PlaceRow, readPlace } from './rows.js';
-import * as wikimedia from './wikimedia.js';
+import { wikimediaFor } from './wikimedia.js';
 
 /**
  * The text a card is written from: the parts of Wikipedia and Wikivoyage that
@@ -227,7 +228,7 @@ const EN = 'en.wikipedia.org';
 const GUIDE = 'en.wikivoyage.org';
 
 /** One article gives all four topics their sections, so all four are stored at once. */
-function split(article: wikimedia.Article, site: Text['site'], lang: string): Text[] {
+function split(article: wikipedia.Article, site: Text['site'], lang: string): Text[] {
   const sections = sectionsOf(article.text);
   const base = { site, lang, title: article.title, url: article.url, revision: article.revision };
   return [
@@ -245,8 +246,8 @@ const lookAtPlace = (row: PlaceRow, ctx: Ctx) => async (): Promise<boolean> => {
     ({ page, wikidata } = (await readPlace(ctx.env.CONTENT, row.place_id)) ?? row);
   }
   const [english, guide] = await Promise.all([
-    page ? wikimedia.wholeArticle(EN, { pageId: page }, ctx) : null,
-    row.guide ? wikimedia.wholeArticle(GUIDE, { pageId: row.guide }, ctx) : null,
+    page ? wikipedia.wholeArticle(EN, { pageId: page }, wikimediaFor(ctx)) : null,
+    row.guide ? wikipedia.wholeArticle(GUIDE, { pageId: row.guide }, wikimediaFor(ctx)) : null,
   ]);
   const texts = [...(english ? split(english, 'wikipedia', 'en') : []), ...(guide ? split(guide, 'wikivoyage', 'en') : [])];
   await store(row.place_id, texts, ctx);
@@ -255,8 +256,8 @@ const lookAtPlace = (row: PlaceRow, ctx: Ctx) => async (): Promise<boolean> => {
   const item = english?.wikidata ?? wikidata;
   const said = texts.filter((t) => t.topic !== 'overview').reduce((sum, t) => sum + t.body.length, 0);
   if (edition && item && said < THIN_CHARS * 4) {
-    const title = await wikimedia.titleIn(edition, item, ctx);
-    const local = title ? await wikimedia.wholeArticle(`${edition}.wikipedia.org`, { title }, ctx) : null;
+    const title = await wikipedia.titleIn(edition, item, wikimediaFor(ctx));
+    const local = title ? await wikipedia.wholeArticle(`${edition}.wikipedia.org`, { title }, wikimediaFor(ctx)) : null;
     if (local) await store(row.place_id, split(local, 'wikipedia', edition), ctx);
   }
   return english !== undefined && guide !== undefined;
@@ -264,7 +265,7 @@ const lookAtPlace = (row: PlaceRow, ctx: Ctx) => async (): Promise<boolean> => {
 
 /** The country's own article on a topic, shared by every place in it. */
 const lookAtCountry = (row: PlaceRow, topic: Topic, ctx: Ctx) => async (): Promise<boolean> => {
-  const article = await wikimedia.wholeArticle(EN, { title: `${WORDS[topic].national} of ${named(row.country)}` }, ctx);
+  const article = await wikipedia.wholeArticle(EN, { title: `${WORDS[topic].national} of ${named(row.country)}` }, wikimediaFor(ctx));
   if (article) {
     const { title, url, revision } = article;
     const body = asText(sectionsOf(article.text));
@@ -282,12 +283,12 @@ const search = (row: PlaceRow, path: readonly string[], key: string, ctx: Ctx) =
   // Something that shares a word with the subject but has nothing to do with the place would mislead the writer.
   const around = [row.name, row.region, row.country].filter(Boolean).map((n) => n.toLowerCase());
   const words = wordsOf(subject);
-  const fits = (a: wikimedia.Article) => {
+  const fits = (a: wikipedia.Article) => {
     const text = `${a.title}\n${a.text}`.toLowerCase();
     return !/^(list|index|outline) of/i.test(a.title) && (words.some((w) => a.title.toLowerCase().includes(w)) || around.some((n) => text.includes(n)));
   };
   for (const query of terms) {
-    const found = await wikimedia.searchArticles(query, ctx);
+    const found = await wikipedia.searchArticles(query, wikimediaFor(ctx));
     if (!found) return false;
     const good = found.filter(fits);
     if (good.length === 0) continue;

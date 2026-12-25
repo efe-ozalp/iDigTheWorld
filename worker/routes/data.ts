@@ -1,4 +1,3 @@
-import { GET as legacyGeocode } from '../../api/geocode.js';
 import { HttpError, publicJson, readPoint } from '../../server/http.js';
 import type { Route } from '../../server/modules.js';
 import { places } from '../../server/places.js';
@@ -29,6 +28,4 @@ export const dataRoutes: Route[] = [
       return publicJson(coast satisfies CoastResponse, coast.thin ? 60 : DAY);
     },
   },
-  // The hackathon version, until the gazetteer answers it.
-  { method: 'GET', path: '/api/geocode', handler: (request) => legacyGeocode(request) },
 ];
