@@ -10,7 +10,7 @@ export const cards = {
   'cards.toTop': 'Back to the top',
 
   'cards.writing': 'The explorer is reading up on {subject}…',
-  'cards.writingLong': 'Nobody has dug here before, so this card is being written now. It will be kept for everyone who comes after you.',
+  'cards.writingLong': 'This card is being written for the first time. It will be kept for everyone who digs here after you.',
 
   'cards.writtenBy': 'Written by AI from {sites}, {date}.',
   'cards.and': '{first} and {second}',
@@ -22,7 +22,7 @@ export const cards = {
 
   'cards.extract': 'From the encyclopedia',
   'cards.extractNote': 'No card could be written for this one, so these are {site}’s own words.',
-  'cards.summaryNote': 'The card could not be fetched, so these are the encyclopedia’s own words about {place}. Close the card and open it again to retry.',
+  'cards.summaryNote': 'The card could not be fetched, so here is the encyclopedia’s entry for {place}. Close the card and open it again to retry.',
   'cards.source': 'Source:',
 
   'cards.report': 'Something wrong with this card?',
