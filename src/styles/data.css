@@ -140,3 +140,19 @@
     display: block;
   }
 }
+
+/* ---------- Small repairs for reading and for the keyboard ---------- */
+
+/* The topic green is too pale for words this small. */
+.tag--land {
+  color: #1f6b2d;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.surface a:focus-visible {
+  outline-color: var(--cream);
+}

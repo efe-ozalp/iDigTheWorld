@@ -45,12 +45,12 @@ export default function PlaceCard({ place, facts }: Props) {
         {place.country && <span>{place.country}</span>}
         {clock && <span>{t('common.place.time', { time: clock })}</span>}
       </p>
-      <p className="place__summary">{place.summary}</p>
+      <p className="place__summary" dir="auto">{place.summary}</p>
 
       {facts && facts.length > 0 && (
         <ol className="facts">
           {facts.map((fact) => (
-            <li key={fact}>{fact}</li>
+            <li key={fact} dir="auto">{fact}</li>
           ))}
         </ol>
       )}

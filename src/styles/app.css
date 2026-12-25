@@ -402,13 +402,13 @@ button {
 
 .facts {
   margin-top: 0.6rem;
-  padding-left: 1.25rem;
+  padding-inline-start: 1.25rem;
   font-size: 0.93rem;
 }
 
 .facts li {
   margin-top: 0.25rem;
-  padding-left: 0.15rem;
+  padding-inline-start: 0.15rem;
 }
 
 .facts li::marker {
@@ -730,7 +730,7 @@ button {
 }
 
 .callouts__state {
-  margin-left: 0.25em;
+  margin-inline-start: 0.25em;
   font-size: calc(11 * var(--u));
   font-weight: 400;
   letter-spacing: 0.1em;
@@ -1074,7 +1074,7 @@ button {
   --paper-brown: #6b4a1c;
   position: absolute;
   top: 37.5vh;
-  left: -0.3rem;
+  inset-inline-start: -0.3rem;
   z-index: 4;
   display: flex;
   height: 59vh;
@@ -1146,7 +1146,7 @@ button {
 .scroll__ribbon {
   position: absolute;
   top: 13%;
-  left: 0;
+  inset-inline-start: 0;
   width: calc(var(--rod) * 2);
   height: 0.6rem;
   background: var(--red);
@@ -1234,8 +1234,9 @@ button {
 
 /* A drop capital, as at the start of an encyclopedia entry. */
 .notes__summary::first-letter {
-  float: left;
-  margin: 0.06em 0.08em 0 0;
+  float: inline-start;
+  margin-block: 0.06em 0;
+  margin-inline: 0 0.08em;
   font-size: 2.85em;
   font-weight: 700;
   line-height: 0.8;
@@ -1584,7 +1585,7 @@ button {
 }
 
 .sheet__close {
-  float: right;
+  float: inline-end;
 }
 
 .surface--compact .objects {
