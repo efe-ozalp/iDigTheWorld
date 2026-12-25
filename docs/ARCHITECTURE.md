@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **proposed**, waiting for approval. Nothing here is built yet. Provider limits and prices were read from the providers' own pages on 2026-12-24 and are linked at the end; check them again before launch.
+Status: **approved** on 2026-12-24, without rankings: the only stake is missing the day's sticker. Provider limits and prices were read from the providers' own pages on 2026-12-24 and are linked at the end; check them again before launch.
 
 Related: [CONTRACTS.md](CONTRACTS.md) has the exact types, routes and tables. [MIGRATION.md](MIGRATION.md) has the cutover and rollback steps. [SWARM_LOG.md](SWARM_LOG.md) tracks progress and open decisions.
 
@@ -243,16 +243,16 @@ What the design guarantees:
 
 What it can't guarantee:
 
-- **Distances alone can locate it.** In a simulation of 400 hunts per setting, a computer solver using rounded distances found the 250 km circle in a median of 5 digs. Wider bands ("warm", "cold") raised that to 8 but give players much less to enjoy. So missed digs cost points along with hints, and the number of digs that give a distance is limited each day.
-- **Anyone can post the answer online, or scout with a second anonymous passport.** Every daily game has this problem. We don't collect the identity data that would prevent it. We make scripted claims harder with rate limits, digs timed by the server and a bot check when a network looks unusual.
+- **Distances alone can locate it.** In a simulation of 400 hunts per setting, a computer solver using rounded distances found the 250 km circle in a median of 5 digs. Wider bands ("warm", "cold") raised that to 8 but give players much less to enjoy. That is fine here. Nothing is ranked, so narrowing down a place from distances is part of the fun, not a way to beat someone.
+- **Anyone can post the answer online, or scout with a second anonymous passport.** Every daily game has this problem. Someone who does it only spoils their own hunt.
 
 ## 7. Players, children and privacy
 
 - Play needs no account. The server sets one random, HttpOnly cookie. No name, email, location or advertising ID is collected.
-- Public names come from a safe generated list ("Brave Ammonite 412"). There is no free text anywhere, including card reports.
+- Players have no names, because nothing about a player is shown to anyone else. There is no free text anywhere, including card reports.
 - Raw IP addresses are never stored. Rate limits use a hash whose salt changes daily.
 - US children's privacy law (COPPA) allows such an identifier without parental consent only to run the service itself, and requires a notice [16]. An email address for an under-13 generally needs a parent's consent.
-- For that reason the recommended way to sync devices is a **passport key**: six random words the player writes down, with no email. The contract keeps a slot for email sign-in behind an age question, if it is preferred.
+- For that reason devices are synced with a **passport key**: six random words the player writes down, with no email.
 - Players can export their passport as a file and delete everything at any time.
 
 This is an engineering reading of the rules, not legal advice.
@@ -265,7 +265,7 @@ This is an engineering reading of the rules, not legal advice.
 | Hosting spending | Cloudflare's Workers spending limit, which blocks API calls while static files keep serving [9] | Billing alert at half the limit |
 | Free use of our AI | Only known places and paths offered by a stored card are accepted | Per-player and per-network limits on new cards |
 | Request floods | Cloudflare rate limiting at the edge | Per-player limits in the database |
-| Scripted sticker claims | Digs timed by the server, a daily limit on distance readings, one claim a day | Bot check (Turnstile) when one network creates many passports |
+| Scripted sticker claims | Digs recorded and judged by the server, one claim a day | Per-player and per-network limits on digs and new passports |
 
 Limits per network must stay generous. A whole classroom often shares one address.
 
@@ -284,14 +284,14 @@ The brief asks for a low temperature. Current Claude models reject any custom te
 | JavaScript before the globe appears | 662 KB compressed, one file | Page shell under 100 KB, globe loaded separately |
 | Coastline and sea data sent to the browser | 414 KB compressed | None in normal use; loaded only if our server is unreachable |
 | Globe textures | 1.8 MB | WebP or AVIF copies, sharper texture loaded after the first view |
-| Topic object pictures | 1.9 MB on a land page, 2.1 MB at sea | Smaller copies at display size, if the team agrees |
+| Topic object pictures | 1.9 MB on a land page, 2.1 MB at sea | Smaller copies at display size, made once the final pictures are chosen |
 | Largest contentful paint, mid-range phone | Not measured | Under 2.5 seconds |
 
-The team rule is to use the supplied PNGs exactly as they are. Smaller copies would be generated at build time and the originals left alone, but that still needs the team's agreement.
+The supplied PNGs are never edited. Smaller copies are generated from them and the originals left alone. That waits until the pictures with no recorded licence have been replaced, so the work isn't done twice.
 
-## 11. Dependencies to approve
+## 11. New dependencies
 
-Development only, so none reach the player's browser:
+Approved. Development only, so none reach the player's browser:
 
 | Package | Why |
 |---|---|
@@ -307,7 +307,7 @@ Nothing new is needed in the browser. Translations use a small module of our own
 - The real cost and quality of a card. The figures are estimates until the evaluation set runs.
 - The traffic assumptions in section 4. Compare them with real usage after the first week.
 - Whether D1 answers a gazetteer lookup as fast as it did on a laptop.
-- The origin and licence of several bundled pictures (see the open decisions in [SWARM_LOG.md](SWARM_LOG.md)).
+- The origin and licence of several bundled pictures (see [SWARM_LOG.md](SWARM_LOG.md)). They stay for now and must be settled before the public launch.
 
 ## Sources
 

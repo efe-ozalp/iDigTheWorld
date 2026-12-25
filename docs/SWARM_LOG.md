@@ -6,14 +6,14 @@ The running record: status, decisions, open questions. Newest entries at the top
 
 | Phase | State |
 |---|---|
-| 0. Audit and plan | **Done, waiting for approval** |
-| 1. Swarm | Not started |
+| 0. Audit and plan | Done, approved 2026-12-24 |
+| 1. Swarm | **In progress** |
 | 2. Integration | Not started |
 | 3. Cutover | Not started |
 
 | Agent | Branch | State | PR |
 |---|---|---|---|
-| Lead: contracts in code, first migrations, stubs | `swarm/foundation` | Waiting for approval | |
+| Lead: contracts in code, first migrations, stubs | `swarm/foundation` | In progress | |
 | 1 Platform | `swarm/platform` | Waiting for foundation | |
 | 2 Passport | `swarm/passport` | Waiting for foundation | |
 | 3 Sticker | `swarm/sticker` | Waiting for foundation | |
@@ -21,21 +21,24 @@ The running record: status, decisions, open questions. Newest entries at the top
 | 5 Data | `swarm/data` | Waiting for foundation | |
 | 6 Review | `swarm/qa` | Starts when PRs open | |
 
-## Decisions waiting for the owner
+## The owner's decisions, 2026-12-24
 
-| # | Question | Recommendation |
+| # | Question | Decision |
 |---|---|---|
-| 1 | Platform and budget | Cloudflare Workers Paid, $5 a month, with an AI cap of $1 a day at launch |
-| 2 | How players move a passport between devices | A passport key of six words, with no email. Email sign-in brings parental-consent duties for under-13s |
-| 3 | How the daily board ranks | One score: hints, missed digs, and time since the player *started*, so no time zone has an advantage |
-| 4 | AI provider in production | Claude Haiku 5.5 for cards, Sonnet 5.6 for the daily hints |
-| 5 | Bundled pictures | Replace any picture whose origin and licence the team can't confirm. Allow smaller copies generated at build time |
-| 6 | `CLAUDE.md` was removed from `main` on 2026-11-15 | Restore it. The swarm's rules depend on it |
-| 7 | New development dependencies | Approve the five in ARCHITECTURE.md, section 11 |
+| 1 | Platform and budget | Cloudflare Workers Paid, with an AI cap of $1 a day at launch |
+| 2 | Moving a passport between devices | A passport key of six words, with no email |
+| 3 | Ranking | **None.** Stickers to collect every day, and the only stake is missing that day's sticker |
+| 4 | AI in production | Claude Haiku 5.5 for cards, Sonnet 5.6 for the daily hints |
+| 5 | Bundled pictures | Keep them for now. The owner will look for free replacements. Settle before the public launch |
+| 6 | `CLAUDE.md` | Restored |
+| 7 | Development dependencies | The five in ARCHITECTURE.md, section 11 |
+| 8 | Domain | Later, but before the first public player |
+
+Decision 3 replaces the leaderboards in the original brief. Streaks, scores, hint penalties and generated display names went with them: each would add a stake, or only existed for the boards.
 
 ## Pictures that need an answer
 
-Each needs an origin and a licence, or a replacement from a public-domain or CC0 source.
+These stay in place for now. Before the public launch, each needs an origin and a licence, or a replacement from a public-domain or CC0 source.
 
 | File | Known today |
 |---|---|
@@ -64,7 +67,7 @@ Each needs an origin and a licence, or a replacement from a public-domain or CC0
 | Server build, `npm start`, the app in a browser | **Not run** in this phase |
 | Types and SQL in CONTRACTS.md | The types compile together. The tables, spending cap and single-claim statements were run in SQLite and behave as described |
 | Offline place names | 10 of 10 test towns correct, 4 of 4 empty regions need the region fallback |
-| Finding the sticker from distances alone | Median 5 digs in simulation, so missed digs cost points |
+| Finding the sticker from distances alone | Median 5 digs in simulation, which is fine without a ranking |
 
 ## Open questions
 

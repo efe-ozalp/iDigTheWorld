@@ -1,10 +1,12 @@
 # Contracts
 
-Status: **proposed**, waiting for approval. Once approved, this file is what every agent builds against. Change it only through a PR that the lead reviews, and update `shared/` in the same commit.
+Status: **approved** on 2026-12-24. This is what every agent builds against. Change it only through a PR that the lead reviews, and update `shared/` in the same commit.
 
 The lead turns this file into `shared/contracts.ts`, the two database migrations, `config/` and stub routes in one PR *before* the agents start. Everyone branches from that.
 
-Contents: [1 Rules](#1-rules-for-every-route) · [2 Shared types](#2-shared-types) · [3 Places and cards](#3-routes-places-and-cards) · [4 Digging and the sticker](#4-routes-digging-and-the-daily-sticker) · [5 Player and passport](#5-routes-player-passport-and-leaderboards) · [6 Admin](#6-routes-admin) · [7 Configuration](#7-configuration) · [8 Database](#8-database) · [9 Between modules](#9-contracts-between-modules) · [10 Jobs](#10-scheduled-jobs) · [11 Environment](#11-environment-variables) · [12 Who owns what](#12-who-owns-what) · [13 Done means](#13-done-means)
+Contents: [1 Rules](#1-rules-for-every-route) · [2 Shared types](#2-shared-types) · [3 Places and cards](#3-routes-places-and-cards) · [4 Digging and the sticker](#4-routes-digging-and-the-daily-sticker) · [5 Player and passport](#5-routes-player-and-passport) · [6 Admin](#6-routes-admin) · [7 Configuration](#7-configuration) · [8 Database](#8-database) · [9 Between modules](#9-contracts-between-modules) · [10 Jobs](#10-scheduled-jobs) · [11 Environment](#11-environment-variables) · [12 Who owns what](#12-who-owns-what) · [13 Done means](#13-done-means)
+
+**The game in one line:** one hidden sticker a day for the whole world, and the only stake is missing it. There are no leaderboards, scores, streaks or ranks, and nothing a player does costs them anything. Don't add any.
 
 ## 1. Rules for every route
 
@@ -20,7 +22,7 @@ Contents: [1 Rules](#1-rules-for-every-route) · [2 Shared types](#2-shared-type
   |---|---|
   | 400 | `bad_request` |
   | 401 | `no_player` (a route that needs a passport was called without one), `not_admin` |
-  | 403 | `bad_origin`, `challenge_required` (send a Turnstile token in `X-Turnstile-Token` and retry) |
+  | 403 | `bad_origin` |
   | 404 | `not_found` |
   | 409 | `too_soon`, `wrong_state`, `not_offered` |
   | 429 | `rate_limited`, always with a `Retry-After` header |
@@ -133,7 +135,7 @@ export interface PassportSticker {
   y: number;
   /** Degrees. */
   tilt: number;
-  /** NEW. "daily" stickers count towards leaderboards; "collectible" ones do not. */
+  /** NEW. "daily" for a day's hidden sticker, "collectible" for a permanent one such as Madison's. */
   kind: 'daily' | 'collectible';
   /** NEW. The day a daily sticker belonged to. */
   day?: Day;
@@ -151,20 +153,12 @@ export interface Stamp {
   visits: number;
 }
 
-export interface Streak {
-  /** Days in a row with the daily sticker found, up to today or yesterday. */
-  current: number;
-  best: number;
-}
-
+/** An anonymous explorer. There is no name, because nobody else ever sees them. */
 export interface Player {
-  /** Generated, for example "Brave Ammonite 412". */
-  name: string;
   since: Day;
   /** Whether a passport key exists for moving to another device. */
   hasKey: boolean;
   digs: number;
-  streak: Streak;
 }
 
 export type HintLevel = 1 | 2 | 3 | 4;
@@ -185,11 +179,9 @@ export type DailyResult =
       status: 'missed';
       /** Two significant figures, and never less than the radius. */
       distanceKm: number;
+      /** Compared with this player's previous dig today. */
       trend: 'first' | 'warmer' | 'colder' | 'same';
-      readingsLeft: number;
     }
-  /** Missed, and the day's distance readings are used up. */
-  | { status: 'no_reading' }
   /** Already in the passport. */
   | { status: 'claimed' }
   /** No sticker today, or the service is degraded. */
@@ -344,11 +336,10 @@ interface SwimResponse extends CoastResponse, SurfaceResponse {}
 interface DailyResponse {
   day: Day;
   live: boolean;
-  /** The next 00:00 UTC. */
+  /** The next 00:00 UTC, when today's sticker is gone for good. */
   endsAt: Timestamp;
-  finders: number;
-  /** Yesterday's answer, now that it is over. */
-  yesterday: { day: Day; place: string; country: string; image: string; finders: number } | null;
+  /** Yesterday's answer, now that it is over. It can no longer be collected. */
+  yesterday: { day: Day; place: string; country: string } | null;
 }
 ```
 
@@ -359,21 +350,20 @@ interface DailyResponse {
 ```ts
 interface MyDailyResponse {
   day: Day;
-  /** When the first hint was opened or the first dig began, whichever came first. */
-  startedAt: Timestamp | null;
+  /** The hints opened so far. */
   hints: Hint[];
-  digs: number;
-  readings: { surfacedAt: LatLon; distanceKm: number }[];
-  readingsLeft: number;
-  /** Set once the sticker is found, even before it is peeled. */
+  /** Today's digs that missed, newest first, at most 20. */
+  misses: { surfacedAt: LatLon; distanceKm: number }[];
+  /** The dig that found the sticker, even before it is peeled. */
   foundWith: string | null;
-  score: number | null;
+  /** Whether it is in the passport. */
+  claimed: boolean;
 }
 ```
 
 ### `POST /api/daily/hints`
 
-`{ "level": 1 }` returns a `Hint`. *Private.* Creates the player if needed. Opening the same hint again is free. Levels 1, 2 and 3 open in order; level 4, the antipode hint, can be opened any time after level 1. Out of order gets 409 `not_offered`.
+`{ "level": 1 }` returns a `Hint`. *Private.* Creates the player if needed. Every hint is free, and opening one has no effect on anything else. Levels 1, 2 and 3 open in order, so nobody sees the giveaway by accident; level 4, the antipode hint, can be opened any time after level 1. Out of order gets 409 `not_offered`.
 
 ### `POST /api/daily/claim`
 
@@ -385,41 +375,24 @@ interface ClaimRequest {
 }
 interface ClaimResponse {
   sticker: PassportSticker;
-  score: number;
-  /** Position on today's board at this moment. */
-  rank: number;
-  streak: Streak;
 }
 ```
 
 - Accepted only when that dig's stored result is `found`, it belongs to this player, and today's sticker isn't already theirs. The server never takes a position, distance or time from the browser.
-- The time that counts is when the explorer surfaced, not when the sticker was peeled.
-- A found sticker can be peeled until 48 hours after its day ends.
+- What counts is that the dig started on that day. A sticker that was found but not peeled can still be peeled until 48 hours after its day ends.
+- A day that was missed can never be claimed later.
 
 ### `GET /api/stickers/:artId.svg`
 
 The artwork. `artId` is 128 random bits and has nothing to do with the day or place. *Public, 1 year, immutable.* Served as `image/svg+xml` with `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'`.
 
-### Scoring
-
-```
-score = 1000
-      - 120 for each hint opened after the first
-      -  40 for each dig that missed
-      -   1 for every 2 minutes since startedAt, up to 240
-minimum 100
-```
-
-Ties go to the shorter time, then the earlier find. Time runs from when a player starts, not from midnight UTC, so no time zone has an advantage. The numbers live in `config/sticker.ts`.
-
-## 5. Routes: player, passport and leaderboards
+## 5. Routes: player and passport
 
 Owner: passport.
 
 | Route | Request | Response | Notes |
 |---|---|---|---|
 | `GET /api/player` | | `{ player: Player \| null }` | Private. Never creates a player |
-| `POST /api/player/name` | | `{ player: Player }` | A new generated name. 3 a day |
 | `GET /api/player/export` | | `PlayerExport` as a download | Private |
 | `DELETE /api/player` | `{ "confirm": true }` | 204 | Deletes every row about the player at once and clears the cookie |
 | `POST /api/player/key` | | `{ "key": "six words" }` | Shown once. Replaces any earlier key |
@@ -428,8 +401,6 @@ Owner: passport.
 | `PATCH /api/passport/stickers/:id` | `{ "x": 0.4, "y": 0.5 }` | 204 | Clamped to `STICKER_BOUNDS`. The client waits for the drag to end |
 | `POST /api/passport/import` | `PassportImport` | `PassportResponse` | Creates the player if needed. Safe to repeat |
 | `POST /api/passport/collectibles` | `{ "id": "madison" }` | `{ sticker: PassportSticker }` | Known collectibles only |
-| `GET /api/leaderboard` | `?board=daily&day=&cursor=` | `LeaderboardResponse` | Public, 60 seconds. `board` is `daily`, `stickers` or `streaks` |
-| `GET /api/leaderboard/me` | `?board=&day=` | `{ entry: LeaderboardEntry \| null }` | Private |
 
 ```ts
 interface PassportResponse {
@@ -459,32 +430,11 @@ interface PlayerExport {
   stickers: PassportSticker[];
   stamps: Stamp[];
 }
-
-interface LeaderboardEntry {
-  rank: number;
-  name: string;
-  /** Daily: the score. Stickers: how many. Streaks: days. */
-  value: number;
-  /** Daily board only. */
-  minutes?: number;
-  hints?: number;
-  digs?: number;
-}
-
-interface LeaderboardResponse {
-  board: 'daily' | 'stickers' | 'streaks';
-  day?: Day;
-  /** 50 at a time, from the top 1,000. */
-  entries: LeaderboardEntry[];
-  next: string | null;
-}
 ```
 
-**Merging, when a device joins an existing passport.** The passport that owns the key wins. Stickers and stamps are combined: the earliest date is kept and visits are added. If both have a result for the same day, the higher score stays. Streaks are recalculated from the days found. The other passport is deleted, and its key stops working. A merge happens once and can't be undone, so the client says so first.
+**Merging, when a device joins an existing passport.** The passport that owns the key wins. Stickers and stamps are combined: the earliest date is kept and visits are added. The other passport is deleted, and its key stops working. A merge happens once and can't be undone, so the client says so first.
 
-**Never public:** player IDs, dates of play, stamps, or anything that links two board entries beyond the generated name.
-
-**Collectibles and imports don't count** towards a leaderboard, because the server can't check how they were earned.
+**Nothing about a player is public.** No route returns one player's data to another.
 
 **Reserved, not built:** `POST /api/player/email` and `GET /api/player/email/confirm`, in case email sign-in is chosen.
 
@@ -499,8 +449,6 @@ interface LeaderboardResponse {
 | `GET /api/admin/reports` | Reported cards (AI) |
 | `POST /api/admin/cards/:id` `{ action }` | `rewrite`, `restore` or `retire` (AI) |
 | `GET /api/admin/health` | Database, job, Wikimedia, model and spending status (platform) |
-
-A person who previews tomorrow's sticker shouldn't be on the board. `POST /api/admin/unrank` marks the calling browser's player as unranked.
 
 ### `GET /api/health`
 
@@ -523,8 +471,6 @@ TypeScript files in `config/`, so they can be commented and type-checked. A chan
 export const sticker = {
   /** A dig that surfaces within this distance finds the sticker. */
   radiusKm: 250,
-  /** Digs a day that give a distance. Later digs still count, without one. */
-  readingsPerDay: 12,
   /** The dig can be skipped, so this only stops instant scripts. */
   minDigMs: 1000,
   /** How far ahead picks are kept ready. */
@@ -542,8 +488,6 @@ export const sticker = {
   /** Never pick these. For places in crisis, or where a treasure hunt would be in poor taste. */
   excludeCountries: [] as string[],
   excludePlaces: [] as string[],
-
-  score: { start: 1000, perHint: 120, perMiss: 40, minutesPerPoint: 2, maxTimePenalty: 240, floor: 100 },
 } as const;
 
 export const ai = {
@@ -562,8 +506,8 @@ export const limits = {
   digsPerDay: 300,
   newCardsPerHour: 30,
   newCardsPerHourPerNetwork: 300,
-  /** Above this, a network's new players must pass a bot check. A school can reach 200. */
-  newPlayersPerDayPerNetwork: 200,
+  /** Generous, because a whole school can share one address. */
+  newPlayersPerDayPerNetwork: 1000,
   wikimediaPerMinute: 120,
 } as const;
 ```
@@ -657,18 +601,11 @@ CREATE TABLE candidates (
 ```sql
 CREATE TABLE players (
   player_id INTEGER PRIMARY KEY,
-  name TEXT NOT NULL UNIQUE,
   created_day TEXT NOT NULL,
   seen_day TEXT NOT NULL,
-  ranked INTEGER NOT NULL DEFAULT 1,
-  digs INTEGER NOT NULL DEFAULT 0,
-  daily_stickers INTEGER NOT NULL DEFAULT 0,
-  streak INTEGER NOT NULL DEFAULT 0,
-  streak_day TEXT,
-  best_streak INTEGER NOT NULL DEFAULT 0
+  digs INTEGER NOT NULL DEFAULT 0
 );
-CREATE INDEX players_by_stickers ON players (daily_stickers DESC) WHERE daily_stickers > 0;
-CREATE INDEX players_by_streak ON players (best_streak DESC) WHERE best_streak > 0;
+CREATE INDEX players_by_seen ON players (seen_day);
 
 CREATE TABLE devices (
   token_hash BLOB PRIMARY KEY,
@@ -730,25 +667,19 @@ CREATE TABLE daily (
   radius_km REAL NOT NULL,
   art_id TEXT NOT NULL UNIQUE,
   hints TEXT NOT NULL,            -- JSON: Hint[]
-  finders INTEGER NOT NULL DEFAULT 0,
   created_at INTEGER NOT NULL
 ) WITHOUT ROWID;
 
 CREATE TABLE daily_players (
   day TEXT NOT NULL,
   player_id INTEGER NOT NULL REFERENCES players ON DELETE CASCADE,
-  started_at INTEGER NOT NULL,
   hints INTEGER NOT NULL DEFAULT 0, -- bit mask of the levels opened
-  digs INTEGER NOT NULL DEFAULT 0,
-  readings INTEGER NOT NULL DEFAULT 0,
   last_distance_km REAL,
   found_dig TEXT,
   found_at INTEGER,
   claimed_at INTEGER,
-  score INTEGER,
   PRIMARY KEY (day, player_id)
 ) WITHOUT ROWID;
-CREATE INDEX daily_board ON daily_players (day, score DESC, found_at) WHERE claimed_at IS NOT NULL;
 
 CREATE TABLE card_reports (
   card_id TEXT NOT NULL,
@@ -779,9 +710,9 @@ RETURNING day;
 
 ```sql
 UPDATE daily_players
-   SET claimed_at = ?1, score = ?2
- WHERE day = ?3 AND player_id = ?4 AND found_dig = ?5 AND claimed_at IS NULL
-RETURNING score;
+   SET claimed_at = ?1
+ WHERE day = ?2 AND player_id = ?3 AND found_dig = ?4 AND claimed_at IS NULL
+RETURNING claimed_at;
 ```
 
 **Kept for how long:** digs for 30 days, counters until they expire, everything else until the player deletes it. Players with no sticker and no key, unseen for 13 months, are deleted.
@@ -820,7 +751,7 @@ interface PlayerModule {
   /** The same, creating one if needed. Put setCookie on the response when it is set. */
   ensure(request: Request, ctx: Ctx): Promise<{ playerId: number; setCookie?: string }>;
   addStamp(playerId: number, place: Place, day: Day, ctx: Ctx): Promise<{ stamp: Stamp; isNew: boolean }>;
-  addDailySticker(playerId: number, day: Day, foundAt: Date, ctx: Ctx): Promise<{ sticker: PassportSticker; streak: Streak }>;
+  addDailySticker(playerId: number, day: Day, foundAt: Date, ctx: Ctx): Promise<PassportSticker>;
 }
 
 /** server/places.ts, owner: data */
@@ -900,7 +831,6 @@ Each new one goes into `.env.example` with a comment, in the PR that adds it. No
 | `NETWORK_SALT` | yes | Hashing network addresses for rate limits |
 | `ADMIN_TOKEN` | yes | Admin routes |
 | `CONTACT` | | Address sent in our User-Agent and shown on the privacy page. Replaces `NOMINATIM_CONTACT` |
-| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET` | second one | Bot check |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | first one | GitHub Actions only |
 
 Databricks variables stay documented for the legacy app.
@@ -913,7 +843,7 @@ An agent edits only its own files. If it needs a change elsewhere, it says so in
 |---|---|
 | Lead | `shared/`, `config/` (first version), `migrations/*/0001_*`, `docs/`, `CLAUDE.md`, `src/App.tsx` |
 | Platform | `worker/`, `wrangler.jsonc`, `vite.config.ts`, `.github/`, `server/limits.ts`, `server/upstream.ts`, `api/health.ts`, `src/components/ErrorBoundary.tsx` |
-| Passport | `server/players.ts`, `api/player/`, `api/passport/`, `api/leaderboard/`, `src/lib/passport.ts`, `src/components/Passport*.tsx`, `src/components/Leaderboard*.tsx` |
+| Passport | `server/players.ts`, `api/player/`, `api/passport/`, `src/lib/passport.ts`, `src/components/Passport*.tsx` |
 | Sticker | `server/daily.ts`, `server/art/`, `api/digs/`, `api/daily/`, `api/stickers/`, `api/admin/daily/`, `src/data/dailyDigs.ts`, `src/components/StickerFind.tsx`, `src/components/Daily*.tsx` |
 | AI | `ai/`, `ai/prompts/`, `eval/`, `api/card*`, `api/admin/cards/`, `api/admin/reports/`, `src/lib/ai.ts`, `src/lib/cards.ts`, `src/components/TopicCards.tsx` |
 | Data | `server/places.ts`, `server/candidates.ts`, `data/`, `api/place.ts`, `api/coast.ts`, `api/geocode.ts`, `src/lib/{place,geocode,wiki,photos,grounding,ocean,coast,time}.ts`, `src/i18n/`, `public/` |
@@ -934,7 +864,7 @@ Every PR has: a clean `npm run typecheck`, passing `npm test`, tests for its own
 |---|---|---|
 | `npm run typecheck` | Client and server types | Every PR |
 | `npm test` | Unit and route tests in the Workers runtime, no network | Every PR |
-| `npm run test:e2e` | Globe, dig, surface, card, claim, passport, leaderboard | Every PR, against its preview |
+| `npm run test:e2e` | Globe, dig, surface, card, claim, passport | Every PR, against its preview |
 | `npm run eval` | About 30 places against saved model answers | Every PR |
 | `npm run eval -- --live` | The same places against the real model, with its own spending limit | Only when `ai/` changes, and never on PRs from forks |
 

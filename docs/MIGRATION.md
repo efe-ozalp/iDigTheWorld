@@ -1,6 +1,6 @@
 # Migration: Databricks to Cloudflare
 
-Status: **proposed**, waiting for approval. See [ARCHITECTURE.md](ARCHITECTURE.md) for why and [CONTRACTS.md](CONTRACTS.md) for what.
+Status: **approved** on 2026-12-24. The cutover itself (stage 5) still needs its own go-ahead. See [ARCHITECTURE.md](ARCHITECTURE.md) for why and [CONTRACTS.md](CONTRACTS.md) for what.
 
 **Owner** steps need someone with the Databricks, Cloudflare, GitHub or domain account. **Lead** steps are done by the lead engineer through pull requests. Nobody starts stage 5 without the owner's written go-ahead.
 
@@ -14,7 +14,7 @@ Two facts shape this plan:
 Do this before the first swarm PR is merged, because `main` will stop being something Databricks can run.
 
 1. **Owner:** in Databricks, note the commit that is deployed now. Check that "auto deploy on push" is off.
-2. **Lead:** tag that commit `madhacks-2026` and create the branch `legacy/databricks` from it. Push both. No history is changed.
+2. **Lead:** tag today's code `madhacks-2026` and create the branch `legacy/databricks` from it. Push both. No history is changed. *Done on 2026-12-24, at commit `5913854`.*
 3. **Owner:** set the app's Git reference to the branch `legacy/databricks` and deploy once.
 4. **Owner:** open the app, make one dig, and check that `/api/health` is happy.
 
@@ -30,7 +30,7 @@ All **owner**. Secrets go into the services named here, never into the repo, a P
 |---|---|
 | Cloudflare account | Workers Paid plan, US$5 a month |
 | Cloudflare spending limit | Workers spending limit at US$25 a month to begin with, with a billing alert at half |
-| Domain | Bought, with its nameservers pointed at Cloudflare. A custom domain for a Worker needs an active Cloudflare zone |
+| Domain | Chosen later, but before stage 4. Bought, with its nameservers pointed at Cloudflare. A custom domain for a Worker needs an active Cloudflare zone |
 | Cloudflare API token | Workers, D1 and R2 edit rights on this one account only |
 | Anthropic API key | One for staging, one for production, each with a monthly limit in the console |
 | GitHub secrets | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and the staging Anthropic key, in protected environments |
@@ -64,6 +64,7 @@ Everything here must pass before production is set up.
 - [ ] The leak test passes: the daily place appears in no response, header or built file.
 - [ ] A load test at three times the expected launch traffic, against staging only.
 - [ ] The owner has played the whole loop on a laptop and a phone.
+- [ ] Every picture listed in [SWARM_LOG.md](SWARM_LOG.md) has a recorded origin and licence, or has been replaced.
 
 ## Stage 4. Production, before anyone knows
 
@@ -94,7 +95,7 @@ Everything here must pass before production is set up.
 - [ ] Reload. The stamp is still in the passport.
 - [ ] Make a passport key and use it on a second device. Both show the same passport.
 - [ ] The Madison history bedrock card still gives the MadHacks sticker.
-- [ ] The leaderboards open, and `/api/health` answers 200.
+- [ ] `/api/health` answers 200.
 - [ ] The privacy page and credits open.
 
 ## Stage 6. Bring old passports across
@@ -123,7 +124,7 @@ Expect few of these. Databricks apps can't be opened by the public, so only peop
 | A bad release | `wrangler rollback` to the noted version | Nothing |
 | Cards are wrong or unkind | Retire them in admin, or raise `cardPromptVersion`. Places show encyclopedia text meanwhile | Nothing |
 | A bad sticker, before its day | `POST /api/admin/daily/skip` | Nothing |
-| A bad sticker, during its day | The same with `force`. Finds already made keep counting | A little fairness that day |
+| A bad sticker, during its day | The same with `force`. Stickers already found are kept | Nothing |
 | AI spending runs away | Set `AI_DAILY_CAP_USD` to 0 | New cards, for now |
 | Hosting spending runs away | The Cloudflare limit blocks API calls. The globe still digs, without stamps | Stamps and claims while blocked |
 | `game` data damaged | Close the API, restore with Time Travel to the minute before, reopen | Play since that minute |
