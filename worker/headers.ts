@@ -31,7 +31,7 @@ const PAGE_HEADERS = {
   ...COMMON,
   'Content-Security-Policy': PAGE_POLICY,
   'Permissions-Policy':
-    'accelerometer=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), serial=(), usb=()',
+    'accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), serial=(), usb=()',
   'Cross-Origin-Opener-Policy': 'same-origin',
   // For browsers too old to know frame-ancestors.
   'X-Frame-Options': 'DENY',
