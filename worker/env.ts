@@ -20,10 +20,9 @@ export interface Env {
   ANTHROPIC_MODEL?: string;
   ANTHROPIC_CHECK_MODEL?: string;
   ANTHROPIC_HINT_MODEL?: string;
+  /** Only for tests: a stand-in for the Anthropic API. */
+  ANTHROPIC_BASE_URL?: string;
   AI_DAILY_CAP_USD?: string;
-  DATABRICKS_HOST?: string;
-  DATABRICKS_TOKEN?: string;
-  DATABRICKS_MODEL_ENDPOINT?: string;
 
   COOKIE_SECRET?: string;
   NETWORK_SALT?: string;
