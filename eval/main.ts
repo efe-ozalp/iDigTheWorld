@@ -1,4 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { bannedFor, leaksIn } from '../ai/leaks.js';
 import { HintError, writeHints } from '../ai/write-hints.js';
 import { costMicrousd, worstCaseMicrousd } from '../ai/prices.js';
@@ -51,8 +53,8 @@ const MODELS: AiSettings = {
   ANTHROPIC_HINT_MODEL: 'claude-sonnet-5-6',
 };
 
-const dir = (name: string) => new URL(`${name}/`, import.meta.url);
-const readJson = <T>(folder: string, slug: string): T => JSON.parse(readFileSync(new URL(`${slug}.json`, dir(folder)), 'utf8')) as T;
+const dir = (name: string) => fileURLToPath(new URL(name, import.meta.url).href);
+const readJson = <T>(folder: string, slug: string): T => JSON.parse(readFileSync(join(dir(folder), `${slug}.json`), 'utf8')) as T;
 const usd = (microusd: number, digits = 4) => `$${(microusd / 1e6).toFixed(digits)}`;
 
 /** Which of our prompts a request is. */
