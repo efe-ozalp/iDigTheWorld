@@ -79,7 +79,8 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - run: gh pr comment "$NUMBER" --edit-last --create-if-none --body "Preview of this pull request: $URL"
+      - run: |
+          gh pr comment "$NUMBER" --edit-last --create-if-none --body "Preview of this pull request: $URL"
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
