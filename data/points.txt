@@ -1,0 +1,131 @@
+# Points that the tests ask about, all over the world. "latitude longitude expected", where
+# expected is a town's name, or a place id for a sea, lake or region. data/sample.py puts the
+# towns around each of them in the committed sample, and test/world.test.ts checks the answers.
+
+# Cities: a click at the edge means the city, not the suburb whose dot is nearer.
+40.4165 -3.7026 Madrid
+40.45 -3.65 Madrid
+43.0731 -89.4012 Madison
+-43.5333 172.6333 Christchurch
+4.6097 -74.0818 Bogotá
+35.6895 139.6917 Tokyo
+-26.1849 -58.1731 Formosa
+-1.2833 36.8167 Nairobi
+51.5074 -0.1278 London
+48.8566 2.3522 Paris
+19.4326 -99.1332 Mexico City
+-33.8688 151.2093 Sydney
+30.0444 31.2357 Cairo
+6.5244 3.3792 Lagos
+55.7558 37.6173 Moscow
+39.9042 116.4074 Beijing
+28.6139 77.2090 New Delhi
+-23.5505 -46.6333 São Paulo
+64.1466 -21.9426 Reykjavík
+21.3069 -157.8583 Honolulu
+1.3521 103.8198 Singapore
+41.0082 28.9784 Istanbul
+9.0320 38.7469 Addis Ababa
+-12.0464 -77.0428 Lima
+47.9077 106.8832 Ulan Bator
+
+# Small and far away.
+-54.8019 -68.3030 Ushuaia
+78.2232 15.6267 Longyearbyen
+64.1814 -51.6941 Nuuk
+-51.6977 -57.8517 Stanley
+-15.9387 -5.7168 Jamestown
+-37.0676 -12.3116 Edinburgh of the Seven Seas
+-27.1500 -109.4300 Hanga Roa
+52.1936 -174.2006 Atka
+-25.0660 -130.1005 Adamstown
+41.9029 12.4534 Vatican City
+43.7384 7.4246 Monaco
+27.4728 89.6390 Thimphu
+-8.5211 179.1983 Funafuti
+-13.8333 -171.7667 Apia
+-16.5000 179.9900 ?
+18.0179 -76.8099 Kingston
+34.5553 69.2075 Kabul
+-19.0544 -169.9187 Alofi
+
+# Nobody lives here: the region or the country answers.
+23.5000 13.0000 ?
+23.0000 10.0000 ?
+-24.5000 125.0000 ?
+75.0000 -40.0000 ?
+72.0000 -40.0000 ?
+-3.5000 -66.5000 ?
+66.0000 110.0000 ?
+38.5000 82.5000 ?
+20.5000 51.0000 ?
+-22.5000 134.0000 ?
+80.0000 -80.0000 ?
+
+# Antarctica and the poles.
+-90.0000 0.0000 ?
+90.0000 0.0000 sea:arctic-ocean
+-77.8460 166.6760 ?
+-75.0000 80.0000 ?
+-82.0000 -60.0000 ?
+
+# Open sea, and both sides of the date line.
+-30.0000 80.0000 sea:indian-ocean
+0.0000 -30.0000 ?
+35.0000 -40.0000 sea:north-atlantic-ocean
+-30.0000 -120.0000 sea:south-pacific-ocean
+30.0000 -179.9000 sea:north-pacific-ocean
+30.0000 179.9000 sea:north-pacific-ocean
+30.0000 180.0000 sea:north-pacific-ocean
+-60.0000 -180.0000 ?
+35.0000 18.0000 ?
+43.0000 34.0000 sea:black-sea
+27.0000 51.5000 ?
+40.0000 135.0000 ?
+12.0000 114.0000 ?
+25.0000 -90.0000 ?
+58.0000 -85.0000 sea:hudson-bay
+20.0000 38.5000 sea:red-sea
+56.5000 3.0000 sea:north-sea
+58.0000 20.0000 ?
+15.0000 -75.0000 ?
+-82.0000 -170.0000 ?
+
+# Lakes, and the sea that is a lake.
+47.7000 -87.5000 ?
+44.0000 -87.0000 ?
+-1.0000 33.0000 ?
+53.5000 108.0000 ?
+42.0000 51.0000 ?
+-15.8000 -69.4000 ?
+31.5000 35.5000 ?
+13.1000 14.5000 ?
+
+# Places whose status is disputed. The names are the ones GeoNames gives.
+44.9521 34.1024 ?
+44.6167 33.5254 ?
+27.1253 -13.1625 ?
+42.6727 21.1669 ?
+25.0330 121.5654 ?
+31.9038 35.2034 ?
+31.5017 34.4668 ?
+31.7690 35.2163 ?
+9.5600 44.0650 ?
+35.1856 33.3823 ?
+35.3417 33.3192 ?
+19.9026 -75.1000 ?
+34.0837 74.7973 ?
+34.1526 77.5771 ?
+34.3700 73.4711 ?
+35.3000 79.3000 ?
+33.2700 35.7700 ?
+46.8403 29.6433 ?
+43.0015 41.0234 ?
+42.2256 43.9700 ?
+27.0960 93.6166 ?
+43.8000 145.5000 ?
+16.8333 112.3333 ?
+22.3193 114.1694 ?
+52.2000 104.3000 Irkutsk
+37.2400 131.8650 ?
+35.4500 77.0000 ?

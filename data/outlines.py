@@ -251,14 +251,24 @@ def main(work, out):
         capital.setdefault(cc, (lat, lon, tz))
 
     capital.pop('AQ')  # A research station is not one.
+    zones = {}
+    for cc, a1, tz, n in db.execute('SELECT cc,admin1,tz,count(*) FROM gazetteer GROUP BY cc,admin1,tz'):
+        for key in (f'{cc}.{a1}', cc):
+            counts = zones.setdefault(key, {})
+            counts[tz] = counts.get(tz, 0) + n
+    # A few places on a border are always filed under the wrong zone.
+    one_zone = {key for key, counts in zones.items() if max(counts.values()) >= 0.98 * sum(counts.values())}
+
     areas, entries, by_code = {}, [], {}
 
-    def add(place_id, name, region, cc, water, rings, qid, tz=None):
+    def add(place_id, name, region, cc, water, rings, qid, tz=None, clock='map'):
+        """clock says how a point in the area finds its time zone: 'own' is the
+        area's everywhere, 'map' is looked up, 'ship' is nautical time."""
         page, guide = pages.get(qid, ('', ''))
         if place_id not in areas:
             lat, lon = inner_point(rings) if rings else capital[cc][:2]
             areas[place_id] = {'id': place_id, 'name': name, 'region': region, 'country': countries.get(cc, {}).get('name', ''),
-                               'cc': cc, 'ocean': int(water), 'lat': lat, 'lon': lon, 'tz': tz or nautical(lon),
+                               'cc': cc, 'ocean': int(water), 'lat': lat, 'lon': lon, 'tz': tz or nautical(lon), 'clock': clock,
                                'wikidata': qid, 'page': page, 'guide': guide}
 
     def outline(place_id, rings):
@@ -276,16 +286,16 @@ def main(work, out):
             name = name.title()
         elif row['name_en'] and name not in KEEP_NAME:
             name = row['name_en']
-        water.append((float(row['scalerank']), name, rings, row['wikidataid']))
+        water.append((float(row['scalerank']), name, rings, row['wikidataid'], 'map' if name == 'Caspian Sea' else 'ship'))
     lakes = [(row, rings) for row, rings in shapefile.read(f'{work}/ne', 'ne_10m_lakes') if row['name'] and row['name'] not in DRY and rings
              and abs(sum(map(ring_area, rings))) * 111.3 ** 2 * math.cos(math.radians(rings[0][0][1])) >= LAKE_KM2]
     named = lake_names(work, pages, [row for row, _ in lakes])
     for row, rings in lakes:
         name = named[row['wikidataid']] or re.sub(r'\s+', ' ', row['name'])
-        water.append((20 + float(row['scalerank']), name, rings, row['wikidataid']))
-    for _, name, rings, qid in sorted(water, key=lambda w: -w[0]):
+        water.append((20 + float(row['scalerank']), name, rings, row['wikidataid'], 'map'))
+    for _, name, rings, qid, clock in sorted(water, key=lambda w: -w[0]):
         place_id = f'sea:{slug(name)}'
-        add(place_id, name, '', '', True, rings, qid)
+        add(place_id, name, '', '', True, rings, qid, clock=clock)
         outline(place_id, rings)
 
     # Land: every state and province, then the countries themselves for the few
@@ -314,7 +324,8 @@ def main(work, out):
             if place_id in areas and areas[place_id]['name'] != label:
                 place_id += f'-{slug(label)}'
         if not alone:
-            add(place_id, label, '', cc, False, rings, row['wikidataid'], zone.get(gn) or capital.get(cc, (0, 0, None))[2])
+            add(place_id, label, '', cc, False, rings, row['wikidataid'], zone.get(gn) or capital.get(cc, (0, 0, None))[2],
+                'own' if gn in one_zone else 'map')
             if gn in admin1 and codes[gn] == 1:
                 by_code[gn] = place_id
         outline(place_id, rings)
@@ -329,7 +340,7 @@ def main(work, out):
             qid, rings = units.get(cc, ('', []))
             drawn = any(p.split(':')[1].split('-')[0] == cc for p, _ in entries)
             add(f'land:{cc}', countries[cc]['name'], '', cc, False, rings if cc not in capital else [], qid,
-                capital.get(cc, (0, 0, None))[2])
+                capital.get(cc, (0, 0, None))[2], 'own' if cc in one_zone else 'map')
             if rings and not drawn:
                 outline(f'land:{cc}', rings)
     missing = {p for p, _ in entries} - set(areas)

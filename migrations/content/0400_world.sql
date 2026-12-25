@@ -41,5 +41,8 @@ ALTER TABLE places ADD COLUMN page INTEGER;
 ALTER TABLE places ADD COLUMN guide INTEGER;
 -- The wider place whose words and picture stand in when nothing is written about this one.
 ALTER TABLE places ADD COLUMN area TEXT NOT NULL DEFAULT '';
+-- How a point in an area finds its time zone: 'own' is tz, 'map' looks the point
+-- up, 'ship' is nautical time. A town always has its own.
+ALTER TABLE places ADD COLUMN clock TEXT NOT NULL DEFAULT 'own';
 -- While somebody is fetching the details: when another request may take over.
 ALTER TABLE places ADD COLUMN trying_until INTEGER;

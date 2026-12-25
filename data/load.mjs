@@ -52,10 +52,10 @@ const SMALL = [
 ];
 /** The seas, regions and countries. Their words and pictures, once fetched, are left alone. */
 const AREAS = [...table('areas', ['wikidata', 'page', 'guide'])].map((r) => [
-  r.id, r.name, r.region, r.country, r.cc, number(r.ocean), number(r.lat), number(r.lon), r.tz, r.wikidata, number(r.page), number(r.guide),
+  r.id, r.name, r.region, r.country, r.cc, number(r.ocean), number(r.lat), number(r.lon), r.tz, r.clock, r.wikidata, number(r.page), number(r.guide),
   r.cc && r.id !== `land:${r.cc}` ? `land:${r.cc}` : '',
 ]);
-const AREA_COLUMNS = ['place_id', 'name', 'region', 'country', 'cc', 'is_ocean', 'lat', 'lon', 'tz', 'wikidata', 'page', 'guide', 'area'];
+const AREA_COLUMNS = ['place_id', 'name', 'region', 'country', 'cc', 'is_ocean', 'lat', 'lon', 'tz', 'clock', 'wikidata', 'page', 'guide', 'area'];
 const KEEP = `ON CONFLICT (place_id) DO UPDATE SET ${AREA_COLUMNS.slice(1).map((c) => `${c} = excluded.${c}`).join(', ')}`;
 
 const big = work ? new DatabaseSync(join(work, 'gazetteer.sqlite'), { readOnly: true }) : null;

@@ -20,6 +20,7 @@ export interface PlaceRow {
   page: number | null;
   guide: number | null;
   area: string;
+  clock: 'own' | 'map' | 'ship';
   trying_until: number | null;
 }
 

@@ -15,7 +15,7 @@ export interface Town extends LatLon {
   km: number;
 }
 
-type Row = Omit<Town, 'km'> & { population: number };
+type Row = Omit<Town, 'km'> & { population: number; feature: string };
 
 const ROWS = 720;
 const COLS = 1440;
@@ -50,16 +50,18 @@ function runs({ lat, lon }: LatLon, reach: number): [number, number][] {
 
 /**
  * How far a place's pull reaches, in km: a click on the edge of a city means
- * the city, not the suburb whose dot is nearer.
+ * the city, not the suburb whose dot is nearer. A capital wins at its own centre,
+ * however large the city around it: Vatican City is in Rome.
  */
-const PULL = 'min(12, 1.1 * sqrt(population) / 50)';
+const MOST_PULL = 18;
+const PULL = `CASE WHEN code = 'PPLC' AND dy * dy + dx * dx < 0.5 THEN 99 ELSE min(${MOST_PULL}, 1.1 * sqrt(population) / 50) END`;
 
 /** Places that could be what a point means, best first. */
 export function townsNear(db: D1Database, point: LatLon, reach: number): D1PreparedStatement {
   const squash = Math.cos((point.lat * Math.PI) / 180) * DEGREE_KM;
   return db
     .prepare(
-      `SELECT g.id, g.name, g.lat, g.lon, g.cc, g.population, g.tz, g.cc || '.' || g.admin1 AS code,
+      `SELECT g.id, g.name, g.lat, g.lon, g.cc, g.population, g.code AS feature, g.tz, g.cc || '.' || g.admin1 AS code,
               coalesce(r.name, '') AS region, coalesce(r.area, '') AS area
          FROM (SELECT *, sqrt(dy * dy + dx * dx) - ${PULL} AS score
                  FROM (SELECT t.*, (t.lat - ?1) * ${DEGREE_KM} AS dy,
@@ -73,7 +75,8 @@ export function townsNear(db: D1Database, point: LatLon, reach: number): D1Prepa
     .bind(point.lat, point.lon, squash, JSON.stringify(runs(point, reach)));
 }
 
-const pull = (population: number) => Math.min(12, (1.1 * Math.sqrt(population)) / 50);
+const pull = ({ population, feature }: Row, km: number) =>
+  feature === 'PPLC' && km < 0.7 ? 99 : Math.min(MOST_PULL, (1.1 * Math.sqrt(population)) / 50);
 
 /** A place across a border has to be this much nearer to be the one that was meant. */
 const BORDER_KM = 8;
@@ -81,10 +84,10 @@ const BORDER_KM = 8;
 /** The place a point means, given which country the outlines say it is in. */
 export function pickTown(rows: readonly Row[], point: LatLon, cc: string, maxKm: number): Town | null {
   let best: { town: Town; score: number } | null = null;
-  for (const { population, ...row } of rows) {
+  for (const row of rows) {
     const km = distanceKm(point, row);
     if (km > maxKm) continue;
-    const score = km - pull(population) + (cc && row.cc !== cc ? BORDER_KM : 0);
+    const score = km - pull(row, km) + (cc && row.cc !== cc ? BORDER_KM : 0);
     if (!best || score < best.score) best = { town: { ...row, km }, score };
   }
   return best?.town ?? null;
