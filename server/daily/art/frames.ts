@@ -6,6 +6,8 @@ export interface Frame {
   alt: string;
   /** The printed area. */
   shape: string;
+  /** Where the fine printed line runs, when it does not simply follow the outline. */
+  rim?: string;
   /** The edge of the paper, when it is more than an even border round the print. */
   paper?: string;
   /** How the 480 by 480 picture is placed: scale, then across and down. */
@@ -49,91 +51,92 @@ function perforated(x: number, y: number, w: number, h: number, step: number): s
   return `${d}Z`;
 }
 
-const ribbon = { y: 322, width: 372, height: 100, size: 56, tilt: -3, tails: true };
-const plate = { y: 326, width: 300, height: 100, size: 54, tilt: 0, tails: false };
+const ribbon = { y: 306, width: 372, height: 100, size: 56, tilt: -3, tails: true };
+const plate = { y: 308, width: 300, height: 100, size: 54, tilt: 0, tails: false };
 
 export const FRAMES: readonly Frame[] = [
   {
     alt: 'A round sticker',
     shape: circle(240, 238, 194),
-    scene: [1, 0, 0],
+    scene: [1, 0, -14],
     name: ribbon,
-    foot: 326,
-    country: { y: 396, width: 200 },
-    date: { y: 415, width: 124 },
+    foot: 310,
+    country: { y: 383, width: 214 },
+    date: { y: 405, width: 150 },
   },
   {
     alt: 'A round sticker with a scalloped edge',
-    shape: scallops(240, 238, 188, 22),
-    scene: [1, 0, 0],
-    name: ribbon,
-    foot: 326,
-    country: { y: 395, width: 196 },
-    date: { y: 413, width: 124 },
+    shape: scallops(240, 238, 192, 22),
+    rim: circle(240, 238, 180),
+    scene: [1, 0, -14],
+    name: { ...ribbon, height: 86 },
+    foot: 310,
+    country: { y: 380, width: 190 },
+    date: { y: 401, width: 132 },
   },
   {
     alt: 'A sticker shaped like an arched window',
     shape: 'M66 436V214A174 174 0 0 1 414 214V436Z',
-    scene: [1, 0, 0],
-    name: { ...ribbon, tilt: 0, y: 332 },
-    foot: 336,
-    country: { y: 404, width: 296 },
-    date: { y: 424, width: 200 },
+    scene: [1, 0, -4],
+    name: { ...ribbon, tilt: 0, y: 316 },
+    foot: 320,
+    country: { y: 392, width: 300 },
+    date: { y: 416, width: 220 },
   },
   {
     alt: 'A sticker shaped like a shield',
     shape: 'M240 34C290 62 350 66 408 50C402 92 432 120 432 186C432 320 356 402 240 450C124 402 48 320 48 186C48 120 78 92 72 50C130 66 190 62 240 34Z',
-    scene: [1, 0, 6],
-    name: { ...ribbon, y: 306, tilt: -2 },
-    foot: 310,
-    country: { y: 381, width: 206 },
-    date: { y: 402, width: 124 },
+    scene: [1, 0, -8],
+    name: { ...ribbon, y: 292, tilt: -2 },
+    foot: 296,
+    country: { y: 369, width: 226 },
+    date: { y: 391, width: 150 },
   },
   {
     alt: 'A sticker made to look like a postage stamp',
     shape: box(84, 50, 312, 376),
     paper: perforated(56, 22, 368, 432, 23),
-    scene: [1, 0, 0],
+    scene: [1, 0, -8],
     name: { ...plate, width: 312 },
-    foot: 330,
-    country: { y: 400, width: 276 },
-    date: { y: 418, width: 180 },
+    foot: 312,
+    country: { y: 384, width: 270 },
+    date: { y: 407, width: 200 },
   },
   {
     alt: 'A sticker shaped like an old travel ticket',
     shape: 'M56 88H424A28 28 0 0 0 452 116V372A28 28 0 0 0 424 400H56A28 28 0 0 0 28 372V116A28 28 0 0 0 56 88Z',
-    scene: [0.92, 19, 18],
-    name: { y: 308, width: 424, height: 92, size: 58, tilt: 0, tails: false },
-    foot: 312,
-    country: { y: 374, width: 340 },
-    date: { y: 391, width: 220 },
+    scene: [0.82, 43, 22],
+    name: { y: 294, width: 424, height: 88, size: 58, tilt: 0, tails: false },
+    foot: 298,
+    country: { y: 360, width: 340 },
+    date: { y: 382, width: 240 },
   },
   {
     alt: 'An oval sticker',
     shape: 'M18 242A222 170 0 1 1 462 242A222 170 0 1 1 18 242Z',
-    scene: [0.94, 14, 12],
-    name: { y: 312, width: 384, height: 88, size: 54, tilt: -2, tails: true },
-    foot: 314,
-    country: { y: 377, width: 226 },
-    date: { y: 394, width: 140 },
+    scene: [0.9, 24, 10],
+    name: { y: 298, width: 384, height: 74, size: 54, tilt: -2, tails: true },
+    foot: 300,
+    country: { y: 362, width: 250 },
+    date: { y: 384, width: 170 },
   },
   {
     alt: 'A six-sided sticker',
     shape: 'M250 33L413 126Q424 132 424 145V331Q424 344 413 350L250 443Q240 449 230 443L67 350Q56 344 56 331V145Q56 132 67 126L230 33Q240 27 250 33Z',
-    scene: [1, 0, 4],
-    name: { ...ribbon, y: 318, tilt: -3 },
-    foot: 322,
-    country: { y: 392, width: 178 },
-    date: { y: 411, width: 112 },
+    scene: [1, 0, -8],
+    name: { ...ribbon, y: 304, tilt: -3 },
+    foot: 308,
+    country: { y: 380, width: 200 },
+    date: { y: 402, width: 134 },
   },
   {
     alt: 'A sticker shaped like a luggage label',
     shape: `M136 34H344L404 94V432Q404 440 396 440H84Q76 440 76 432V94Z`,
-    scene: [1, 0, 6],
-    name: { ...plate, width: 328, y: 334 },
-    foot: 338,
-    country: { y: 409, width: 290 },
-    date: { y: 428, width: 190 },
+    scene: [1, 0, 0],
+    name: { ...plate, width: 328, y: 318 },
+    foot: 322,
+    country: { y: 394, width: 290 },
+    date: { y: 418, width: 210 },
   },
 ];
 

@@ -37,8 +37,8 @@ const mountain: Scene = {
   draw(pen) {
     const { p } = pen;
     return (
-      sky(pen, 338, 118) +
-      sun(pen, 338, 118, 40) +
+      sky(pen, 326, 124) +
+      sun(pen, 326, 124, 38) +
       peak(pen, 118, 158, 330, 150, p.far, 0.26) +
       peak(pen, 372, 178, 330, 140, p.far, 0.24) +
       peak(pen, 236, 84, 340, 168, p.rock) +
@@ -83,24 +83,24 @@ const harbour: Scene = {
       let pick = Math.floor(random() * colors.length);
       if (pick === last) pick = (pick + 1) % colors.length;
       last = pick;
-      const top = 246 - h;
+      const top = 226 - h;
       const windows = Array.from({ length: Math.floor((h - 12) / 22) }, (_, i) => box(x + w * 0.2, top + 12 + i * 21, 6, 9) + box(x + w * 0.62, top + 12 + i * 21, 6, 9)).join('');
       houses +=
-        inked(poly([[x, 252], [x, top], [x + w / 2, top - 17], [x + w, top], [x + w, 252]]), colors[pick], p.ink, 3) +
+        inked(poly([[x, 232], [x, top], [x + w / 2, top - 17], [x + w, top], [x + w, 232]]), colors[pick], p.ink, 3) +
         flat(windows, p.ink);
       x += w;
     }
     return (
-      sky(pen, 116, 96) +
-      sun(pen, 116, 96, 34) +
-      cloud(pen, 330, 110, 0.86) +
-      inked('M-20 252V214C60 170 120 196 180 186S330 150 500 206V252Z', p.far, p.ink, 4) +
+      sky(pen, 158, 104) +
+      sun(pen, 158, 104, 32) +
+      cloud(pen, 318, 112, 0.72) +
+      inked('M-20 232V194C60 150 120 176 180 166S330 130 500 186V232Z', p.far, p.ink, 4) +
       houses +
-      sea(pen, 250) +
-      dots('M-20 252H500V268H-20Z', 'l') +
-      waves(pen, 282, 380) +
-      boat(pen, 168, 306, 0.98) +
-      boat(pen, 318, 314, 1.12, p.sun)
+      sea(pen, 228) +
+      dots('M-20 230H500V246H-20Z', 'l') +
+      waves(pen, 262, 340) +
+      boat(pen, 162, 272, 0.92) +
+      boat(pen, 306, 282, 1.08, p.sun)
     );
   },
 };
@@ -169,9 +169,9 @@ const island: Scene = {
   draw(pen) {
     const { p } = pen;
     return (
-      sky(pen, 338, 112) +
-      sun(pen, 338, 112, 40) +
-      cloud(pen, 126, 118, 0.78) +
+      sky(pen, 330, 122) +
+      sun(pen, 330, 122, 38) +
+      cloud(pen, 158, 124, 0.66) +
       sea(pen, 252) +
       dots('M-20 254H500V274H-20Z', 'l') +
       inked('M92 316C120 262 186 238 246 240C316 242 366 270 392 316Z', p.sand, p.ink, 4.2) +
@@ -241,24 +241,26 @@ const village: Scene = {
     const walls = [p.wall, p.foam, p.sand];
     const wall = () => walls[Math.floor(random() * walls.length)];
     return (
-      sky(pen, 122, 112) +
-      sun(pen, 122, 112, 38) +
-      cloud(pen, 328, 116, 0.84) +
-      inked('M-20 232C70 170 140 184 210 208S360 158 500 206V500H-20Z', p.far, p.ink, 4) +
-      inked('M-20 262C90 214 200 226 270 250S420 236 500 222V500H-20Z', p.mid, p.ink, 4) +
-      line('M36 262C80 246 130 240 176 244M60 280C110 262 160 256 200 258M330 262C380 256 430 248 476 240M340 282C390 274 440 266 490 256', p.ink, 2.6) +
-      tree(pen, 150, 268, 66) +
-      tree(pen, 338, 266, 72) +
-      house(204, 274, 0.9, wall()) +
-      house(284, 272, 0.96, wall()) +
-      inked('M-20 300C100 276 210 284 300 296S430 290 500 280V500H-20Z', p.near, p.ink, 4) +
-      house(118, 318, 1.16, wall()) +
-      house(244, 322, 1.24, wall()) +
-      house(370, 316, 1.16, wall()) +
-      tree(pen, 180, 330, 62) +
-      tree(pen, 308, 330, 66) +
-      tree(pen, 432, 326, 78) +
-      tree(pen, 54, 328, 78)
+      sky(pen, 158, 108) +
+      sun(pen, 158, 108, 34) +
+      cloud(pen, 326, 112, 0.66) +
+      `<g transform="translate(0 -36)">${
+        inked('M-20 232C70 170 140 184 210 208S360 158 500 206V500H-20Z', p.far, p.ink, 4) +
+        inked('M-20 262C90 214 200 226 270 250S420 236 500 222V500H-20Z', p.mid, p.ink, 4) +
+        line('M36 262C80 246 130 240 176 244M60 280C110 262 160 256 200 258M330 262C380 256 430 248 476 240M340 282C390 274 440 266 490 256', p.ink, 2.6) +
+        tree(pen, 150, 268, 66) +
+        tree(pen, 338, 266, 72) +
+        house(204, 274, 0.9, wall()) +
+        house(284, 272, 0.96, wall()) +
+        inked('M-20 300C100 276 210 284 300 296S430 290 500 280V500H-20Z', p.near, p.ink, 4) +
+        house(118, 318, 1.16, wall()) +
+        house(244, 322, 1.24, wall()) +
+        house(370, 316, 1.16, wall()) +
+        tree(pen, 180, 330, 62) +
+        tree(pen, 308, 330, 66) +
+        tree(pen, 432, 326, 78) +
+        tree(pen, 54, 328, 78)
+      }</g>`
     );
   },
 };
@@ -269,12 +271,12 @@ const river: Scene = {
     const { p } = pen;
     const course = 'M226 232C290 240 330 250 300 264C262 280 150 274 128 298C100 330 220 340 260 372C290 398 200 440 160 500H470C480 440 470 390 390 350C330 322 330 316 350 300C378 278 350 240 262 230Z';
     return (
-      sky(pen, 334, 110) +
-      sun(pen, 334, 110, 38) +
+      sky(pen, 324, 120) +
+      sun(pen, 324, 120, 36) +
       birds(pen, [[150, 106, 1], [190, 128, 0.7]]) +
       peak(pen, 150, 150, 260, 136, p.far, 0.28) +
       peak(pen, 300, 164, 260, 128, p.far, 0.24) +
-      inked('M-20 236C80 216 160 230 240 230S400 214 500 232V500H-20Z', p.mid, p.ink, 4) +
+      inked('M-20 236C80 216 160 230 240 230S400 214 500 232V500H-20Z', p.leaf, p.ink, 4) +
       inked(course, p.water, p.ink, 4.2) +
       line('M282 246q24 6 18 12M190 280q-30 8-26 18M236 318q34 12 52 30M330 330q30 16 44 34M210 262q20 0 34-6', p.foam, 3.4) +
       [[62, 292, 92], [96, 318, 100], [40, 330, 104]].map(([x, y, h]) => fir(pen, x, y, h)).join('') +
@@ -288,8 +290,8 @@ const waterfall: Scene = {
   draw(pen) {
     const { p } = pen;
     return (
-      sky(pen, 240, 100) +
-      sun(pen, 346, 96, 34) +
+      sky(pen, 240, 128) +
+      sun(pen, 240, 122, 40) +
       inked('M-20 156C50 128 130 134 178 150V400H-20Z', p.near, p.ink, 4.4) +
       inked('M500 140C430 122 350 134 302 150V400H500Z', p.near, p.ink, 4.4) +
       dots('M112 140Q160 142 178 150V400H122C146 300 96 220 112 140Z', 'l') +
@@ -297,7 +299,7 @@ const waterfall: Scene = {
       inked('M178 150C210 140 270 140 302 150C298 220 312 280 322 330H158C168 280 182 220 178 150Z', p.foam, p.ink, 4) +
       flat('M196 158C196 220 188 270 182 318H198C206 270 212 220 212 156ZM240 154C240 220 240 270 238 322H254C258 270 258 220 256 154ZM282 158C284 220 292 270 298 318H284C276 270 270 220 270 156Z', p.water) +
       inked('M178 152C200 138 280 138 302 152', 'none', p.ink, 4) +
-      [[40, 150, 84], [84, 142, 96], [130, 142, 72], [342, 144, 76], [392, 138, 98], [440, 140, 84]].map(([x, y, h]) => fir(pen, x, y, h)).join('') +
+      [[58, 148, 62], [98, 144, 70], [140, 148, 54], [340, 148, 54], [382, 142, 70], [424, 142, 62]].map(([x, y, h]) => fir(pen, x, y, h)).join('') +
       inked('M-20 334C60 318 120 330 160 318C200 304 280 304 320 318C370 330 430 318 500 334V500H-20Z', p.water, p.ink, 4.2) +
       inked('M150 326a18 18 0 0 1 30-14a22 22 0 0 1 38-4a24 24 0 0 1 42 0a22 22 0 0 1 40 6a18 18 0 0 1 30 14Z', p.foam, p.ink, 3.6)
     );
@@ -322,13 +324,13 @@ const reef: Scene = {
       line([[120, 118, 7], [138, 92, 5], [352, 214, 6], [366, 190, 4], [128, 70, 4], [372, 168, 3]].map(([x, y, r]) => circle(x, y, r)).join(''), p.foam, 3) +
       fish(224, 142, 1.28, p.sun, p.roof) +
       fish(344, 116, 0.62, p.foam, p.ribbon) +
-      fish(142, 224, 0.72, p.roof, p.foam, -1) +
-      fish(318, 226, 0.84, p.sand, p.far, -1) +
-      inked('M-20 312C60 276 110 300 170 296S300 268 360 292S450 290 500 276V500H-20Z', p.sand, p.ink, 4.2) +
-      coral(84, 318, 1.06, p.roof) +
-      coral(396, 314, 1.12, p.ribbon) +
-      coral(212, 330, 0.7, p.sun) +
-      coral(296, 326, 0.62, p.leaf)
+      fish(160, 214, 0.66, p.roof, p.foam, -1) +
+      fish(300, 214, 0.74, p.sand, p.far, -1) +
+      inked('M-20 292C60 256 110 280 170 276S300 248 360 272S450 270 500 256V500H-20Z', p.sand, p.ink, 4.2) +
+      coral(92, 296, 1.1, p.roof) +
+      coral(388, 292, 1.14, p.ribbon) +
+      coral(196, 304, 0.62, p.sun) +
+      coral(290, 296, 0.6, p.leaf)
     );
   },
 };
@@ -338,21 +340,22 @@ const ocean: Scene = {
   draw(pen) {
     const { p } = pen;
     return (
-      sky(pen, 116, 104) +
-      sun(pen, 116, 104, 38) +
-      cloud(pen, 344, 104, 0.8) +
-      sea(pen, 236) +
-      dots('M-20 238H500V256H-20Z', 'l') +
-      boat(pen, 104, 252, 0.52) +
-      inked('M174 330C176 268 214 228 276 222C346 216 392 262 396 330Z', p.far, p.ink, 4.6) +
-      inked('M174 330C176 306 184 284 198 266C222 296 250 312 280 330Z', p.foam, p.ink, 3.6) +
-      line('M196 300q16 12 24 30M212 288q22 16 34 42M228 290q24 16 40 40', p.ink, 2.6) +
-      dots('M330 232C372 250 394 286 396 330H330C352 296 350 258 330 232Z', 'l') +
-      flat(circle(240, 278, 6), p.ink) +
-      line('M228 266q12-8 24-2', p.ink, 3) +
-      inked('M282 218C278 192 262 176 240 176C252 162 278 168 286 186C292 166 318 158 332 172C310 174 296 192 294 218Z', p.foam, p.ink, 3.6) +
-      inked('M-20 330C10 312 34 312 60 330S112 348 140 330S192 312 220 330S272 348 300 330S352 312 380 330S432 348 460 330S490 318 500 324V500H-20Z', p.water, p.ink, 4.2) +
-      line('M40 350q20-12 40 0M170 356q20-12 40 0M330 352q20-12 40 0', p.foam, 3.4)
+      sky(pen, 142, 116) +
+      sun(pen, 142, 116, 36) +
+      cloud(pen, 340, 126, 0.62) +
+      sea(pen, 206) +
+      dots('M-20 208H500V226H-20Z', 'l') +
+      boat(pen, 100, 222, 0.5) +
+      // The tail stands up behind the back.
+      inked('M352 268C376 240 380 216 372 192C352 192 334 180 330 162C352 158 372 166 382 182C390 164 408 154 430 156C428 176 412 190 394 192C402 224 398 250 392 278Z', p.whale, p.ink, 4.2) +
+      inked('M132 292C128 230 172 190 236 188C304 186 350 224 372 292Z', p.whale, p.ink, 4.6) +
+      inked('M132 292C131 270 136 250 146 236C176 262 214 276 262 292Z', p.foam, p.ink, 3.6) +
+      line('M148 262q20 12 32 26M170 262q20 12 38 28', p.ink, 2.6) +
+      dots('M286 196C334 216 358 250 372 292H300C322 258 312 222 286 196Z', 'l') +
+      flat(circle(190, 246, 6), p.ink) +
+      line('M176 234q14-10 28-2', p.ink, 3) +
+      inked('M232 186C230 162 214 146 190 146C202 130 228 136 238 154C246 134 272 128 286 142C264 144 248 160 246 186Z', p.foam, p.ink, 3.6) +
+      inked('M-20 292C10 274 34 274 60 292S112 310 140 292S192 274 220 292S272 310 300 292S352 274 380 292S432 310 460 292S490 280 500 286V500H-20Z', p.water, p.ink, 4.2)
     );
   },
 };
@@ -387,7 +390,7 @@ const savanna: Scene = {
     return (
       sky(pen, 240, 190) +
       sun(pen, 252, 190, 78) +
-      birds(pen, [[120, 104, 0.9], [156, 88, 0.7], [370, 112, 0.8]]) +
+      birds(pen, [[116, 140, 0.9], [156, 122, 0.7], [372, 118, 0.8]]) +
       inked('M-20 262C100 240 200 250 280 254S430 244 500 256V500H-20Z', p.sandDark, p.ink, 4) +
       acacia(334, 292, 1.24) +
       acacia(128, 280, 0.82) +
@@ -412,9 +415,9 @@ const canyon: Scene = {
       );
     };
     return (
-      sky(pen, 112, 122) +
-      sun(pen, 112, 122, 42) +
-      cloud(pen, 318, 104, 0.74) +
+      sky(pen, 138, 134) +
+      sun(pen, 138, 134, 38) +
+      cloud(pen, 344, 142, 0.56) +
       inked('M-20 252L60 252L72 224L150 224L160 252L320 252L332 232L420 232L430 252H500V500H-20Z', p.far, p.ink, 3.6) +
       mesa(196, 104, 132, 300) +
       mesa(356, 62, 184, 296) +

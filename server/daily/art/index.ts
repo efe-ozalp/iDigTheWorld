@@ -55,14 +55,18 @@ export function drawSticker({ place, country, day, scene, random, frame: frameNo
   const height = Math.max(leading * fitted.lines.length + 20, 58);
   const { band, tails, folds } = ribbonShapes(frame, height);
   const firstBaseline = frame.name.y - (leading * (fitted.lines.length - 1)) / 2 + fitted.size * 0.33;
+  /** A drop shadow in solid ink. Shallower under small letters, which it would clog. */
+  const shadow = Math.min(2.2, fitted.size * 0.045);
   const nameLines = (dx: number, dy: number, fill: string) =>
-    `<g transform="translate(${dx} ${dy})">${fitted.lines.map((one, i) => words(one.text, firstBaseline + i * leading, fitted.size, one.width, fill)).join('')}</g>`;
+    `<g transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)})">${fitted.lines.map((one, i) => words(one.text, firstBaseline + i * leading, fitted.size, one.width, fill)).join('')}</g>`;
 
   // The country and the date, in small spaced capitals.
   const small = (text: string, box: { y: number; width: number }, max: number) => {
     const spaced = 1.16;
     const size = Math.min(max, box.width / (widthOf(text) * spaced));
-    return words(text, box.y, size, widthOf(text) * size * spaced, p.panelText, ' letter-spacing="1"');
+    // Joined scripts come apart when they are spaced out, so only separate letters are.
+    const separate = !/[^\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Common}]/u.test(text);
+    return words(text, box.y, size, widthOf(text) * size * (separate ? spaced : 1.02), p.panelText, separate ? ' letter-spacing="1"' : '');
   };
   // A city that is its own country has said it already.
   const repeated = land.toLocaleLowerCase('en') === name.toLocaleLowerCase('en');
@@ -84,17 +88,19 @@ export function drawSticker({ place, country, day, scene, random, frame: frameNo
     `<g clip-path="url(#c)"><g transform="translate(${dx} ${dy}) scale(${scale})">${picture.draw({ p, random })}</g>`,
     inked(`M-20 ${frame.foot}H500V500H-20Z`, p.panel, p.ink, 4),
     // A printed rim: a band of colour with a fine line inside it.
-    `<path d="${frame.shape}" fill="none" stroke="${p.panelText}" stroke-width="21"/><path d="${frame.shape}" fill="none" stroke="${p.panel}" stroke-width="15"/></g>`,
+    (frame.rim
+      ? `<path d="${frame.shape + frame.rim}" fill="${p.panel}" fill-rule="evenodd"/>${line(frame.rim, p.panelText, 3)}`
+      : `<path d="${frame.shape}" fill="none" stroke="${p.panelText}" stroke-width="21"/><path d="${frame.shape}" fill="none" stroke="${p.panel}" stroke-width="15"/>`) + '</g>',
     line(frame.shape, p.ink, 4),
     `<g font-family="${FONT}" font-weight="700" text-anchor="middle">`,
-    small(under, frame.country, 19),
-    small(printedDay, frame.date, 14.5),
+    small(under, frame.country, 22),
+    small(printedDay, frame.date, 16.5),
     `<g${turn}>`,
     tails && `<path d="${tails}" fill="${p.ribbonDark}" ${inkLine}/><path d="${folds}" fill="${p.ink}" ${inkLine}/>`,
     `<path d="${band}" fill="${p.ribbon}" ${inkLine}/>`,
     dots(`M${240 - frame.name.width / 2} ${frame.name.y + height / 2 - 9}h${frame.name.width}v9h${-frame.name.width}Z`, 's'),
     line(`M${240 - frame.name.width / 2 + 7} ${frame.name.y - height / 2 + 7}h${frame.name.width - 14}M${240 - frame.name.width / 2 + 7} ${frame.name.y + height / 2 - 7}h${frame.name.width - 14}`, p.ribbonText, 1.6),
-    nameLines(2, 2.4, p.ribbonDark),
+    nameLines(shadow, shadow * 1.2, p.ribbonDark),
     nameLines(0, 0, p.ribbonText),
     '</g></g>',
     '</svg>',
