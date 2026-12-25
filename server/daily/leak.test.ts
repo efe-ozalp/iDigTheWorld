@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DigResponse, SurfaceResponse } from '../../shared/contracts.js';
 import { antipode, distanceKm } from '../../shared/geo.js';
 import type { LatLon } from '../../shared/types.js';
-import { testCtx, testEnv, Visitor } from '../../test/helpers.js';
+import { testCtx, testEnv, Visitor as OneVisitor } from '../../test/helpers.js';
 import { runScheduled } from '../../worker/jobs.js';
 import { addDays } from '../http.js';
 import type { Route } from '../modules.js';
@@ -36,6 +36,15 @@ const at: LatLon = { lat: SECRET.lat!, lon: SECRET.lon! };
 /** About 264 km north-east of the sticker: just outside its radius. */
 const NEAR_MISS: LatLon = { lat: at.lat + 1.7, lon: at.lon + 1.79 };
 const POINTS: LatLon[] = [NEAR_MISS, { lat: 40.4, lon: -3.7 }, { lat: -43, lon: 91 }, { lat: 35.7, lon: 139.7 }, { lat: 0, lon: 0 }];
+
+/** Sends every request from another address, or the flood limit would answer in place of the routes. */
+class Visitor extends OneVisitor {
+  static requests = 0;
+  override send(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Response> {
+    Visitor.requests += 1;
+    return super.send(method, path, body, { 'CF-Connecting-IP': `10.0.${Visitor.requests >> 8}.${Visitor.requests & 255}`, ...headers });
+  }
+}
 
 let printed: string[] = [];
 let picks: Planted[] = [];
@@ -122,7 +131,11 @@ describe('the leak test', () => {
       ['not', 'an', 'object'],
     ];
 
-    let calls = 0;
+    const answers = new Map<number, number>();
+    const read = async (response: Response) => {
+      answers.set(response.status, (answers.get(response.status) ?? 0) + 1);
+      return everything(response);
+    };
     const paths = [...new Set(ROUTES.map((route) => route.path))];
     for (const path of paths) {
       const withIds = path.includes(':') ? ids.map((id) => path.replace(/:\w+/, id)) : [path];
@@ -133,14 +146,12 @@ describe('the leak test', () => {
             for (const query of method === 'GET' ? queries : ['']) {
               const response = await who.send(method, address + query);
               if (method === 'HEAD') expect(await response.clone().text()).toBe('');
-              expectClean(await everything(response), `${method} ${address}${query}`, picks);
-              calls += 1;
+              expectClean(await read(response), `${method} ${address}${query}`, picks);
             }
           }
           for (const body of bodies) {
             for (const headers of [{}, { Origin: 'https://elsewhere.test' }] as Record<string, string>[]) {
-              expectClean(await everything(await who.send('POST', address, body, headers)), `POST ${address} ${JSON.stringify(body)}`, picks);
-              calls += 1;
+              expectClean(await read(await who.send('POST', address, body, headers)), `POST ${address} ${JSON.stringify(body)}`, picks);
             }
           }
           // Deleting comes last, and the seeker goes on with the passport they had.
@@ -149,7 +160,10 @@ describe('the leak test', () => {
         }
       }
     }
-    expect(calls).toBeGreaterThan(500);
+    // The routes themselves answered, not a limit in front of them.
+    expect([...answers.values()].reduce((a, b) => a + b, 0)).toBeGreaterThan(500);
+    expect(answers.get(200)).toBeGreaterThan(50);
+    expect(answers.get(429) ?? 0).toBeLessThan(20);
     expectClean(printed.join('\n'), 'the log', picks);
   });
 
