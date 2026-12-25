@@ -11,6 +11,8 @@ type Entry = [placeId: string, ...rings: Ring[]];
 
 const ROOT = 45;
 const LEVELS = 8;
+/** In thousandths of a degree. */
+const SHORE_GAP = 25;
 
 /** The one tile that holds a point is under one of these keys, whatever size it was cut to. */
 export function tileKeys({ lat, lon }: LatLon): number[] {
@@ -70,7 +72,8 @@ export function areaIn(tile: { tile: number; body: string }, { lat, lon }: LatLo
   let nearest: string | null = null;
   let best = Infinity;
   for (const [placeId, ...rings] of entries) {
-    const d = toEdge(x, y, squash, rings);
+    // Shores are drawn finer on the water's side, so a gap beside one is land.
+    const d = Math.sqrt(toEdge(x, y, squash, rings)) - (placeId.startsWith('land:') ? SHORE_GAP : 0);
     if (d < best) [best, nearest] = [d, placeId];
   }
   return nearest;

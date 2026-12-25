@@ -21,8 +21,10 @@ import unicodedata
 import shapefile
 from wikimedia import Wikimedia
 
-# About 900 m: well under what a click on a globe can aim at.
-TOLERANCE = 0.008
+# Shores to about a kilometre, which is finer than a click on a globe. Borders between
+# regions matter only where no town is near, so those can be rougher.
+SHORE = 0.01
+BORDER = 0.025
 MAX_CORNERS = 130
 MAX_LEVEL = 7
 ROOT = 45.0
@@ -48,6 +50,8 @@ NO_COUNTRY = {'Kashmir': 'Siachen Glacier', 'Spratly Islands': 'Spratly Islands'
               'Scarborough Reef': 'Scarborough Reef'}
 # Regions redrawn since Natural Earth's last edition: the country is the honest answer.
 REDRAWN = {'GL-QA': 'GL'}
+# Regions Natural Earth draws for Morocco in what GeoNames lists as Western Sahara.
+LISTED_UNDER = {'MA-15': 'EH', 'MA-16': 'EH'}
 
 
 def slug(text):
@@ -60,7 +64,7 @@ def plain_title(title):
     return re.sub(r'\s*\(.*?\)$', '', title).split(',')[0]
 
 
-def simplify(ring):
+def simplify(ring, tolerance):
     """Douglas-Peucker without recursion. Rings shorter than a click are dropped by the caller."""
     if len(ring) < 5:
         return ring
@@ -70,7 +74,7 @@ def simplify(ring):
     far = max(range(len(ring)), key=lambda i: (ring[i][0] - ring[0][0]) ** 2 + (ring[i][1] - ring[0][1]) ** 2)
     keep[far] = 1
     stack = [(0, far), (far, len(ring) - 1)]
-    limit = TOLERANCE ** 2
+    limit = tolerance ** 2
     while stack:
         a, b = stack.pop()
         if b - a < 2:
@@ -246,6 +250,7 @@ def main(work, out):
     for cc, tz, lat, lon, _ in db.execute('SELECT cc,tz,lat,lon,max(population) FROM gazetteer GROUP BY cc'):
         capital.setdefault(cc, (lat, lon, tz))
 
+    capital.pop('AQ')  # A research station is not one.
     areas, entries, by_code = {}, [], {}
 
     def add(place_id, name, region, cc, water, rings, qid, tz=None):
@@ -257,7 +262,7 @@ def main(work, out):
                                'wikidata': qid, 'page': page, 'guide': guide}
 
     def outline(place_id, rings):
-        small = [s for r in rings if len(s := simplify(r)) >= 4]
+        small = [s for r in rings if len(s := simplify(r, SHORE if place_id.startswith('sea:') else BORDER)) >= 4]
         if small:
             entries.append((place_id, small))
 
@@ -299,8 +304,9 @@ def main(work, out):
             outline(place_id, rings)
             continue
         cc = SAME_AS_COUNTRY.get(name, cc) if row['iso_a2'].startswith('-') or name == 'UNDOF' else cc
+        cc = LISTED_UNDER.get(iso, cc)
         label = admin1[gn] if gn in admin1 and codes[gn] == 1 else row['name_en'] or name
-        alone = not label or label == countries[cc]['name'] or name in SAME_AS_COUNTRY or iso in REDRAWN or cc == 'AQ'
+        alone = not label or label == countries[cc]['name'] or name in SAME_AS_COUNTRY or iso in REDRAWN or iso in LISTED_UNDER or cc == 'AQ'
         if alone:
             place_id = f'land:{cc}'
         else:
@@ -317,12 +323,15 @@ def main(work, out):
     for row, rings in shapefile.read(f'{work}/ne', 'ne_10m_admin_0_map_units'):
         cc = row['iso_a2_eh']
         if cc in countries and (cc not in units or row['type'] in ('Sovereign country', 'Country', 'Sovereignty')):
-            units[cc] = row['wikidataid']
+            units[cc] = (row['wikidataid'], rings)
     for cc in countries:
         if cc in capital or cc in units:
-            home = [r for p, rs in entries if p == f'land:{cc}' for r in rs]
-            add(f'land:{cc}', countries[cc]['name'], '', cc, False, home if cc not in capital else [], units.get(cc, ''),
+            qid, rings = units.get(cc, ('', []))
+            drawn = any(p.split(':')[1].split('-')[0] == cc for p, _ in entries)
+            add(f'land:{cc}', countries[cc]['name'], '', cc, False, rings if cc not in capital else [], qid,
                 capital.get(cc, (0, 0, None))[2])
+            if rings and not drawn:
+                outline(f'land:{cc}', rings)
     missing = {p for p, _ in entries} - set(areas)
     assert not missing, missing
 
