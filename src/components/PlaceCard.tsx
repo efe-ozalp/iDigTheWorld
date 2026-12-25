@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Place } from '../../shared/types';
+import { t } from '../i18n';
 import { useLocalClock } from '../lib/useLocalClock';
 
 interface Props {
@@ -19,7 +20,7 @@ export default function PlaceCard({ place, facts }: Props) {
     <article className="place">
       <figure className="place__photo">
         {photoMissing ? (
-          <div className="place__nophoto">No photograph on file</div>
+          <div className="place__nophoto">{t('common.place.nophoto')}</div>
         ) : (
           <img src={place.photoUrl} alt={place.name} onError={() => setFailedUrl(place.photoUrl)} />
         )}
@@ -39,10 +40,10 @@ export default function PlaceCard({ place, facts }: Props) {
       <h3 className="place__name">{place.name}</h3>
       <p className="place__meta">
         <span className={`tag ${place.isOcean ? 'tag--ocean' : 'tag--land'}`}>
-          {place.isOcean ? 'Open ocean' : 'Dry land'}
+          {t(place.isOcean ? 'common.place.water' : 'common.place.land')}
         </span>
         {place.country && <span>{place.country}</span>}
-        {clock && <span>Local time: {clock}</span>}
+        {clock && <span>{t('common.place.time', { time: clock })}</span>}
       </p>
       <p className="place__summary">{place.summary}</p>
 

@@ -1,15 +1,20 @@
 import { cards } from './en/cards';
 import { common } from './en/common';
 import { daily } from './en/daily';
+import { dig } from './en/dig';
 import { pages } from './en/pages';
 import { passport } from './en/passport';
+import { places } from './en/places';
 import { platform } from './en/platform';
+
+export { inSentence } from './en/places';
+export { DIRECTION, formatNumber, LANGUAGE, LOCALE } from './language';
 
 /**
  * The app's words, by key. English only for now; another language is another
  * folder next to en/ with the same keys. Each area has its own file.
  */
-const messages = { ...common, ...pages, ...daily, ...passport, ...cards, ...platform };
+const messages = { ...common, ...pages, ...places, ...dig, ...daily, ...passport, ...cards, ...platform };
 
 export type MessageKey = keyof typeof messages;
 

@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { LAYERS, type Layer, type LayerId } from '../../data/layers';
+import { t } from '../../i18n';
 import ExitFlag from '../ExitFlag';
 import Explorer from '../Explorer';
 
@@ -142,7 +143,7 @@ export default function EarthCutaway({
       className="cutaway"
       viewBox={compact ? `30 0 520 ${VIEW.height}` : `0 0 ${VIEW.width} ${VIEW.height}`}
       role="img"
-      aria-label="Cross-section of the Earth showing the crust, mantle, outer core and inner core, with a tunnel running straight through the centre."
+      aria-label={t('common.dig.diagram')}
     >
       <Base />
 
@@ -162,20 +163,20 @@ export default function EarthCutaway({
       {leaders && LAYERS.map((layer) => <Leader key={layer.id} layer={layer} lit={layer.number <= reached} />)}
 
       <text className="cutaway__label" x={cx} y="26" textAnchor="middle">
-        START
+        {t('common.dig.start')}
       </text>
       <text className="cutaway__sublabel" x={cx} y="45" textAnchor="middle">
         {startLabel}
       </text>
       <text className="cutaway__label" x={cx} y="608" textAnchor="middle">
-        EXIT
+        {t('common.dig.exit')}
       </text>
       <text className="cutaway__sublabel" x={cx} y="628" textAnchor="middle">
         {exitLabel}
       </text>
       {!compact && (
         <text className="cutaway__note" x="20" y="628">
-          Crust not drawn to scale
+          {t('common.dig.scale')}
         </text>
       )}
 

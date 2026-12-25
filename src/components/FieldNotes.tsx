@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from 'react';
+import { t } from '../i18n';
 import type { NotesSection } from '../lib/fieldNotes';
 
 interface Props {
@@ -13,7 +14,7 @@ const CLOSE_DELAY_MS = 300;
 function Notes({ sections }: { sections: readonly NotesSection[] }) {
   return (
     <div className="notes">
-      <p className="notes__title">Field notes</p>
+      <p className="notes__title">{t('common.notes')}</p>
       {sections.map((section) => (
         <section key={section.id} className="notes__section">
           <h3 className="notes__heading">{section.heading}</h3>
@@ -23,7 +24,7 @@ function Notes({ sections }: { sections: readonly NotesSection[] }) {
               <p className="notes__summary">{section.text}</p>
               {section.source && (
                 <p className="notes__source">
-                  Source:{' '}
+                  {t('common.notes.source')}{' '}
                   <a href={section.source.url} target="_blank" rel="noreferrer">
                     {section.source.label}
                   </a>
@@ -105,12 +106,12 @@ export default function FieldNotes({ sections, compact }: Props) {
           aria-controls={id}
           onClick={() => setPinned(!pinned)}
         >
-          Field notes
+          {t('common.notes')}
         </button>
         {pinned && (
-          <div className="sheet" id={id} role="dialog" aria-label="Field notes">
+          <div className="sheet" id={id} role="dialog" aria-label={t('common.notes')}>
             <button type="button" className="btn btn--small sheet__close" onClick={close}>
-              Close
+              {t('common.close')}
             </button>
             <Notes sections={sections} />
           </div>
@@ -148,10 +149,10 @@ export default function FieldNotes({ sections, compact }: Props) {
         aria-controls={id}
         onClick={() => (pinned ? close() : setPinned(true))}
       >
-        <span className="scroll__tag">Field notes</span>
+        <span className="scroll__tag">{t('common.notes')}</span>
       </button>
 
-      <div className="scroll__paper" id={id} role="region" aria-label="Field notes" inert={!open}>
+      <div className="scroll__paper" id={id} role="region" aria-label={t('common.notes')} inert={!open}>
         <div className="scroll__page">
           <Notes sections={sections} />
         </div>
