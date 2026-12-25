@@ -27,6 +27,16 @@ For local secrets, copy `.env.example` to `.env.local`.
 - API keys go in `.env.local`, which is git-ignored. `.env.example` documents every variable. Never expose a key to the browser: server-side variables have no `VITE_` prefix.
 - Bundled images in the repo must be public domain or CC0, with the credit shown.
 
+## Going worldwide (in progress)
+
+The app is being moved from Databricks to Cloudflare and opened to the public. `docs/ARCHITECTURE.md` says why and how, `docs/CONTRACTS.md` defines every type, route and table, and `docs/SWARM_LOG.md` records progress. Where they differ from the older notes in this file, they win. The rules on this page about design, naming, photo licences and fallbacks still apply in full.
+
+- One hidden sticker a day for the whole world. The only stake is missing it: no leaderboards, scores, ranks or streaks, and hints are free.
+- The day's location stays on the server. It must never appear in a response, header, log or built file before the player finds it.
+- No names, emails or free text from players. They may be children.
+- The bundled objects and particles stay for now. The team is looking for free replacements, and that has to be settled before the public launch.
+- Databricks runs the branch `legacy/databricks`, which holds the hackathon version. Every change to `main` goes through a pull request.
+
 ## Phases
 
 1. Done. Scaffold, shared types, mock data, globe, pin drop, antipode.
