@@ -1,1 +1,180 @@
 /* Owner: AI. Built on the tokens in tokens.css. */
+
+/* ---------- While a card is being written ---------- */
+
+.card-waiting {
+  padding: 0.9rem 0 0.5rem;
+}
+
+.card-waiting__caption,
+.card-waiting__long {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.card-waiting__long {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+}
+
+/* Four ruled lines, with ink running along them one after another. */
+.card-waiting__page {
+  display: grid;
+  gap: 1.05rem;
+  margin-top: 1.1rem;
+}
+
+.card-waiting__page span {
+  position: relative;
+  height: 1px;
+  background: var(--rule);
+}
+
+.card-waiting__page span::after {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  content: '';
+  /* Strokes and gaps of uneven length, so it reads as words and not as a progress bar. */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--tab) 0 2.6rem,
+    transparent 2.6rem 3rem,
+    var(--tab) 3rem 4.3rem,
+    transparent 4.3rem 4.7rem,
+    var(--tab) 4.7rem 8.4rem,
+    transparent 8.4rem 8.8rem
+  );
+  opacity: 0.28;
+  clip-path: inset(0 100% 0 0);
+  animation: card-write 8s ease-in-out infinite;
+}
+
+.card-waiting__page span:nth-child(2)::after {
+  background-position-x: -3.4rem;
+  animation-delay: 1s;
+}
+
+.card-waiting__page span:nth-child(3)::after {
+  background-position-x: -6.1rem;
+  animation-delay: 2s;
+}
+
+.card-waiting__page span:nth-child(4)::after {
+  right: auto;
+  width: 58%;
+  animation-delay: 3s;
+}
+
+@keyframes card-write {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.28;
+  }
+  22%,
+  52% {
+    clip-path: inset(0);
+    opacity: 0.28;
+  }
+  62%,
+  100% {
+    clip-path: inset(0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-waiting__page span::after {
+    clip-path: none;
+    animation: none;
+  }
+}
+
+/* ---------- The encyclopedia's own words ---------- */
+
+.card-extract__label {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.card-extract__label + .topic-plate__title {
+  margin-top: 0;
+}
+
+.card-extract__text {
+  margin-top: 0.5rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--rule);
+}
+
+/* ---------- The footnote under a card ---------- */
+
+.card-note {
+  position: relative;
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* The short rule a printed book sets above its footnotes. */
+.card-note::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6rem;
+  border-top: 1px solid var(--ink-soft);
+  content: '';
+}
+
+.card-note a,
+.card-note__report {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.card-note a:hover,
+.card-note__report:hover {
+  color: var(--ink);
+}
+
+.card-note__report {
+  padding: 0.3rem 0;
+  font-style: italic;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.card-note a:focus-visible,
+.card-note__report:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.card-note__ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.card-note__ask > p {
+  width: 100%;
+  font-style: italic;
+}
+
+.card-note__outcome {
+  margin-top: 0.4rem;
+  font-style: italic;
+  color: var(--ink);
+}
