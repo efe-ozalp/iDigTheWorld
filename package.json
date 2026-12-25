@@ -8,24 +8,20 @@
   },
   "scripts": {
     "dev": "npm run db:local && vite",
-    "dev:node": "vite --mode node",
-    "build": "vite build --mode node && vite build --mode node --ssr server/routes.ts --outDir dist-server",
-    "build:worker": "vite build",
-    "start": "node server.js",
+    "build": "vite build",
     "db:local": "wrangler d1 migrations apply CONTENT --local && wrangler d1 migrations apply GAME --local",
     "types": "wrangler types worker/runtime.d.ts --include-env=false",
     "typecheck": "npm run types --silent && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
-    "@vitejs/plugin-react": "^6.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-globe.gl": "^2.38.0",
-    "tz-lookup": "^6.1.25",
-    "vite": "^8.3.8"
+    "tz-lookup": "^6.1.25"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.4",
@@ -34,7 +30,9 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "typescript": "^7.0.2",
+    "vite": "^8.3.8",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
   }
