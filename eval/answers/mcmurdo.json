@@ -1,0 +1,14 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": false,
+    "title": "",
+    "hook": {
+      "text": "",
+      "source": 1,
+      "quote": ""
+    },
+    "facts": [],
+    "subtopics": []
+  }
+}

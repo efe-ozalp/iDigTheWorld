@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Thor's harbour",
+    "hook": {
+      "text": "The name Tórshavn means \"Thor's harbour\", after the Norse god. The city grew up beside a rocky point named Tinganes, where people from all the islands once came to talk and decide.",
+      "source": 1,
+      "quote": "lit. 'Thor's harbour'; Danish: Thorshavn"
+    },
+    "facts": [
+      {
+        "text": "Viking settlers met on the flat rocks of Tinganes every summer. They held a ting there, which is a kind of parliament. Nobody lived on that spot, so no village had an advantage.",
+        "source": 1,
+        "quote": "The settlers would thus meet on the flat rocks of Tinganes every summer"
+      },
+      {
+        "text": "After the meetings came a market, and slowly the market turned into a place where people traded all year round.",
+        "source": 1,
+        "quote": "The ting was followed by a market which gradually grew into a permanent trading area."
+      },
+      {
+        "text": "For a long time, Tórshavn was the only place where the islanders were allowed to buy and sell goods. That rule ended in 1856.",
+        "source": 1,
+        "quote": "In 1856, the trade monopoly was abolished and the islands were left open to free trade."
+      }
+    ],
+    "subtopics": [
+      "Tinganes",
+      "Trade monopoly",
+      "Færeyinga saga"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look for a harbour town on an island in the far north, with a mountain on either side and a river between them.",
+      "source": 1,
+      "quote": "They are separated by the Sandá River."
+    },
+    "culture": {
+      "text": "Vikings met on flat rocks by the sea here every summer to hold their parliament. For a long time it was the only place where the islanders could buy and sell.",
+      "source": 1,
+      "quote": "The settlers would thus meet on the flat rocks of Tinganes every summer"
+    },
+    "giveaway": {
+      "text": "This little capital is named after the Norse god with the hammer, and its people simply call it \"harbour\".",
+      "source": 1,
+      "quote": "lit. 'Thor's harbour'; Danish: Thorshavn"
+    },
+    "antipode": "Start your hole at sea, in the Southern Ocean, south of the Equator."
+  },
+  "guesses": [
+    "Reykjavik, Iceland",
+    "Lerwick, Shetland, Scotland",
+    "Ålesund, Norway"
+  ]
+}

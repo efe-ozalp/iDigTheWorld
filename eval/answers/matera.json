@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "A city dug into a cliff",
+    "hook": {
+      "text": "Matera began as caves cut into the soft limestone above a deep ravine. The two old cave districts are called the Sassi, from a Latin word for rock.",
+      "source": 1,
+      "quote": "The city began as a complex of cave habitations excavated in the softer limestone"
+    },
+    "facts": [
+      {
+        "text": "People lived here as early as 7000 BC. The Sassi may be among the first places in Italy where humans settled down.",
+        "source": 2,
+        "quote": "There is evidence that people were living here as early as the year 7000 BC."
+      },
+      {
+        "text": "The houses are dug into the rock, one above another. In some parts of the Sassi, the streets run over the roofs of the houses below.",
+        "source": 2,
+        "quote": "The streets in some parts of the Sassi often run on top of other houses."
+      },
+      {
+        "text": "In the 1950s the government moved most people out of the Sassi, because the caves were poor, crowded and unhealthy. A law of 1986 opened the way to repair them and move back in.",
+        "source": 1,
+        "quote": "A new law in 1986 opened the path to restoration and reoccupation of the Sassi"
+      }
+    ],
+    "subtopics": [
+      "Sasso Caveoso",
+      "Sasso Barisano",
+      "Civita"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look in the south of Europe for a city on the edge of a deep ravine, between hills and a high plain.",
+      "source": 1,
+      "quote": "forms a geological boundary between the hill country"
+    },
+    "culture": {
+      "text": "People have lived here since long before anything was written down. In the 1950s the government moved thousands of families out of their old homes and into new houses.",
+      "source": 2,
+      "quote": "people were living here as early as the year 7000 BC"
+    },
+    "giveaway": {
+      "text": "Its oldest homes are caves cut into a cliff of soft limestone, about twelve levels high. In places the streets run over the roofs of the houses below.",
+      "source": 1,
+      "quote": "a complex of cave habitations excavated in the softer limestone"
+    },
+    "antipode": "Start your hole at sea, in the Pacific Ocean, south of the Equator."
+  },
+  "guesses": [
+    "Ronda, Andalusia, Spain",
+    "Meteora, Thessaly, Greece",
+    "Granada, Spain"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Steps down to the Ganges",
+    "hook": {
+      "text": "In Varanasi, long flights of steps lead down to the Ganges river. They are called ghats, and the city has 84 of them. Most are places to bathe and to hold ceremonies.",
+      "source": 1,
+      "quote": "The city has 84 ghats."
+    },
+    "facts": [
+      {
+        "text": "Every evening an aarti, a ceremony of worship, is held at Dashashwamedh Ghat. It honours the god Shiva, the goddess Ganga, Surya, Agni and the whole universe.",
+        "source": 1,
+        "quote": "Every evening an aarti is performed at this ghat in dedication to Shiva, the goddess Ganga"
+      },
+      {
+        "text": "Most of the ghats were built again in the 18th century. Rich and powerful families, many of them Marathas, paid for the work.",
+        "source": 1,
+        "quote": "Most of the ghats in Varanasi were rebuilt in the 18th century under the Maratha patronage."
+      },
+      {
+        "text": "At Assi Ghat the poet Tulsidas finished the Ramcharitmanas. It is a long poem in Awadhi, the language he spoke, and not in the language of scholars.",
+        "source": 1,
+        "quote": "Assi ghat is also the place where Tulsidas completed the Ramcharitmanas."
+      }
+    ],
+    "subtopics": [
+      "Dashashwamedh Ghat",
+      "Assi Ghat",
+      "Tulsidas"
+    ]
+  }
+}

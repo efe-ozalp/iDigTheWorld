@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The city without a road",
+    "hook": {
+      "text": "No road leads to Iquitos. It is the largest city in the world, apart from cities on islands, that you can only reach by river or by air.",
+      "source": 1,
+      "quote": "the largest city in the world that cannot be reached by road that is not on an island"
+    },
+    "facts": [
+      {
+        "text": "Around 1757, Spanish priests called Jesuits started a settlement on the Nanay River. They brought Yameo and Iquito people together to live there.",
+        "source": 1,
+        "quote": "Iquitos was established around 1757 as a Spanish Jesuit reduction on the banks of the Nanay River"
+      },
+      {
+        "text": "From 1880 to 1914 the city grew rich from Amazon rubber. The people who gathered it were not free: a company used force to make Indigenous workers work in conditions close to slavery.",
+        "source": 1,
+        "quote": "The PAC kept indigenous workers in near slavery conditions through use of force and harsh treatment"
+      },
+      {
+        "text": "Young rubber plants were smuggled out of the country and grown on plantations in Southeast Asia. Rubber from there was cheaper, and many people left Iquitos.",
+        "source": 1,
+        "quote": "rubber seedlings had been smuggled out of the country and cultivated on plantations in Southeast Asia"
+      }
+    ],
+    "subtopics": [
+      "Amazon rubber boom",
+      "Nanay River",
+      "Jesuits"
+    ]
+  }
+}

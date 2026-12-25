@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Corn, chocolate and seven moles",
+    "hook": {
+      "text": "Oaxacan cooking starts with corn, beans and chile peppers. The state has many landscapes and many Indigenous peoples, so there is much more to taste besides.",
+      "source": 1,
+      "quote": "Oaxacan food is based on staples such as corn, beans, and chile peppers"
+    },
+    "facts": [
+      {
+        "text": "Mole is a rich sauce, and Oaxaca is known for seven different kinds of it.",
+        "source": 1,
+        "quote": "seven notable varieties of mole sauce"
+      },
+      {
+        "text": "People in Oaxaca like their chocolate as a hot drink. They stir in spices and other flavours.",
+        "source": 1,
+        "quote": "chocolate (often drunk in a hot preparation with spices and other flavourings)"
+      },
+      {
+        "text": "Grasshoppers are food here. They are called chapulines, and they are one of the best-known ingredients of the region.",
+        "source": 1,
+        "quote": "Oaxaca cheese, mezcal, and grasshoppers (chapulines)"
+      }
+    ],
+    "subtopics": [
+      "Mole",
+      "Chapulines",
+      "Tlayudas"
+    ]
+  }
+}

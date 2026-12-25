@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The fish that came back",
+    "hook": {
+      "text": "Coelacanths are fish of a very old family, and more closely related to land animals than to most other fish. For a long time people knew them only from fossils.",
+      "source": 1,
+      "quote": "they are more closely related to lungfish and tetrapods"
+    },
+    "facts": [
+      {
+        "text": "Everybody thought coelacanths had died out about 66 million years ago. Then, in 1938, a living one was caught off the coast of South Africa.",
+        "source": 1,
+        "quote": "they were thought to have become extinct in the Late Cretaceous, around 66 million years ago"
+      },
+      {
+        "text": "They hunt at night for squid, cuttlefish and other fish. Much of the time they drift along and hardly move at all.",
+        "source": 1,
+        "quote": "often drifting in a state of near motionlessness"
+      },
+      {
+        "text": "A coelacanth can turn its body in almost any direction. Some have been seen doing headstands and swimming with their belly up.",
+        "source": 1,
+        "quote": "Latimeria have been seen doing headstands as well as swimming belly up."
+      }
+    ],
+    "subtopics": [
+      "Comoro Islands",
+      "Cuttlefish",
+      "Living fossils"
+    ]
+  }
+}

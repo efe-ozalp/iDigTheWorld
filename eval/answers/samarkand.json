@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "A capital on the Silk Road",
+    "hook": {
+      "text": "Samarkand is one of the oldest cities in Central Asia. It lay on the Silk Road between China, Persia and Europe, and again and again a new ruler wanted it.",
+      "source": 1,
+      "quote": "Samarkand prospered from its location on the Silk Road between China, Persia, and Europe."
+    },
+    "facts": [
+      {
+        "text": "Alexander the Great conquered the city in 329 BC. In those days it was called Marakanda, and it was the main city of the Sogdian people.",
+        "source": 1,
+        "quote": "It was conquered by Alexander the Great in 329 BC; at that time, the city was known as Marakanda."
+      },
+      {
+        "text": "In 1220 the Mongol army of Genghis Khan took Samarkand and destroyed much of it. In the 14th century the ruler Timur made it the capital of his own empire.",
+        "source": 1,
+        "quote": "It was conquered by the Mongol Empire under Genghis Khan in 1220, which saw widespread destruction."
+      },
+      {
+        "text": "Three schools, called madrasas, stand around a square named the Registan. People once gathered there to hear royal news, announced by blasts on huge copper pipes.",
+        "source": 2,
+        "quote": "People gathered on the Registan to hear royal proclamations, heralded by blasts on enormous copper pipes"
+      }
+    ],
+    "subtopics": [
+      "Registan",
+      "Timur",
+      "Silk Road"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look in the middle of Asia, far from any ocean, for one of the oldest cities in its part of the world.",
+      "source": 1,
+      "quote": "Among the oldest continuously inhabited cities in Central Asia"
+    },
+    "culture": {
+      "text": "Merchants stopped here on the long road between China, Persia and Europe. Alexander the Great conquered this city, and so did Genghis Khan.",
+      "source": 1,
+      "quote": "prospered from its location on the Silk Road between China, Persia, and Europe"
+    },
+    "giveaway": {
+      "text": "The ruler Timur made this city his capital. Around its most famous square stand three great schools with tiles of cobalt blue and turquoise.",
+      "source": 1,
+      "quote": "Timur made it the capital of the Timurid Empire"
+    },
+    "antipode": "Start your hole at sea, in the Pacific Ocean, about 1400 km south of Hanga Roa, Chile."
+  },
+  "guesses": [
+    "Kashgar, Xinjiang, China",
+    "Tashkent, Uzbekistan",
+    "Bukhara, Uzbekistan"
+  ]
+}

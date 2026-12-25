@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The town named after a statue",
+    "hook": {
+      "text": "The name Luang Prabang means \"Royal Buddha Image\". It comes from the Phra Bang, a statue that stands for the right to rule Laos.",
+      "source": 1,
+      "quote": "derives from the Phra Bang, a statue symbolizing Lao sovereignty"
+    },
+    "facts": [
+      {
+        "text": "In 1353 the town became the capital of a kingdom called Lan Xang. Its first king was Fa Ngum.",
+        "source": 1,
+        "quote": "in 1353 became the capital of the Lan Xang kingdom"
+      },
+      {
+        "text": "The Khmer king of Angkor gave the Phra Bang statue to Fa Ngum in 1359. Fa Ngum was married to his daughter.",
+        "source": 1,
+        "quote": "the Khmer king from Angkor gave the Phra Bang to his son-in-law"
+      },
+      {
+        "text": "Luang Prabang mixes Lao houses with European buildings from colonial times, and it has more than 30 Buddhist temples. It became a World Heritage Site in 1995.",
+        "source": 1,
+        "quote": "blending Lao architecture, European colonial buildings, and over 30 Buddhist temples"
+      }
+    ],
+    "subtopics": [
+      "Phra Bang",
+      "Lan Xang",
+      "Fa Ngum"
+    ]
+  }
+}

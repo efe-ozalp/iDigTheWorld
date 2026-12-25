@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "A city on a sleeping volcano",
+    "hook": {
+      "text": "Rotorua stands inside a huge hollow left by a volcano. It erupted about 240,000 years ago, and the ground below the city is still hot.",
+      "source": 1,
+      "quote": "formed in a major volcanic eruption approximately 240,000 years ago"
+    },
+    "facts": [
+      {
+        "text": "Pōhutu is the largest geyser in the southern half of the world. It can erupt up to 20 times a day and shoot water as high as 30 metres.",
+        "source": 2,
+        "quote": "erupting up to twenty times per day at heights of up to 30 m"
+      },
+      {
+        "text": "The Māori name Pōhutu has been translated as \"big splash\" and as \"constant splashing\".",
+        "source": 2,
+        "quote": "being translated as either 'big splash', 'explosion' or 'constant splashing'"
+      },
+      {
+        "text": "People once took so much hot water from the ground for heating that the geysers grew weaker. In the 1980s many of the wells were closed, and Pōhutu became livelier again.",
+        "source": 2,
+        "quote": "a programme in the late 1980s saw bores within 1.5 km (0.93 mi) of the geyser being shut"
+      }
+    ],
+    "subtopics": [
+      "Pōhutu Geyser",
+      "Hot mud pools",
+      "Lake Rotorua"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look for a city on an island in the south of the world, beside a lake. The weather is mild, and snow hardly ever falls.",
+      "source": 1,
+      "quote": "enjoys a mild temperate climate"
+    },
+    "culture": {
+      "text": "People from Te Arawa settled by this lake in the 14th century. Later, visitors came to bathe, and it grew into a spa town.",
+      "source": 1,
+      "quote": "establish Rotorua as a spa town"
+    },
+    "giveaway": {
+      "text": "The ground steams here, for the whole city lies inside an old volcano. The largest geyser in the southern half of the world splashes nearby, among pools of hot mud.",
+      "source": 2,
+      "quote": "The geyser is the largest in the southern hemisphere"
+    },
+    "antipode": "Start your hole on land, at Linares, Spain."
+  },
+  "guesses": [
+    "Taupō, Waikato, New Zealand",
+    "Launceston, Tasmania, Australia",
+    "Puerto Varas, Los Lagos, Chile"
+  ]
+}

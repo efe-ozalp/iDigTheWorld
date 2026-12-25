@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Living below the desert",
+    "hook": {
+      "text": "In Coober Pedy, many people live under the ground. Their homes are called dugouts, and they stay cool while the desert above is scorching hot.",
+      "source": 1,
+      "quote": "renowned for its below-ground dwellings, called \"dugouts\", which are built in this fashion due to the scorching daytime heat"
+    },
+    "facts": [
+      {
+        "text": "The town is sometimes called the opal capital of the world. Most of the finest opals on Earth are found here.",
+        "source": 1,
+        "quote": "Coober Pedy supplies most of the world's gem-quality opal"
+      },
+      {
+        "text": "The name probably comes from words in the Kokatha language that mean something like \"white man's holes\". It is about all the digging.",
+        "source": 1,
+        "quote": "is thought to derive from the words in the Kokatha language"
+      },
+      {
+        "text": "Miners dug up the skeleton of an ancient sea reptile that had turned to opal. The fossil is nicknamed Eric.",
+        "source": 1,
+        "quote": "An opalized fossil skeleton of an Umoonasaurus, nicknamed \"Eric\""
+      }
+    ],
+    "subtopics": [
+      "Opals",
+      "Umoona",
+      "Dugouts"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look for a small town in a dry land in the south of the world, where the sun scorches the ground by day.",
+      "source": 1,
+      "quote": "due to the scorching daytime heat"
+    },
+    "culture": {
+      "text": "Miners came here from many countries after two world wars. The ground around the town is full of old shafts, so watch where you step.",
+      "source": 1,
+      "quote": "many mine shafts unmarked, abandoned, or merely dangerous to navigate"
+    },
+    "giveaway": {
+      "text": "To escape the heat, families here live in homes dug under the ground. All the digging began with a search for opals.",
+      "source": 1,
+      "quote": "renowned for its below-ground dwellings, called \"dugouts\""
+    },
+    "antipode": "Start your hole at sea, in the Atlantic Ocean, north of the Equator."
+  },
+  "guesses": [
+    "Alice Springs, Northern Territory, Australia",
+    "Upington, Northern Cape, South Africa",
+    "Kalgoorlie, Western Australia, Australia"
+  ]
+}

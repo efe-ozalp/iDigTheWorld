@@ -1,0 +1,29 @@
+{
+  "place": {
+    "placeId": "gn:148730",
+    "name": "Zanzibar",
+    "region": "Zanzibar Urban/West",
+    "country": "Tanzania",
+    "countryCode": "TZ",
+    "lat": -6.1639,
+    "lon": 39.1979,
+    "isOcean": false,
+    "summary": "",
+    "photoUrl": "",
+    "photoCredit": ""
+  },
+  "topicPath": [
+    "culture"
+  ],
+  "sources": [
+    {
+      "title": "Stone Town",
+      "url": "https://en.wikipedia.org/wiki/Stone_Town",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1384479329,
+      "body": "The Stone Town of Zanzibar (Arabic: مدينة زنجبار الحجرية, romanized: madīnat Zanjibār al-ḥajariyya), also known as Mji Mkongwe (Swahili for 'old town'), is the old part of Zanzibar City, the main city of Zanzibar, in Tanzania. The newer portion of the city is known as Ng'ambo, Swahili for 'the other side'. Stone Town is located on the western coast of Unguja, the main island of the Zanzibar Archipelago. Former capital of the Sultanate of Zanzibar, and flourishing centre of the spice trade as well as the Indian Ocean slave trade in the 19th century, it retained its importance as the main city of Zanzibar during the period of the British protectorate. When Tanganyika and Zanzibar joined each other to form the United Republic of Tanzania, Zanzibar kept a semi-autonomous status, with Stone Town as its local government seat.\nStone Town is a city of prominent historical and artistic importance in East Africa. Its architecture, mostly dating back to the 19th century, reflects the diverse influences underlying the Swahili culture, giving a unique mixture of Arab, Persian, Indian and European elements. For this reason, the town was designated as a UNESCO World Heritage Site in 2000.\nDue to its heritage, Stone Town is also a major tourist attraction in Tanzania, and a large part of its economy depends on tourism-related activities.\n== Demographics =="
+    }
+  ]
+}

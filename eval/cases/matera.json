@@ -1,0 +1,38 @@
+{
+  "place": {
+    "placeId": "gn:3173615",
+    "name": "Matera",
+    "region": "Basilicate",
+    "country": "Italy",
+    "countryCode": "IT",
+    "lat": 40.6667,
+    "lon": 16.6,
+    "isOcean": false,
+    "summary": "",
+    "photoUrl": "",
+    "photoCredit": ""
+  },
+  "topicPath": [
+    "history"
+  ],
+  "sources": [
+    {
+      "title": "Matera",
+      "url": "https://en.wikipedia.org/wiki/Matera",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1386278737,
+      "body": "Matera (Italian pronunciation: [maˈtɛːra], locally [maˈteːra] ; Materano: Matàrë [maˈtæːrə]) is a city and the capital of the Province of Matera in the region of Basilicata, in Southern Italy. With a history of continuous occupation dating back to prehistory (the eighth millennium BC), it is renowned for its rock-cut urban core, whose twin cliffside zones are known collectively as the Sassi.\nMatera lies on the right bank of the Gravina river, whose canyon forms a geological boundary between the hill country of Basilicata (historic Lucania) to the southwest and the Murgia plateau of Apulia to the northeast. The city began as a complex of cave habitations excavated in the softer limestone on the gorge's western, Lucanian face. It took advantage of two streams that flow into the ravine from a spot near the Castello Tramontano, reducing the cliff's angle of drop and leaving a defensible narrow promontory between the streams. The central high ground, or acropolis, supporting the city's cathedral and administrative buildings, came to be known as Civita, and the settlement districts scaling down and burrowing into the sheer rock faces as the Sassi. Of the two streambeds, called the grabiglioni, the northern hosts Sasso Barisano (facing Bari) and the southern Sasso Caveoso (facing Montescaglioso).\nThe Sassi consist of approximately twelve levels spanning the height of 380 m, connected by a network of paths, stairways, and courtyards (vicinati). The medieval city clinging on to the edge of the canyon for its defense is invisible from the western approach. The tripartite urban structure of Civita and the two Sassi, relatively isolated from each other, survived until the sixteenth century, when the centre of public life moved outside the walls to the Piazza Sedile in the open plain (the Piano) to the west, followed by the shift of the elite residences to the Piano from the seventeenth century onward. By the end of the eighteenth century, a physical class boundary separated the overcrowded Sassi of the peasants from the new spatial order of their social superiors in the Piano, and geographic elevation came to coincide with status more overtly than before, to the point where the two communities no longer interacted socially.\nYet it was only at the turn of the twentieth century that the Sassi were declared unfit for modern habitation, and the government relocation of all their inhabitants to new housing in the Piano followed between 1952 and the 1970s. A new law in 1986 opened the path to restoration and reoccupation of the Sassi, this time – as noted by the architectural historian Anne Toxey – for the benefit of the wealthy middle class. The recognition of the Sassi, labelled la città sotterranea (\"the underground city\"), together with the rupestrian churches across the Gravina as a UNESCO World Heritage Site in December 1993 has assisted in attracting tourism and accelerated the reclaiming of the site. In 2019, Matera was declared a European Capital of Culture.\n== History ==\nBefore its integration into the modern Italian state, the city of Matera had experienced the rule of the Romans, Lombards, Arabs, Byzantine Greeks, Swabians, Angevins, Aragonese, and Bourbons.\nAlthough scholars continue to debate the date the dwellings were first occupied in Matera, and the continuity of their subsequent occupation, the area of what is now Matera is believed to have been settled since the Palaeolithic (tenth millennium BC). This makes it potentially one of the oldest continually inhabited settlements in the world. Alternatively, it has been suggested by Anne Toxey that the area has been \"occupied continuously for at least three millennia\".\nBuilt on an entrenched prehistoric village, the town is likely to have Greek origins. In the times of Magna Graecia, Matera shared a close relationship with the Greek cities on the southern coast, becoming a trade and transit route in Roman times."
+    },
+    {
+      "title": "Sassi di Matera",
+      "url": "https://en.wikipedia.org/wiki/Sassi_di_Matera",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1393195913,
+      "body": "The Sassi di Matera are two districts (Sasso Caveoso and Sasso Barisano) of the Italian city of Matera, Basilicata, well-known for their ancient cave dwellings inhabited  since the Paleolithic period.\nThe \"Sassi\" have been described by Fodor's as \"one of the most unique landscapes in Europe\". Along with the park of the Rupestrian Churches, it was named a  World Heritage Site by UNESCO in 1993.\n== History ==\nThe Sassi originate from a prehistoric troglodyte settlement and are suspected to be among the first human settlements in Italy. There is evidence that people were living here as early as the year 7000 BC.\nThe Sassi are houses dug into the calcarenitic rock itself, which is characteristic of Basilicata and Apulia, locally called \"tufo\", though it is neither volcanic tuff, nor tufa limestone. The streets in some parts of the Sassi often run on top of other houses. The ancient town grew up on one slope of the ravine created by the Gravina river. The ravine is known locally as \"la Gravina\".\nThe term sasso derives from Latin saxum, meaning a hill, rock or great stone.\nIn the 1950s, the government of Italy forcefully relocated most of the population of the Sassi to areas of the developing modern city. Beset by extreme poverty and riddled with malaria, the unhealthy living conditions were considered inhuman and an affront to the modern new Italian Republic of Alcide De Gasperi. However, people continued to live in the Sassi, and according to the English Fodor's guide:\nMatera is the only place in the world where people can boast to be still living in the same houses of their ancestors of 9,000 years ago.\nUntil the late 1980s this was considered an area of poverty, since many of these houses were, and in some cases still are, uninhabitable. The current local administration, however, has become more tourism-oriented, and it has promoted the regeneration of the Sassi with the aid of the European Union, the government, and UNESCO."
+    }
+  ]
+}
