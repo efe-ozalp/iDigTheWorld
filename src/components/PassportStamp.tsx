@@ -116,13 +116,13 @@ const SEA_SHAPES: Shape[] = [
   {
     frame: (
       <>
-        <path d={waves(12, 188, 26)} strokeWidth="3" />
-        <path d={waves(12, 188, 34)} strokeWidth="1.4" />
-        <path d={waves(12, 188, 126)} strokeWidth="1.4" />
-        <path d={waves(12, 188, 134)} strokeWidth="3" />
+        <path d={waves(12, 188, 18)} strokeWidth="3" />
+        <path d={waves(12, 188, 26)} strokeWidth="1.4" />
+        <path d={waves(12, 188, 134)} strokeWidth="1.4" />
+        <path d={waves(12, 188, 142)} strokeWidth="3" />
       </>
     ),
-    wide: 168, narrow: 150, reach: 32,
+    wide: 168, narrow: 150, reach: 39,
   },
 ];
 

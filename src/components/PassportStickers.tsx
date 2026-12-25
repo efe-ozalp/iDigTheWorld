@@ -55,7 +55,8 @@ export default function PassportStickers({ stickers, compact }: { stickers: read
       <div className="passport__board" ref={pages} style={{ '--sticker': `${size.toFixed(2)}%` } as CSSProperties}>
         <div className="passport__page">
           <h2 className="passport__title">{t('passport.title')}</h2>
-          {!compact && entries}
+          {/* With more than these on the pages, the list would only show between them. */}
+          {!compact && stickers.length <= LISTED && entries}
         </div>
         <div className="passport__page passport__page--right">{!compact && invitation}</div>
         {stickers.map((sticker) => (
@@ -122,6 +123,7 @@ function PlacedSticker({ sticker, pages }: { sticker: PassportSticker; pages: Re
       className={held ? 'passport__sticker passport__sticker--held' : 'passport__sticker'}
       style={{ left: `${at.x * 100}%`, top: `${at.y * 100}%`, '--tilt': `${sticker.tilt}deg` } as CSSProperties}
       aria-label={t('passport.sticker', { place: sticker.place })}
+      title={sticker.place}
       onPointerDown={pickUp}
       onPointerMove={carry}
       onPointerUp={putDown}

@@ -93,6 +93,16 @@
   line-height: 1.4;
 }
 
+.passport__page:focus,
+.passport__ticket:focus {
+  outline: none;
+}
+
+.passport__ticket:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
 .passport__spread .passport__page--right {
   justify-content: flex-start;
 }

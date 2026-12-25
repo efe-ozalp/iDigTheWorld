@@ -90,6 +90,11 @@ export default function Passport({ onClose }: Props) {
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
+      // If what had the focus is gone, Tab must still not wander off to the page behind.
+      if (event.key === 'Tab' && !dialog.current?.contains(document.activeElement)) {
+        event.preventDefault();
+        closeButton.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -117,7 +122,7 @@ export default function Passport({ onClose }: Props) {
     return (
       <div className="passport__spread">
         {opening.pages.map((page, i) => (
-          <div key={i} className={i === 1 ? 'passport__page passport__page--right' : 'passport__page'} data-page={page.kind}>
+          <div key={i} className={i === 1 ? 'passport__page passport__page--right' : 'passport__page'} data-page={page.kind} tabIndex={-1}>
             {page.kind === 'record' && <RecordPage copy={copy} />}
             {page.kind === 'visas' && <VisaPage copy={copy} page={page.page} live={live} />}
             {page.kind === 'key' && <KeyPage copy={copy} fresh={freshKey} onFresh={setFreshKey} />}

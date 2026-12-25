@@ -3,7 +3,7 @@ import { players } from '../../../server/players.js';
 import type { LinkResponse, PassportResponse, Stamp } from '../../../shared/contracts.js';
 import type { Place } from '../../../shared/types.js';
 import { testCtx, testEnv, Visitor } from '../../../test/helpers.js';
-import { MOVED_TABLES } from './join.js';
+import { joinDevice, MOVED_TABLES } from './join.js';
 
 const db = testEnv.GAME;
 const all = async <T>(sql: string, ...values: unknown[]) => (await db.prepare(sql).bind(...values).all<T>()).results;
@@ -153,6 +153,28 @@ describe('joining two passports', () => {
       { day: 'd4', hints: 0, found_dig: 'joiner-dig', claimed_at: null },
     ]);
     expect(await rowsOf('digs', owner.id)).toBe(1);
+  });
+
+  it('ends in one passport with everything when two devices use each other’s keys at once', async () => {
+    const [a, b] = [await newcomer(), await newcomer()];
+    await players.addStamp(a.id, place('gn:7'), '2026-12-07', testCtx());
+    await players.addStamp(b.id, place('gn:8'), '2026-12-08', testCtx());
+    const [keyA, keyB] = [await keyOf(a.visitor), await keyOf(b.visitor)];
+    const answers = await Promise.all([join(a.visitor, keyB), join(b.visitor, keyA)]);
+    for (const { status } of answers) expect([200, 404]).toContain(status);
+    expect(answers.some((answer) => answer.status === 200)).toBe(true);
+    const passport = await read(a.visitor);
+    expect(passport).toEqual(await read(b.visitor));
+    expect(passport.stamps.map((s) => s.placeId)).toEqual(['gn:8', 'gn:7']);
+  });
+
+  it('leaves a device’s passport alone when the other one has just been deleted', async () => {
+    const { visitor, id } = await newcomer();
+    const before = await read(visitor);
+    const gone = 2 ** 52 + 1;
+    await expect(joinDevice({ playerId: id }, gone, testCtx())).rejects.toMatchObject({ status: 404 });
+    await expect(joinDevice({ hash: new Uint8Array(32), day: '2026-12-24' }, gone, testCtx())).rejects.toMatchObject({ status: 404 });
+    expect(await read(visitor)).toEqual(before);
   });
 
   it('loses nothing when it fails at the very last step, and works when tried again', async () => {

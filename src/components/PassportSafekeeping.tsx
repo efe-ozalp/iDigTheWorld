@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { checkKey } from '../../shared/passport';
 import { t } from '../i18n';
 import { deletePassport, exportPassport, makePassportKey, openWithKey, type PassportCopy } from '../lib/passport';
@@ -18,8 +18,19 @@ function Sure({ title, question, children, yes, no, onYes, onNo, busy = false, b
   blocked?: boolean;
 }) {
   const id = useId();
+  const box = useRef<HTMLDivElement>(null);
+  // Once answered, the keyboard carries on from the page the question was on.
+  useEffect(() => {
+    const asked = box.current;
+    const page = asked?.closest<HTMLElement>('.passport__page');
+    return () => {
+      setTimeout(() => {
+        if (!asked?.isConnected && document.activeElement === document.body) page?.focus();
+      });
+    };
+  }, []);
   return (
-    <div className="passport__sure" role="group" aria-labelledby={id}>
+    <div className="passport__sure" role="group" aria-labelledby={id} ref={box}>
       <div id={id}>
         {title && <strong className="passport__sure-title">{title}</strong>}
         <p>{question}</p>
@@ -50,7 +61,16 @@ export function KeyPage({ copy, fresh, onFresh }: KeyProps) {
   const [copied, setCopied] = useState(false);
   const exists = copy.player !== null || copy.unsent.length > 0;
 
+  // A key just made is read out, and is where the keyboard carries on.
+  const ticket = useRef<HTMLDivElement>(null);
+  const waiting = useRef(false);
+  useEffect(() => {
+    if (fresh && waiting.current) ticket.current?.focus();
+    waiting.current = false;
+  }, [fresh]);
+
   const make = async () => {
+    waiting.current = true;
     setStep('making');
     const answer = await makePassportKey();
     setStep(answer.ok ? 'idle' : 'failed');
@@ -69,7 +89,7 @@ export function KeyPage({ copy, fresh, onFresh }: KeyProps) {
       <h2 className="passport__heading">{t('passport.key')}</h2>
       <p>{t('passport.key.about')}</p>
       {fresh ? (
-        <div className="passport__ticket" role="group" aria-label={t('passport.key.words')}>
+        <div className="passport__ticket" role="group" aria-label={t('passport.key.words')} tabIndex={-1} ref={ticket}>
           <ol>
             {fresh.split(' ').map((word, i) => (
               <li key={i}>{word}</li>
