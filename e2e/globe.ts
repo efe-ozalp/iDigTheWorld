@@ -46,10 +46,11 @@ async function clickAt(page: Page, dx: number, dy: number): Promise<Spot> {
   const box = (await page.locator('.globe canvas').boundingBox())!;
   await page.mouse.move(box.x + box.width / 2 + dx, box.y + box.height / 2 + dy);
   await page.mouse.click(box.x + box.width / 2 + dx, box.y + box.height / 2 + dy);
-  const status = page.locator('p.hint', { hasText: 'Zooming in on' });
-  await expect(status).toBeVisible({ timeout: 10_000 });
-  const [, lat, ns, lon, ew] = /([\d.]+)° ([NS]), ([\d.]+)° ([EW])/.exec((await status.textContent())!)!;
-  await expect(page.getByRole('button', { name: 'Dig!' })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole('button', { name: 'Dig!' })).toBeVisible({ timeout: 25_000 });
+  // The field notes give the spot's coordinates, rolled up or not.
+  const notes = page.getByRole('region', { name: 'Field notes', includeHidden: true });
+  await expect(notes).toContainText(/[\d.]+° [NS], [\d.]+° [EW]/);
+  const [, lat, ns, lon, ew] = /Coordinates\D*([\d.]+)° ([NS]), ([\d.]+)° ([EW])/.exec((await notes.textContent())!)!;
   return { lat: Number(lat) * (ns === 'N' ? 1 : -1), lon: Number(lon) * (ew === 'E' ? 1 : -1) };
 }
 
@@ -78,6 +79,8 @@ export async function dropAt(page: Page, from: Spot, target: Spot): Promise<void
     // A hundred kilometres is close enough to be well inside the sticker's radius.
     if (angleBetween(landed, target) < 1 * RAD) return;
     centre = landed;
+    // The camera goes on closing in behind the page, and only a finished move leaves it over the spot.
+    await page.waitForTimeout(3800);
     await backToGlobe(page);
   }
   throw new Error('Could not reach the spot on the globe');
