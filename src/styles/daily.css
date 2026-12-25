@@ -164,6 +164,10 @@
 }
 
 .telegram__close {
+  /* Stays in reach while a long telegram is scrolled. */
+  position: sticky;
+  bottom: 0.2rem;
+  z-index: 1;
   display: block;
   margin: 0.9rem 0 0 auto;
 }

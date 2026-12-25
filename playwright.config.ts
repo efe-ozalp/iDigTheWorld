@@ -26,6 +26,8 @@ export default defineConfig({
         // Not /api/health: that also needs a live daily sticker, and a fresh database has none.
         url: `http://localhost:${port}/`,
         timeout: 120_000,
+        // The daily sticker's test asks the staff preview where to dig. A made-up token, for this local server only.
+        env: { ADMIN_TOKEN: 'e2e-admin-token', CLOUDFLARE_INCLUDE_PROCESS_ENV: 'true' },
         reuseExistingServer: !process.env.CI,
       },
 });
