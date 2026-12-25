@@ -2,7 +2,7 @@ import type { DigResponse } from '../../shared/contracts.js';
 import { requireAdmin } from '../../server/admin.js';
 import { preview, skip } from '../../server/daily/admin.js';
 import { serveArt } from '../../server/daily/artwork.js';
-import { startDig, surface, swim } from '../../server/daily/digs.js';
+import { readRequestId, startDig, surface, swim } from '../../server/daily/digs.js';
 import { checkTomorrow, fillReserve, rescueToday } from '../../server/daily/reserve.js';
 import { claim, daily, myDaily, openHint } from '../../server/daily/today.js';
 import { HttpError, privateJson, publicJson, readObject, readPoint } from '../../server/http.js';
@@ -23,12 +23,13 @@ export const stickerRoutes: Route[] = [
     method: 'POST',
     path: '/api/digs',
     async handler(request, ctx) {
-      const { origin } = await readObject(request);
+      const { origin, requestId } = await readObject(request);
       if (typeof origin !== 'object' || origin === null) throw new HttpError(400, 'bad_request');
       const { lat, lon } = origin as Record<string, unknown>;
       const point = readPoint(lat, lon);
+      const repeat = readRequestId(requestId);
       const { playerId, setCookie } = await players.ensure(request, ctx);
-      return privateJson((await startDig(playerId, point, ctx)) satisfies DigResponse, { setCookie });
+      return privateJson((await startDig(playerId, point, repeat, ctx)) satisfies DigResponse, { setCookie });
     },
   },
   {

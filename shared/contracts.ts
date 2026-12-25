@@ -155,6 +155,12 @@ export interface CardReport {
 
 export interface DigRequest {
   origin: LatLon;
+  /**
+   * Made by the browser, 16 to 64 letters, digits, "-" or "_". Sending the same
+   * one again gives the same dig instead of a second. It only ever finds the
+   * player's own digs.
+   */
+  requestId?: string;
 }
 export interface DigResponse {
   digId: string;
@@ -191,6 +197,8 @@ export interface MyDailyResponse {
   foundWith: string | null;
   /** Whether it is in the passport. */
   claimed: boolean;
+  /** Every sticker found but not peeled that can still be claimed, newest first. Not only today's. */
+  unpeeled: { digId: string; sticker: Extract<DailyResult, { status: 'found' }>['sticker'] }[];
 }
 
 export interface ClaimRequest {

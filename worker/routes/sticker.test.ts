@@ -57,6 +57,49 @@ describe('POST /api/digs', () => {
     },
   );
 
+  it('is one dig however often the same request is sent, even at once', async () => {
+    const visitor = new Visitor();
+    await visitor.get('/api/daily');
+    const body = { origin: antipode(MADRID), requestId: 'a-request-of-my-own' };
+    const first = await json<DigResponse>(await visitor.post('/api/digs', body));
+    later(4000);
+    const again = await Promise.all(Array.from({ length: 3 }, () => visitor.post('/api/digs', body)));
+    for (const one of again) expect(await json(one)).toEqual(first);
+
+    const together = await Promise.all(Array.from({ length: 4 }, () => visitor.post('/api/digs', { ...body, requestId: 'another-of-my-requests' })));
+    const ids = await Promise.all(together.map(async (one) => (await json<DigResponse>(one)).digId));
+    expect(new Set(ids).size).toBe(1);
+    expect(ids[0]).not.toBe(first.digId);
+    expect(await testEnv.GAME.prepare('SELECT digs, (SELECT count(*) FROM digs) AS stored FROM players').first()).toEqual({ digs: 2, stored: 2 });
+  });
+
+  it('keeps the day of a dig whose answer was lost just before midnight', async () => {
+    const visitor = new Visitor();
+    await visitor.post('/api/digs', { origin: MADRID });
+    at('23:59:58');
+    const body = { origin: MADRID, requestId: 'just-before-midnight' };
+    const first = await json<DigResponse>(await visitor.post('/api/digs', body));
+    later(5000);
+    expect(await json(await visitor.post('/api/digs', body))).toEqual(first);
+    expect(first.day).toBe(DAY);
+  });
+
+  it('never gives one player another’s dig for sending the same id', async () => {
+    const body = { origin: antipode(MADRID), requestId: 'somebody-elses-request' };
+    const [one, two] = [new Visitor(), new Visitor()];
+    const mine = await json<DigResponse>(await one.post('/api/digs', body));
+    const theirs = await json<DigResponse>(await two.post('/api/digs', { ...body, origin: { lat: 1, lon: 1 } }));
+    expect(theirs.digId).not.toBe(mine.digId);
+    expect(theirs.destination).toEqual({ lat: -1, lon: -179 });
+    later(9000);
+    expect((await two.post(`/api/digs/${mine.digId}/surface`)).status).toBe(404);
+    expect((await one.post(`/api/digs/${mine.digId}/surface`)).status).toBe(200);
+  });
+
+  it.each(['short', 'x'.repeat(65), 'has spaces in it, sadly', 7, null])('refuses %j as a request id', async (requestId) => {
+    expect((await new Visitor().post('/api/digs', { origin: MADRID, requestId })).status).toBe(400);
+  });
+
   it('stops a flood, and says when to come back', async () => {
     const visitor = new Visitor();
     for (let i = 0; i < 30; i++) expect((await visitor.post('/api/digs', { origin: MADRID })).status).toBe(200);
@@ -139,6 +182,27 @@ describe('POST /api/digs/:digId/surface', () => {
     expect((await visitor.post('/api/daily/claim', { digId: dig.digId })).status).toBe(200);
     // The new day has its own sticker, still to be found.
     expect((await digTo(visitor, MADRID)).answer.daily).toMatchObject({ status: 'missed' });
+  });
+
+  it('is not upset by a sticker that comes late', async () => {
+    await plant('2026-12-23', { place: 'Tokyo', country: 'Japan', lat: 35.6895, lon: 139.6917 });
+    const visitor = new Visitor();
+    at('23:59:55', '2026-12-23');
+    const yesterdays = await json<DigResponse>(await visitor.post('/api/digs', { origin: antipode({ lat: 35.7, lon: 139.7 }) }));
+    at('00:04:00');
+    const early = await digTo(visitor, MADRID);
+    expect(early.answer.daily).toEqual({ status: 'none' });
+    const underWay = await json<DigResponse>(await visitor.post('/api/digs', { origin: antipode(MADRID) }));
+
+    at('00:05:10');
+    await plant(DAY);
+    // Under way when it came: measured from it. Finished before it came: the answer stays. Begun yesterday: still yesterday's.
+    const surfaced = await json<SurfaceResponse>(await visitor.post(`/api/digs/${underWay.digId}/surface`));
+    expect(surfaced.daily).toMatchObject({ status: 'found', sticker: { day: DAY } });
+    expect(await json(await visitor.post(`/api/digs/${early.dig.digId}/surface`))).toEqual(early.answer);
+    const late = await json<SurfaceResponse>(await visitor.post(`/api/digs/${yesterdays.digId}/surface`));
+    expect(late.daily).toMatchObject({ status: 'found', sticker: { place: 'Tokyo', day: '2026-12-23' } });
+    expect((await visitor.post('/api/daily/claim', { digId: underWay.digId })).status).toBe(200);
   });
 
   it('still stamps when there is no sticker', async () => {
@@ -305,11 +369,39 @@ describe('GET /api/daily/me', () => {
       ],
       foundWith: dig.digId,
       claimed: false,
+      unpeeled: [{ digId: dig.digId, sticker: { image: expect.stringMatching(/^\/api\/stickers\//), place: 'Madrid', day: DAY } }],
     });
     await visitor.post('/api/daily/claim', { digId: dig.digId });
-    expect(await json(await visitor.get('/api/daily/me'))).toMatchObject({ claimed: true });
+    expect(await json(await visitor.get('/api/daily/me'))).toMatchObject({ claimed: true, unpeeled: [] });
     at('00:00:01', '2026-12-25');
-    expect(await json(await visitor.get('/api/daily/me'))).toEqual({ day: '2026-12-25', hints: [], misses: [], foundWith: null, claimed: false });
+    expect(await json(await visitor.get('/api/daily/me'))).toEqual({ day: '2026-12-25', hints: [], misses: [], foundWith: null, claimed: false, unpeeled: [] });
+  });
+
+  it('remembers every find until it is peeled or its 48 hours are up', async () => {
+    const tokyo = { lat: 35.6895, lon: 139.6917 };
+    await plant(DAY);
+    await plant('2026-12-25', { place: 'Tokyo', country: 'Japan', ...tokyo });
+    const visitor = new Visitor();
+    const waiting = async (who = visitor) => (await json<MyDailyResponse>(await who.get('/api/daily/me'))).unpeeled.map(({ sticker }) => sticker.place);
+    const first = await digTo(visitor, MADRID);
+    at('10:00:00', '2026-12-25');
+    await digTo(visitor, tokyo);
+    expect(await waiting()).toEqual(['Tokyo', 'Madrid']);
+
+    // Nobody else hears of them.
+    const other = new Visitor();
+    await digTo(other, MID_INDIAN);
+    expect(await waiting(other)).toEqual([]);
+
+    // Reported for exactly as long as it can be claimed.
+    at('23:59:59', '2026-12-26');
+    expect(await waiting()).toEqual(['Tokyo', 'Madrid']);
+    at('00:00:00', '2026-12-27');
+    expect(await waiting()).toEqual(['Tokyo']);
+    expect((await visitor.post('/api/daily/claim', { digId: first.dig.digId })).status).toBe(409);
+    const [{ digId }] = (await json<MyDailyResponse>(await visitor.get('/api/daily/me'))).unpeeled;
+    expect((await visitor.post('/api/daily/claim', { digId })).status).toBe(200);
+    expect(await waiting()).toEqual([]);
   });
 });
 

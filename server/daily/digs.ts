@@ -18,6 +18,9 @@ const MAX_DIG_MS = 30 * 60_000;
 /** A sticker that was found can still be peeled for this long after its day. */
 const GRACE_DAYS = 2;
 
+/** The days whose stickers can still be taken, today first. */
+export const daysToPeel = (ctx: Ctx): Day[] => Array.from({ length: 1 + GRACE_DAYS }, (_, i) => addDays(dayOf(ctx.now()), -i));
+
 /** Whether a sticker found on a day can still be taken. */
 export const canStillPeel = (day: Day, ctx: Ctx): boolean =>
   ctx.now().getTime() < Date.parse(`${addDays(day, 1 + GRACE_DAYS)}T00:00:00Z`);
@@ -34,8 +37,30 @@ export interface DigRow {
   swim_answer: string | null;
 }
 
-/** Records the start of a dig. Where it comes out is worked out here, never taken from the browser. */
-export async function startDig(playerId: number, origin: LatLon, ctx: Ctx): Promise<DigResponse> {
+/** The dig this player already started with a request, if the answer to it never arrived. */
+async function repeatedDig(playerId: number, requestId: string, ctx: Ctx): Promise<DigResponse | null> {
+  const dig = await ctx.env.GAME.prepare('SELECT dig_id, day, lat, lon FROM digs WHERE player_id = ?1 AND request_id = ?2')
+    .bind(playerId, requestId)
+    .first<Pick<DigRow, 'dig_id' | 'day' | 'lat' | 'lon'>>();
+  return dig && { digId: dig.dig_id, day: dig.day, destination: { lat: dig.lat, lon: dig.lon } };
+}
+
+/** An id a browser may put on a request: long enough that two digs of one player never share it. */
+export function readRequestId(value: unknown): string | null {
+  if (value === undefined) return null;
+  if (typeof value !== 'string' || !/^[\w-]{16,64}$/.test(value)) throw new HttpError(400, 'bad_request');
+  return value;
+}
+
+/**
+ * Records the start of a dig. Where it comes out is worked out here, never
+ * taken from the browser. The same request from the same player is the same
+ * dig, however often it is sent.
+ */
+export async function startDig(playerId: number, origin: LatLon, requestId: string | null, ctx: Ctx): Promise<DigResponse> {
+  const before = requestId && (await repeatedDig(playerId, requestId, ctx));
+  if (before) return before;
+
   const who = String(playerId);
   if (!(await limits.take('digs', who, config.digsPer10Min, 600, ctx))) {
     throw new HttpError(429, 'rate_limited', { retryAfter: 600 });
@@ -48,18 +73,20 @@ export async function startDig(playerId: number, origin: LatLon, ctx: Ctx): Prom
   const destination = readPoint(far.lat, far.lon); // Rounded, so no stray decimals.
   const digId = randomId(16);
   const day = dayOf(ctx.now());
-  await ctx.env.GAME.batch([
-    ctx.env.GAME.prepare('INSERT INTO digs (dig_id, player_id, day, started_at, lat, lon) VALUES (?1, ?2, ?3, ?4, ?5, ?6)').bind(
-      digId,
-      playerId,
-      day,
-      ctx.now().getTime(),
-      destination.lat,
-      destination.lon,
-    ),
-    ctx.env.GAME.prepare('UPDATE players SET digs = digs + 1, seen_day = ?2 WHERE player_id = ?1').bind(playerId, day),
+  const [added] = await ctx.env.GAME.batch([
+    ctx.env.GAME.prepare(
+      `INSERT INTO digs (dig_id, player_id, day, started_at, lat, lon, request_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+       ON CONFLICT (player_id, request_id) WHERE request_id IS NOT NULL DO NOTHING RETURNING dig_id`,
+    ).bind(digId, playerId, day, ctx.now().getTime(), destination.lat, destination.lon, requestId),
+    // Counted only if this very request added the row.
+    ctx.env.GAME.prepare(
+      `UPDATE players SET digs = digs + 1, seen_day = ?2
+        WHERE player_id = ?1 AND EXISTS (SELECT 1 FROM digs WHERE dig_id = ?3)`,
+    ).bind(playerId, day, digId),
   ]);
-  return { digId, day, destination };
+  // Two copies of the request arrived together, and the other one was first.
+  const first = added.results.length === 0 && requestId ? await repeatedDig(playerId, requestId, ctx) : null;
+  return first ?? { digId, day, destination };
 }
 
 /** One of the player's own digs. Somebody else's looks the same as one that never was. */

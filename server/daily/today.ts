@@ -9,7 +9,7 @@ import type {
 import { addDays, dayOf, HttpError } from '../http.js';
 import type { Ctx } from '../modules.js';
 import { players } from '../players.js';
-import { canStillPeel, ownDig } from './digs.js';
+import { canStillPeel, daysToPeel, ownDig } from './digs.js';
 import { readyPick } from './picks.js';
 import { fillForDevelopment } from './reserve.js';
 
@@ -51,12 +51,34 @@ const progressOf = (playerId: number, day: string, ctx: Ctx) =>
     .bind(day, playerId)
     .first<Progress>();
 
-/** The player's own day so far. */
+/**
+ * Every sticker this player found and can still peel, newest first, so that
+ * none is lost with the browser that found it. Each comes from its dig's stored
+ * answer: it is the sticker they were shown.
+ */
+async function unpeeled(playerId: number, ctx: Ctx): Promise<MyDailyResponse['unpeeled']> {
+  const days = daysToPeel(ctx);
+  const { results } = await ctx.env.GAME.prepare(
+    `SELECT digs.dig_id AS digId, digs.result FROM daily_players
+       JOIN digs ON digs.dig_id = daily_players.found_dig AND digs.player_id = daily_players.player_id
+      WHERE daily_players.player_id = ?1 AND daily_players.claimed_at IS NULL AND daily_players.day IN (${days.map((_, i) => `?${i + 2}`).join(', ')})
+      ORDER BY daily_players.day DESC`,
+  )
+    .bind(playerId, ...days)
+    .all<{ digId: string; result: string }>();
+  return results.flatMap(({ digId, result }) => {
+    const daily = JSON.parse(result) as DailyResult;
+    return daily.status === 'found' ? [{ digId, sticker: daily.sticker }] : [];
+  });
+}
+
+/** The player's own day so far, and what they have still to peel. */
 export async function myDaily(playerId: number, ctx: Ctx): Promise<MyDailyResponse> {
   const day = dayOf(ctx.now());
-  const [pick, progress, digs] = await Promise.all([
+  const [pick, progress, waiting, digs] = await Promise.all([
     readyPick(day, ctx),
     progressOf(playerId, day, ctx),
+    unpeeled(playerId, ctx),
     ctx.env.GAME.prepare(
       `SELECT lat, lon, result FROM digs
         WHERE player_id = ?1 AND day = ?2 AND result LIKE '{"status":"missed"%'
@@ -74,6 +96,7 @@ export async function myDaily(playerId: number, ctx: Ctx): Promise<MyDailyRespon
     })),
     foundWith: progress?.found_dig ?? null,
     claimed: Boolean(progress?.claimed_at),
+    unpeeled: waiting,
   };
 }
 
