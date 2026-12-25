@@ -1,1 +1,486 @@
 /* Owner: sticker. Built on the tokens in tokens.css. */
+
+/* ---------- The tag on the globe ---------- */
+
+.today__left {
+  margin-left: 0.2rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-soft);
+}
+
+.today[aria-expanded='true'] {
+  background: #fff;
+}
+
+/* ---------- The field telegram ---------- */
+
+/* A printed form on buff paper, held to the page by a drawing pin. */
+.telegram {
+  position: absolute;
+  top: 4.6rem;
+  left: 1.2rem;
+  z-index: 3;
+  width: min(25rem, calc(100% - 2.4rem));
+  max-height: calc(100% - 5.8rem);
+  padding: 1.15rem 1.35rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 0.95rem;
+  line-height: 1.42;
+  background: #fbf0cf;
+  border: 1px solid #cdb98a;
+  box-shadow:
+    inset 0 0 0 4px #fbf0cf,
+    inset 0 0 0 5px #cdb98a,
+    var(--shadow-cutout);
+  animation: telegram-in 0.28s ease-out both;
+}
+
+.telegram:focus {
+  outline: none;
+}
+
+.telegram:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@keyframes telegram-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.8rem) rotate(-1.2deg);
+  }
+}
+
+.telegram__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 3px double var(--ink);
+}
+
+.telegram__title {
+  font-size: 1.32rem;
+  line-height: 1.1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.telegram__to {
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Struck across the corner in red ink. */
+.telegram__postmark {
+  flex: none;
+  width: 6.6rem;
+  margin: -0.3rem -0.5rem -0.5rem 0;
+  color: var(--red);
+  opacity: 0.82;
+  transform: rotate(-7deg);
+}
+
+.telegram__postmark text {
+  font-family: var(--serif);
+}
+
+.telegram__lede {
+  margin-top: 0.75rem;
+}
+
+.telegram__time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.7rem;
+  margin-top: 0.65rem;
+  padding: 0.35rem 0.7rem 0.4rem;
+  background: var(--card);
+  border-left: 4px solid var(--red);
+}
+
+.telegram__time strong {
+  font-size: 1.22rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.telegram__time span {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.telegram__part {
+  margin-top: 0.95rem;
+}
+
+.telegram__heading {
+  padding-bottom: 0.2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #b7a271;
+}
+
+.telegram__heading small {
+  margin-left: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-soft);
+}
+
+.telegram__headline {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.telegram__found {
+  margin-top: 0.8rem;
+}
+
+.telegram__trouble {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #a3231a;
+}
+
+.telegram__yesterday {
+  margin-top: 0.95rem;
+  padding-top: 0.55rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  border-top: 1px solid #b7a271;
+}
+
+.telegram__close {
+  display: block;
+  margin: 0.9rem 0 0 auto;
+}
+
+/* ---------- Hints ---------- */
+
+.hints {
+  padding: 0;
+  list-style: none;
+}
+
+.hints__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dotted #b7a271;
+}
+
+.hints__item:last-child {
+  border-bottom: 0;
+}
+
+/* Numbered callouts, as in the dig's cross-section. */
+.hints__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--card);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 50%;
+}
+
+.is-open .hints__number {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.hints__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.hints__title {
+  font-weight: 700;
+}
+
+.hints__text {
+  margin-top: 0.05rem;
+  font-style: italic;
+  overflow-wrap: break-word;
+}
+
+.hints__sealed {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.hints__open {
+  flex: none;
+}
+
+.hints__ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin-top: 0.15rem;
+}
+
+.hints__ask p {
+  flex-basis: 100%;
+  font-style: italic;
+}
+
+/* ---------- Today's misses ---------- */
+
+.misses {
+  padding: 0;
+  list-style: none;
+}
+
+/* Place, dotted leader, distance: like a table of contents. */
+.misses li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.misses li span {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.misses li span::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px dotted #8c7a4e;
+}
+
+.misses__more {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ---------- On the arrival page ---------- */
+
+/* A printed caption slip under the place's name. */
+.daily-caption {
+  width: fit-content;
+  max-width: min(27rem, 100%);
+  margin-top: 1rem;
+  padding: 0.3rem 0.85rem 0.35rem;
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--card);
+  border-left: 5px solid var(--sun);
+  box-shadow: 0 8px 14px -8px rgb(0 0 0 / 0.6);
+  animation: caption-in 0.45s ease-out 0.5s both;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateX(-0.8rem);
+  }
+}
+
+.daily-caption--ashore {
+  border-left-color: var(--blue);
+}
+
+.daily-caption--claimed {
+  border-left-color: var(--green);
+}
+
+.daily-caption__trend {
+  font-style: normal;
+}
+
+.daily-caption__trend--warmer {
+  color: #b3271e;
+}
+
+.daily-caption__trend--colder {
+  color: #1a51a3;
+}
+
+/* The way ashore, when a sticker is waiting there. */
+.btn--beckon {
+  animation: beckon 1.8s ease-in-out 1.2s infinite;
+}
+
+@keyframes beckon {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  80% {
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+  90% {
+    transform: translateY(0) rotate(1.5deg);
+  }
+}
+
+/* ---------- The day's sticker ---------- */
+
+.daily-sticker__label {
+  font-family: var(--hand);
+  line-height: 1.15;
+}
+
+.daily-sticker__label span {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.daily-sticker__label small {
+  display: block;
+  font-size: 1rem;
+}
+
+.daily-sticker__name {
+  padding: 0.6rem 1rem;
+  font-size: 1.3rem;
+  color: #fff;
+  background: var(--red);
+  border: 4px solid #fff;
+  border-radius: 0.8rem;
+}
+
+/* Loose on the page, in the space the topic objects leave free. */
+.daily-sticker--page {
+  position: absolute;
+  top: 41%;
+  left: 63.5%;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  width: 15vw;
+  min-width: 11rem;
+  color: var(--ink);
+  animation: sticker-lands 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) 0.7s both;
+}
+
+@keyframes sticker-lands {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(14deg);
+  }
+}
+
+.daily-sticker--page .sticker {
+  width: 100%;
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.5));
+}
+
+.daily-sticker--page .daily-sticker__label {
+  margin-top: -0.2rem;
+  padding: 0.15rem 0.9rem 0.35rem;
+  text-align: center;
+  white-space: nowrap;
+  background: var(--card);
+  box-shadow: 0 6px 10px -4px rgb(0 0 0 / 0.55);
+  transform: rotate(2deg);
+}
+
+.daily-sticker--page .daily-sticker__word {
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.4rem 0.9rem;
+  font-style: italic;
+  line-height: 1.35;
+  background: var(--card);
+  border-left: 5px solid var(--green);
+  box-shadow: 0 8px 14px -8px rgb(0 0 0 / 0.6);
+}
+
+.daily-sticker--note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-top: 0.6rem;
+}
+
+.daily-sticker--note .sticker {
+  width: 9rem;
+}
+
+.daily-sticker--note .daily-sticker__word {
+  flex-basis: 100%;
+  font-style: italic;
+}
+
+/* Held by one corner while the passport office is asked. */
+.sticker--lifting,
+.sticker--lifting:hover {
+  cursor: progress;
+  animation: none;
+  transform: perspective(500px) rotate(-6deg) rotateX(-22deg) rotateY(18deg) scale(1.08);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 820px) {
+  .today {
+    top: 0.8rem;
+    left: 0.8rem;
+    font-size: 1.05rem;
+  }
+
+  /* The globe is too short to hold the note, so it lies over the whole page. */
+  .telegram {
+    position: fixed;
+    inset: auto 0.6rem 0.6rem;
+    z-index: 12;
+    width: auto;
+    max-height: min(82dvh, 44rem);
+  }
+
+  .daily-caption {
+    margin-top: 0.8rem;
+  }
+
+  .daily-sticker--page {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 13rem;
+    margin: 1.6rem auto 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .telegram,
+  .daily-caption,
+  .daily-sticker--page,
+  .btn--beckon {
+    animation: none;
+  }
+}

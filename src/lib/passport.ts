@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import type { PassportSticker as ServerSticker } from '../../shared/contracts';
 
 /**
  * The passport: the stickers the explorer has peeled off, and where each one
@@ -76,6 +77,11 @@ export function collectSticker(found: Pick<PassportSticker, 'id' | 'image' | 'pl
   // Later stickers land a little lower, so they do not hide each other.
   const y = clamp(0.5 + stickers.length * 0.06, STICKER_BOUNDS.minY, STICKER_BOUNDS.maxY);
   write([...stickers, { ...found, x: 0.75, y, tilt: -6 }]);
+}
+
+/** Keeps a sticker the server has just handed over. One already held is left where it is. */
+export function keepSticker(sticker: ServerSticker): void {
+  if (!stickers.some((held) => held.id === sticker.id)) write([...stickers, sticker]);
 }
 
 /** Sticks a sticker down somewhere else on the two pages. */

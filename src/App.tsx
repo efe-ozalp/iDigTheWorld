@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Dig, LatLon } from '../shared/types';
+import DailyNote from './components/DailyNote';
 import DigPanel, { type Side } from './components/DigPanel';
 import ErrorBoundary from './components/ErrorBoundary';
 import Passport from './components/Passport';
@@ -7,11 +8,11 @@ import PassportBook from './components/PassportBook';
 import GlobeView, { APPROACH_MS, type GlobeViewHandle } from './components/GlobeView';
 import SurfaceView from './components/SurfaceView';
 import DigScene from './components/dig/DigScene';
-import { isDailyDig, todaysDig } from './data/dailyDigs';
 import { MOCK_DIGS } from './data/mock';
 import { preloadTopicObjects } from './data/topicObjects';
 import { findCard } from './lib/cards';
 import { nearestCoasts } from './lib/coast';
+import { reportDig, type DigReport, type Finding } from './lib/daily';
 import { loadDestination, type DestinationState } from './lib/destination';
 import { antipode, formatCoords } from './lib/geo';
 import { usePassport } from './lib/passport';
@@ -43,6 +44,9 @@ function sampleOrigin(dig: Dig): PlaceLookup {
 /** How long the soil or spray flies before the dig begins. A little under burst-fly in app.css. */
 const LEAVE_MS = 750;
 
+/** How long the swim waits for the server to name the coast before the app works it out by itself. */
+const SWIM_LIMIT_MS = 4000;
+
 /** Never hold the zoomed-in globe longer than this waiting for a slow lookup. */
 const APPROACH_LIMIT_MS = 8000;
 
@@ -64,12 +68,15 @@ export default function App() {
   const [leaving, setLeaving] = useState(false);
   const leaveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
+  // The same dig as the server follows it, for the stamp and today's sticker. Nothing on screen waits for it.
+  const report = useRef<DigReport | null>(null);
+  const [finding, setFinding] = useState<Finding | null>(null);
+
   const globeRef = useRef<GlobeViewHandle>(null);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const compact = useMediaQuery('(max-width: 820px)');
 
-  // Today's Dig, and the passport its sticker goes into. The passport opens from the globe view only.
-  const today = useMemo(() => todaysDig(), []);
+  // The passport opens from the globe view only.
   const stickers = usePassport();
   const [passportOpen, setPassportOpen] = useState(false);
   const closePassport = useCallback(() => setPassportOpen(false), []);
@@ -125,13 +132,6 @@ export default function App() {
     (dig: Dig) => select({ origin: { lat: dig.origin.lat, lon: dig.origin.lon }, dig }),
     [select],
   );
-  /** Sets the explorer down on the day's place, from its prepared dig when there is one. */
-  const pickToday = useCallback(() => {
-    const prepared = MOCK_DIGS.find((dig) => isDailyDig(today, dig.origin));
-    if (prepared) pickSample(prepared);
-    else dropPin(today.point);
-  }, [today, pickSample, dropPin]);
-
   const approaching = selection !== null && originView === 'approach' && !(zoomDone && (originKnown || waitedEnough));
   const onOriginPage = selection !== null && !digging && originView !== 'review' && !approaching;
   const reviewing = selection !== null && !digging && originView === 'review';
@@ -150,6 +150,8 @@ export default function App() {
     setReachedSurface(false);
     setSwam(null);
     setDestination({ status: 'loading' });
+    setFinding(null);
+    report.current = reportDig(selection.origin);
     // From the spot's own page, break ground first: soil or spray flies up for a moment.
     if (onOriginPage && !reducedMotion) {
       setLeaving(true);
@@ -174,30 +176,52 @@ export default function App() {
     setDigging(false);
     setReachedSurface(false);
     setSwimming(false);
+    setFinding(null);
     setDestination({ status: 'idle' });
   }, []);
 
-  /** From an ocean arrival, finds the nearest coast that has a name and opens its page. */
+  /**
+   * From an ocean arrival, on to the nearest coast that has a name. The server
+   * works out which one, because a sticker may have washed ashore there. If it
+   * does not answer soon, the app finds the coast by itself.
+   */
   const swimToCoast = useCallback(async () => {
     if (!exit || swimming) return;
     const run = digRun.current;
     setSwimming(true);
-    const coasts = await nearestCoasts(exit);
+
+    const served = report.current?.swim() ?? Promise.resolve(null);
+    const known = await Promise.race([served, new Promise<null>((resolve) => setTimeout(() => resolve(null), SWIM_LIMIT_MS))]);
+
     let landed: { to: LatLon; km: number; found: PlaceLookup | null } | null = null;
-    for (const coast of coasts) {
-      const found = await lookupPlace(coast.point);
-      // Keep the nearest stretch as a fallback, but prefer the first that turns out to be named land.
-      landed ??= { to: coast.point, km: coast.km, found };
-      if (found && !found.place.isOcean) {
-        landed = { to: coast.point, km: coast.km, found };
-        break;
+    if (known) {
+      const { place, facts, distanceKm } = known;
+      const to = { lat: place.lat, lon: place.lon };
+      const found = await lookupPlace(to);
+      const plain = { place, facts, grounding: [place.summary, ...facts].join(' ') };
+      landed = { to, km: distanceKm, found: found && !found.place.isOcean ? found : plain };
+    } else {
+      for (const coast of await nearestCoasts(exit)) {
+        const found = await lookupPlace(coast.point);
+        // Keep the nearest stretch as a fallback, but prefer the first that turns out to be named land.
+        landed ??= { to: coast.point, km: coast.km, found };
+        if (found && !found.place.isOcean) {
+          landed = { to: coast.point, km: coast.km, found };
+          break;
+        }
       }
     }
     if (digRun.current !== run) return;
     setSwimming(false);
-    if (landed) {
-      setSwam({ to: landed.to, km: landed.km });
-      setDestination({ status: 'ready', found: landed.found });
+    if (!landed) return;
+    setSwam({ to: landed.to, km: landed.km });
+    setDestination({ status: 'ready', found: landed.found });
+    // Word of the sticker comes ashore with the explorer, or after, if the server was slow.
+    setFinding(known && { digId: known.digId, daily: known.daily });
+    if (!known) {
+      void served.then((late) => {
+        if (late && digRun.current === run) setFinding({ digId: late.digId, daily: late.daily });
+      });
     }
   }, [exit, swimming]);
 
@@ -217,7 +241,13 @@ export default function App() {
     setViewing('origin');
   }, [endDig]);
 
-  const markSurfaceReached = useCallback(() => setReachedSurface(true), []);
+  const markSurfaceReached = useCallback(() => {
+    setReachedSurface(true);
+    const run = digRun.current;
+    void report.current?.surface().then((up) => {
+      if (up && digRun.current === run) setFinding({ digId: up.digId, daily: up.daily });
+    });
+  }, []);
 
   // Ways to start the dig: the down-arrow key or a press-and-drag flick (also
   // the touch gesture) wherever a spot is ready, and on the spot's own page a
@@ -263,10 +293,7 @@ export default function App() {
                   : 'Click anywhere on the globe to set down your explorer'}
             </p>
           </ErrorBoundary>
-          <button type="button" className="today" onClick={pickToday} disabled={approaching}>
-            <span className="today__label">Today’s Dig:</span> <strong>{today.name}</strong>
-            {stickers.some((sticker) => sticker.id === today.id) && <span className="today__found">sticker found</span>}
-          </button>
+          <DailyNote disabled={approaching || covered} />
         </div>
 
         <DigPanel
@@ -335,6 +362,7 @@ export default function App() {
             onSwim={swam ? undefined : swimToCoast}
             swimming={swimming}
             swamKm={swam?.km}
+            finding={finding}
             place={destination.status === 'ready' ? (destination.found?.place ?? null) : null}
             facts={destination.status === 'ready' ? (destination.found?.facts ?? []) : []}
             grounding={destination.status === 'ready' ? (destination.found?.grounding ?? '') : ''}

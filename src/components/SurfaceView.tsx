@@ -8,9 +8,12 @@ import { formatCoords } from '../lib/geo';
 import { useLocalClock } from '../lib/useLocalClock';
 import Burst from './Burst';
 import FieldNotes from './FieldNotes';
+import DailyCaption from './DailyCaption';
+import DailySticker from './DailySticker';
 import TopicCards from './TopicCards';
-import { isDailyDig, todaysDig } from '../data/dailyDigs';
+import { keepsakeAt } from '../data/dailyDigs';
 import TopicObject from './TopicObject';
+import type { Finding } from '../lib/daily';
 
 interface Props {
   /**
@@ -41,6 +44,8 @@ interface Props {
   swimming?: boolean;
   /** Set once the swim is done: how far it was. */
   swamKm?: number;
+  /** Arrival: what the server said about today's sticker, once it has said it. */
+  finding?: Finding | null;
   /** True for the moment after the dig is triggered, while soil or spray flies up. */
   leaving?: boolean;
 }
@@ -66,6 +71,7 @@ export default function SurfaceView({
   onSwim,
   swimming = false,
   swamKm,
+  finding = null,
   leaving = false,
 }: Props) {
   const isOrigin = variant === 'origin';
@@ -96,8 +102,6 @@ export default function SurfaceView({
       : TOPICS;
 
   const [openTopic, setOpenTopic] = useState<Topic | null>(null);
-  // Today's Dig hides a sticker at the bottom of one topic here, if this is the day's place.
-  const daily = todaysDig();
   useEffect(() => {
     if (!openTopic) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -139,7 +143,12 @@ export default function SurfaceView({
 
       <div className="surface__actions">
         {onSwim && place?.isOcean && (
-          <button type="button" className="btn btn--primary" onClick={onSwim} disabled={swimming}>
+          <button
+            type="button"
+            className={finding?.daily.status === 'ashore' ? 'btn btn--primary btn--beckon' : 'btn btn--primary'}
+            onClick={onSwim}
+            disabled={swimming}
+          >
             {swimming ? 'Swimming…' : 'Swim to nearest coast'}
           </button>
         )}
@@ -167,6 +176,7 @@ export default function SurfaceView({
           {title}
         </h2>
         {place && <p className="surface__where">{place.isOcean ? 'Open ocean' : place.country}</p>}
+        {finding && <DailyCaption daily={finding.daily} swimming={swimming} />}
       </div>
 
       <FieldNotes sections={notes} compact={compact} />
@@ -185,6 +195,8 @@ export default function SurfaceView({
           ))}
         </div>
       )}
+
+      {finding?.daily.status === 'found' && <DailySticker digId={finding.digId} sticker={finding.daily.sticker} where="page" />}
 
       {place && photo && (
         <p className="surface__credit">
@@ -212,7 +224,7 @@ export default function SurfaceView({
           grounding={grounding}
           prepared={cards}
           position={compact ? undefined : TOPIC_OBJECTS[openTopic].cardPosition}
-          sticker={openTopic === daily.topic && isDailyDig(daily, exit) ? daily : undefined}
+          sticker={keepsakeAt(exit, openTopic)}
           onClose={() => setOpenTopic(null)}
         />
       )}
