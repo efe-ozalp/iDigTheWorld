@@ -8,18 +8,18 @@ The running record: status, decisions, open questions. Newest entries at the top
 |---|---|
 | 0. Audit and plan | Done, approved 2026-12-24 |
 | 1. Swarm | **In progress** |
-| 2. Integration | Not started |
+| 2. Integration | **In progress**, one pull request at a time |
 | 3. Cutover | Not started |
 
 | Agent | Branch | State | PR |
 |---|---|---|---|
 | Lead: contracts in code, first migrations, stubs | `swarm/foundation` | Done | [#3](https://github.com/efe-ozalp/iDigTheWorld/pull/3) |
-| 1 Platform | `swarm/platform` | In progress | |
-| 2 Passport | `swarm/passport` | In progress | |
-| 3 Sticker | `swarm/sticker` | In progress | |
-| 4 AI | `swarm/ai` | In progress | |
-| 5 Data | `swarm/data` | In progress | |
-| 6 Review | `swarm/qa` | Starts when PRs open | |
+| 1 Platform | `swarm/platform` | Merged | [#5](https://github.com/efe-ozalp/iDigTheWorld/pull/5) |
+| 2 Passport | `swarm/passport` | Reviewed, fixes under way | [#6](https://github.com/efe-ozalp/iDigTheWorld/pull/6) |
+| 3 Sticker | `swarm/sticker` | Reviewed, fixes under way | [#7](https://github.com/efe-ozalp/iDigTheWorld/pull/7) |
+| 4 AI | `swarm/ai` | Reviewed, fixes under way | [#8](https://github.com/efe-ozalp/iDigTheWorld/pull/8) |
+| 5 Data | `swarm/data` | Core in review, extras still being built | [#9](https://github.com/efe-ozalp/iDigTheWorld/pull/9) |
+| 6 Review | `swarm/qa` | Reviews posted on #5 to #8 | |
 
 ## The owner's decisions, 2026-12-24
 
@@ -54,6 +54,11 @@ These stay in place for now. Before the public launch, each needs an origin and 
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-25 | One "unkind" report takes a card down at once, for the first 20 such cards a day worldwide. After that it needs three players | Review showed one person could take 60 cards down in one go |
+| 2026-12-25 | Only wrong passport keys count as tries, 100 an hour per network | A whole class moves its passports from one address. Six words are far beyond guessing at that rate |
+| 2026-12-25 | The flood limit is 2,000 requests in 10 seconds per network | One school can share one address |
+| 2026-12-25 | A third daily job, just after 00:00 UTC, fills today if it is empty | The 23:00 rescue had one try, and a day without a sticker is the worst thing that can happen |
+| 2026-12-25 | "Delete everything" also erases the hackathon passport kept in that browser | It should mean what it says |
 | 2026-12-24 | The browser sends a place ID and a topic path, never source text | A card stored for good and shown to everyone can't rest on text a browser supplied |
 | 2026-12-24 | The sticker is picked 12 hours early, with a 7-day reserve | A failed job never leaves a day without a sticker |
 | 2026-12-24 | Foundation PR before the swarm starts | Agents build against real types and stubs, not a document |
@@ -73,7 +78,16 @@ These stay in place for now. Before the public launch, each needs an origin and 
 | Offline place names | 10 of 10 test towns correct, 4 of 4 empty regions need the region fallback |
 | Finding the sticker from distances alone | Median 5 digs in simulation, which is fine without a ranking |
 
+## To settle before launch
+
+- **Owner:** which countries, if any, can't hold a sticker, for example places at war. The list in `config/sticker.ts` is empty.
+- **Owner:** replacement pictures, listed above.
+- **Owner:** the domain. Passports belong to the web address they were made on.
+- **Owner:** whether production gets its own Cloudflare account. A Cloudflare token can't be limited to one database, so with one account only settings keep staging away from players' data.
+- **Lead:** load a small globe picture first and the sharp one after it, as ARCHITECTURE.md section 10 asks. On a slow phone the globe waits 10 seconds for its picture.
+
 ## Open questions
 
 - How does Wikimedia count requests that leave from Cloudflare's shared addresses? Tested in migration stage 2.
-- What does a card really cost, and how good is it? Answered by the evaluation set.
+- What does a card really cost, and how good is it? Answered by one live run of the evaluation set, about $1.20. Waiting for the owner's yes and a key.
+- Is Haiku 5.5 good enough to check cards as well as write them? The same run answers it.
