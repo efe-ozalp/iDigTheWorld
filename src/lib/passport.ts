@@ -93,6 +93,7 @@ function read(): PassportCopy {
   const foundAt = new Date().toISOString();
   const old = list(parse(OLD_KEY))
     .filter(isPlaced)
+    .filter((sticker) => isCollectible(sticker.id))
     .map(({ id, image, place, x, y, tilt }): PassportSticker => ({ id, image, place, x, y, tilt, kind: 'collectible', foundAt }));
   return { ...EMPTY, stickers: old, unsent: old.map((sticker) => sticker.id) };
 }
@@ -151,8 +152,8 @@ function adopt(answer: PassportResponse): void {
   if (resend.length > 0) void sync();
 }
 
-/** Whether the server gave a proper answer, even if it was no. Otherwise it is worth trying again later. */
-const answered = (answer: ApiResult<unknown>): boolean =>
+/** Whether the server gave a proper answer, even if it was no. Otherwise nobody knows what it did, and it is worth trying again later. */
+export const answered = (answer: ApiResult<unknown>): boolean =>
   answer.ok || (answer.status >= 400 && answer.status < 500 && answer.status !== 429);
 
 /** Sends what was done here. False if the server could not be reached. */
@@ -163,13 +164,9 @@ async function send(): Promise<boolean> {
     const before = added;
     const answer = await api.post<PassportResponse>('/api/passport/import', body);
     if (!answer.ok) return answered(answer);
+    // A sticker the server doesn't know yet, as after it was set back to an older version, stays here and is sent again another time.
     const taken = new Set(answer.data.stickers.map((sticker) => sticker.id));
-    const sent = new Set(sending.map((sticker) => sticker.id));
-    set({
-      unsent: state.unsent.filter((id) => !sent.has(id)),
-      // An id the server has never heard of was not one of our stickers.
-      stickers: state.stickers.filter((sticker) => !sent.has(sticker.id) || taken.has(sticker.id)),
-    });
+    set({ unsent: state.unsent.filter((id) => !taken.has(id)) });
     // A sticker added since then is not in this answer. Ask again rather than take it for missing.
     if (added === before) adopt(answer.data);
     else wanted.fetch = true;

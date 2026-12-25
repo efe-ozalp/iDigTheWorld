@@ -8,6 +8,8 @@ class FakeServer {
   calls: string[] = [];
   /** Runs once, after the server has answered but before the browser hears of it. */
   onTheWay: (() => void) | null = null;
+  /** The permanent stickers it knows. Fewer after it has been set back to an older version. */
+  known = ['madison'];
 
   create(stickers: PassportSticker[] = [], stamps: Stamp[] = []) {
     const player = { since: '2026-12-24', hasKey: false, digs: stamps.length };
@@ -43,7 +45,7 @@ class FakeServer {
       }
       case 'POST /api/passport/import': {
         const now = this.passport ?? this.create();
-        const fresh = body.stickers.filter((s: { id: string }) => s.id === 'madison' && !now.stickers.some((h) => h.id === s.id));
+        const fresh = body.stickers.filter((s: { id: string }) => this.known.includes(s.id) && !now.stickers.some((h) => h.id === s.id));
         this.passport = { ...now, stickers: [...now.stickers, ...fresh.map((s: PassportSticker) => ({ ...MADISON, ...s }))] };
         return [200, this.passport];
       }
@@ -176,6 +178,22 @@ describe('the passport in the browser', () => {
     await app.refreshPassport();
     expect(server.passport!.stickers).toHaveLength(1);
     expect(app.copy()).toMatchObject({ lost: false, unsent: [] });
+  });
+
+  it('keeps a sticker the server does not know yet, and sends it again later', async () => {
+    server.known = [];
+    const app = await open();
+    app.collectSticker(MADISON);
+    await app.refreshPassport();
+    await app.refreshPassport();
+    expect(app.copy()).toMatchObject({ lost: false, stickers: [{ id: 'madison' }], unsent: ['madison'] });
+    expect(server.passport!.stickers).toHaveLength(0);
+
+    server.known = ['madison'];
+    const later = await open();
+    await later.refreshPassport();
+    expect(server.passport!.stickers).toHaveLength(1);
+    expect(later.copy()).toMatchObject({ lost: false, stickers: [{ id: 'madison' }], unsent: [] });
   });
 
   it('forgets everything once deleted, and does not bring the old passport back', async () => {
