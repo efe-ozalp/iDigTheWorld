@@ -29,7 +29,7 @@ export default function DailySticker({ digId, sticker, where }: Props) {
           <small>{t('daily.peelHint')}</small>
         </p>
       </PeelSticker>
-      <p className={state === 'there' ? 'visually-hidden' : 'daily-sticker__word'} role="status">
+      <p className={state === 'there' ? 'visually-hidden' : `daily-sticker__word daily-sticker__word--${state}`} role="status">
         {state === 'peeled' ? t('daily.peeled') : state === 'stuck' ? t('daily.stuck') : ''}
       </p>
     </div>

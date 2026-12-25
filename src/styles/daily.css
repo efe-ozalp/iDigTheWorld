@@ -384,6 +384,8 @@
   left: 63.5%;
   z-index: 3;
   display: grid;
+  /* One fixed column: a long message under the sticker must not stretch the sticker. */
+  grid-template-columns: 100%;
   justify-items: center;
   width: 15vw;
   min-width: 11rem;
@@ -422,6 +424,10 @@
   background: var(--card);
   border-left: 5px solid var(--green);
   box-shadow: 0 8px 14px -8px rgb(0 0 0 / 0.6);
+}
+
+.daily-sticker--page .daily-sticker__word--stuck {
+  border-left-color: var(--ochre);
 }
 
 .daily-sticker--note {
