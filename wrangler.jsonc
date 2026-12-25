@@ -70,9 +70,10 @@
       },
       // A deploy stops with an error while any of these has not been set.
       "secrets": { "required": ["ANTHROPIC_API_KEY", "COOKIE_SECRET", "NETWORK_SALT", "ADMIN_TOKEN", "CONTACT"] },
+      // The preview ids are here only so that the previews' databases can be given their migrations.
       "d1_databases": [
-        { "binding": "CONTENT", "database_name": "idig-content-staging", "database_id": "REPLACE_STAGING_CONTENT_ID", "migrations_dir": "migrations/content" },
-        { "binding": "GAME", "database_name": "idig-game-staging", "database_id": "REPLACE_STAGING_GAME_ID", "migrations_dir": "migrations/game" }
+        { "binding": "CONTENT", "database_name": "idig-content-staging", "database_id": "REPLACE_STAGING_CONTENT_ID", "preview_database_id": "REPLACE_PREVIEW_CONTENT_ID", "migrations_dir": "migrations/content" },
+        { "binding": "GAME", "database_name": "idig-game-staging", "database_id": "REPLACE_STAGING_GAME_ID", "preview_database_id": "REPLACE_PREVIEW_GAME_ID", "migrations_dir": "migrations/game" }
       ],
       "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art-staging" }],
       "durable_objects": { "bindings": [{ "name": "GOVERNOR", "class_name": "Governor" }] },
