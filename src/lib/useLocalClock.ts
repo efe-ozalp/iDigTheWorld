@@ -14,5 +14,5 @@ export function useLocalClock(place: Place | null): string {
     return () => clearInterval(timer);
   }, []);
   if (!place) return '';
-  return (place.timeZone && localTimeIn(place.timeZone, now)) || place.localTime;
+  return (place.timeZone && localTimeIn(place.timeZone, now)) || (place.localTime ?? '');
 }

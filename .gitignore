@@ -2,10 +2,16 @@
 node_modules
 dist
 dist-server
+dist-worker
+.wrangler
+worker/runtime.d.ts
+test-results
+playwright-report
 
 # Secrets: every .env file is ignored except the committed template
 .env
 .env.*
+.dev.vars*
 !.env.example
 
 # Tooling

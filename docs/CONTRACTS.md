@@ -26,7 +26,8 @@ Contents: [1 Rules](#1-rules-for-every-route) · [2 Shared types](#2-shared-type
   | 404 | `not_found` |
   | 409 | `too_soon`, `wrong_state`, `not_offered` |
   | 429 | `rate_limited`, always with a `Retry-After` header |
-  | 502, 503 | `upstream`, `busy`, `unavailable` |
+  | 405 | `bad_request`, for a method the route doesn't have |
+  | 500, 502, 503 | `upstream`, `busy`, `unavailable` |
 
 - **Time.** Timestamps are ISO 8601 in UTC (`2026-12-24T09:30:00.000Z`). A `Day` is a UTC date (`2026-12-24`).
 - **Coordinates** are decimal degrees, checked for range, rounded to 4 decimals on arrival.
@@ -99,20 +100,23 @@ export interface CardSource {
   licence: 'CC BY-SA 4.0';
 }
 
+/** Unchanged. The prepared sample cards in the app use this shape. */
 export interface TopicCard {
-  /** Stable and opaque. Used to report the card. */
   id: string;
-  /** NEW. */
-  placeId: PlaceId;
   placeName: string;
   topicPath: string[];
   title: string;
   hook: string;
   facts: [string, string, string];
   subtopics: string[];
-  /** NEW. At least one. */
+}
+
+/** NEW. A card the server wrote and stored. Its `id` is stable and opaque, and is used to report it. */
+export interface WrittenCard extends TopicCard {
+  placeId: PlaceId;
+  /** At least one. */
   sources: CardSource[];
-  /** NEW. The day it was written, so the card can say "Written by AI from Wikipedia". */
+  /** So the card can say "Written by AI from Wikipedia" and when. */
   writtenOn: Day;
 }
 
@@ -236,7 +240,7 @@ The opening cards already stored for a place, zero to four of them. Never writes
 
 ```ts
 interface CardsResponse {
-  cards: TopicCard[];
+  cards: WrittenCard[];
 }
 ```
 
@@ -255,7 +259,7 @@ interface CardRequest {
 }
 
 type CardResponse =
-  | { card: TopicCard }
+  | { card: WrittenCard }
   | { encyclopedia: EncyclopediaCard; reason: 'budget' | 'unsupported' | 'failed' | 'no_source' };
 ```
 
@@ -572,7 +576,7 @@ CREATE TABLE cards (
   model TEXT NOT NULL,
   status TEXT NOT NULL CHECK (status IN ('writing', 'live', 'rejected', 'retired')),
   lease_until INTEGER,            -- while 'writing': when another request may take over
-  body TEXT,                      -- the TopicCard as JSON
+  body TEXT,                      -- the WrittenCard as JSON
   created_at INTEGER NOT NULL
 ) WITHOUT ROWID;
 CREATE INDEX cards_by_place ON cards (place_id, lang, depth, status);
@@ -646,6 +650,8 @@ CREATE TABLE stamps (
 CREATE TABLE stickers (
   player_id INTEGER NOT NULL REFERENCES players ON DELETE CASCADE,
   sticker_id TEXT NOT NULL,       -- 'madison', or 'daily:2026-12-24'
+  place TEXT NOT NULL,            -- copied here, so nothing but server/daily.ts reads the daily table
+  image TEXT NOT NULL,
   found_at INTEGER NOT NULL,
   x REAL NOT NULL,
   y REAL NOT NULL,
@@ -751,13 +757,15 @@ interface PlayerModule {
   /** The same, creating one if needed. Put setCookie on the response when it is set. */
   ensure(request: Request, ctx: Ctx): Promise<{ playerId: number; setCookie?: string }>;
   addStamp(playerId: number, place: Place, day: Day, ctx: Ctx): Promise<{ stamp: Stamp; isNew: boolean }>;
-  addDailySticker(playerId: number, day: Day, foundAt: Date, ctx: Ctx): Promise<PassportSticker>;
+  addDailySticker(playerId: number, found: { day: Day; place: string; image: string; foundAt: Date }, ctx: Ctx): Promise<PassportSticker>;
 }
 
 /** server/places.ts, owner: data */
 interface PlaceModule {
   at(point: LatLon, ctx: Ctx): Promise<{ place: Place; facts: string[]; thin: boolean }>;
   byId(placeId: PlaceId, ctx: Ctx): Promise<Place | null>;
+  /** Up to 100 at once, for the passport's stamps. Unknown ids are left out. */
+  many(placeIds: PlaceId[], ctx: Ctx): Promise<Map<PlaceId, Place>>;
   nearestCoast(point: LatLon, ctx: Ctx): Promise<{ place: Place; facts: string[]; thin: boolean; distanceKm: number } | null>;
   /** Text to write from, best first, at most about 3,500 tokens. Fetched once, then stored. */
   sources(placeId: PlaceId, topicPath: string[], ctx: Ctx): Promise<SourceText[]>;
@@ -823,6 +831,7 @@ Each new one goes into `.env.example` with a comment, in the PR that adds it. No
 
 | Name | Secret | For |
 |---|---|---|
+| `ENVIRONMENT` | | `development`, `staging` or `production`. Set in `wrangler.jsonc`. Outside development a missing secret is an error |
 | `AI_PROVIDER` | | `anthropic` in production |
 | `ANTHROPIC_API_KEY` | yes | Card and hint writing |
 | `ANTHROPIC_MODEL`, `ANTHROPIC_CHECK_MODEL`, `ANTHROPIC_HINT_MODEL` | | One per job |
@@ -841,19 +850,21 @@ An agent edits only its own files. If it needs a change elsewhere, it says so in
 
 | Agent | Owns |
 |---|---|
-| Lead | `shared/`, `config/` (first version), `migrations/*/0001_*`, `docs/`, `CLAUDE.md`, `src/App.tsx` |
-| Platform | `worker/`, `wrangler.jsonc`, `vite.config.ts`, `.github/`, `server/limits.ts`, `server/upstream.ts`, `api/health.ts`, `src/components/ErrorBoundary.tsx` |
-| Passport | `server/players.ts`, `api/player/`, `api/passport/`, `src/lib/passport.ts`, `src/components/Passport*.tsx` |
-| Sticker | `server/daily.ts`, `server/art/`, `api/digs/`, `api/daily/`, `api/stickers/`, `api/admin/daily/`, `src/data/dailyDigs.ts`, `src/components/StickerFind.tsx`, `src/components/Daily*.tsx` |
-| AI | `ai/`, `ai/prompts/`, `eval/`, `api/card*`, `api/admin/cards/`, `api/admin/reports/`, `src/lib/ai.ts`, `src/lib/cards.ts`, `src/components/TopicCards.tsx` |
-| Data | `server/places.ts`, `server/candidates.ts`, `data/`, `api/place.ts`, `api/coast.ts`, `api/geocode.ts`, `src/lib/{place,geocode,wiki,photos,grounding,ocean,coast,time}.ts`, `src/i18n/`, `public/` |
+| Lead | `shared/`, `config/`, `migrations/*/0001_*`, `server/modules.ts`, `server/http.ts`, `docs/`, `CLAUDE.md`, `test/` helpers |
+| Platform | `worker/index.ts`, `worker/router.ts`, `worker/env.ts`, `worker/jobs.ts`, `worker/routes/platform.ts`, `worker/routes/platform/`, `server/limits.ts`, `server/upstream.ts`, `wrangler.jsonc`, `vite.config.ts`, `.github/`, `index.html`, `src/main.tsx`, `src/components/ErrorBoundary.tsx`, `src/components/GlobeView.tsx`, `src/styles/platform.css` |
+| Passport | `worker/routes/passport.ts`, `worker/routes/passport/`, `server/players.ts`, `src/lib/passport.ts`, `src/components/Passport*.tsx`, `src/styles/passport.css` |
+| Sticker | `worker/routes/sticker.ts`, `worker/routes/sticker/`, `server/daily/`, `src/App.tsx`, `src/components/SurfaceView.tsx`, `src/components/StickerFind.tsx`, `src/components/Daily*.tsx`, `src/components/DigPanel.tsx`, `src/data/dailyDigs.ts`, `src/lib/daily.ts`, `src/styles/daily.css` |
+| AI | `worker/routes/ai.ts`, `worker/routes/ai/`, `ai/`, `eval/`, `src/lib/ai.ts`, `src/lib/cards.ts`, `src/components/TopicCards.tsx`, `src/styles/cards.css` |
+| Data | `worker/routes/data.ts`, `worker/routes/data/`, `server/places.ts`, `server/places/`, `server/candidates.ts`, `data/`, `src/lib/` (place, destination, geocode, wiki, photos, grounding, ocean, coast, time, fieldNotes), `src/i18n/`, `src/components/` (FieldNotes, PlaceCard, TopicObject, Credits), `src/components/dig/`, `src/styles/data.css` |
 | Review | Comments only, plus `e2e/` |
 
 Rules that prevent clashes:
 
-- Each agent registers its routes in its own `worker/routes/<name>.ts`. The lead creates all of them empty.
-- Migration numbers: lead 0001, passport 0100s, sticker 0200s, AI 0300s, data 0400s.
-- New text on screen goes through `t('key')` from day one. The data agent's PR moves the older strings over, last of all.
+- Each agent registers its routes in its own `worker/routes/<name>.ts`, which already exists.
+- `api/`, `server/routes.ts`, `server/adapter.js`, `server.js` and `app.yaml` are the hackathon server. They are frozen and go away after the cutover. New handlers never go in `api/`.
+- `src/styles/app.css` and `tokens.css` are shared. Add new rules to your own stylesheet and change an old rule only when you must.
+- Migration numbers: passport 0100 to 0199, sticker 0200 to 0299, AI 0300 to 0399, data 0400 to 0499.
+- New text on screen goes through `t('key')`, in the message file named after your area in `src/i18n/en/`. The data agent moves the older strings over.
 - Dependencies are added only from the approved list.
 
 ## 13. Done means

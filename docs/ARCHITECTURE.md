@@ -295,8 +295,8 @@ Approved. Development only, so none reach the player's browser:
 
 | Package | Why |
 |---|---|
-| `wrangler`, `@cloudflare/vite-plugin` | Run and deploy the Worker. The plugin supports our Vite 8 |
-| `vitest` 4.1, `@cloudflare/vitest-pool-workers` | Tests inside the real Workers runtime. The Cloudflare package doesn't support Vitest 5 yet |
+| `wrangler`, `@cloudflare/vite-plugin` 1.x | Run and deploy the Worker. Version 2 of the plugin replaces Wrangler with a newer tool, so we stay on 1.x for now |
+| `vitest`, `@cloudflare/vitest-plugin` | Tests inside the real Workers runtime. Cloudflare renamed this plugin from `@cloudflare/vitest-pool-workers`, the name in the approved list |
 | `@playwright/test` | The end-to-end test of the full loop |
 
 Nothing new is needed in the browser. Translations use a small module of our own, since English is the only language at first.

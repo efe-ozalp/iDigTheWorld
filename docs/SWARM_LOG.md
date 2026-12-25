@@ -13,12 +13,12 @@ The running record: status, decisions, open questions. Newest entries at the top
 
 | Agent | Branch | State | PR |
 |---|---|---|---|
-| Lead: contracts in code, first migrations, stubs | `swarm/foundation` | In progress | |
-| 1 Platform | `swarm/platform` | Waiting for foundation | |
-| 2 Passport | `swarm/passport` | Waiting for foundation | |
-| 3 Sticker | `swarm/sticker` | Waiting for foundation | |
-| 4 AI | `swarm/ai` | Waiting for foundation | |
-| 5 Data | `swarm/data` | Waiting for foundation | |
+| Lead: contracts in code, first migrations, stubs | `swarm/foundation` | Done | [#3](https://github.com/efe-ozalp/iDigTheWorld/pull/3) |
+| 1 Platform | `swarm/platform` | In progress | |
+| 2 Passport | `swarm/passport` | In progress | |
+| 3 Sticker | `swarm/sticker` | In progress | |
+| 4 AI | `swarm/ai` | In progress | |
+| 5 Data | `swarm/data` | In progress | |
 | 6 Review | `swarm/qa` | Starts when PRs open | |
 
 ## The owner's decisions, 2026-12-24
@@ -56,6 +56,8 @@ These stay in place for now. Before the public launch, each needs an origin and 
 | 2026-12-24 | The browser sends a place ID and a topic path, never source text | A card stored for good and shown to everyone can't rest on text a browser supplied |
 | 2026-12-24 | The sticker is picked 12 hours early, with a 7-day reserve | A failed job never leaves a day without a sticker |
 | 2026-12-24 | Foundation PR before the swarm starts | Agents build against real types and stubs, not a document |
+| 2026-12-24 | New handlers live in `worker/routes/`, and `api/` is frozen | Databricks can still build and run `main` until the cutover |
+| 2026-12-24 | Tests use `@cloudflare/vitest-plugin`, and the Vite plugin stays on 1.x | Cloudflare renamed the approved test package. Version 2 of the plugin needs a different tool, `cf`, in place of Wrangler |
 | 2026-12-24 | "Low temperature" becomes low effort, a strict schema and one stored copy | Current Claude models reject a custom temperature |
 
 ## Checked in phase 0
