@@ -12,7 +12,7 @@ export default function ErrorPage() {
         <svg viewBox="0 0 360 250" role="img" aria-label={t('platform.errorPicture')}>
           {/* The ground, cut open: grass, soil, clay */}
           <path d="M0 44q60-9 120-3t120-1 120 2v26H0z" fill="#7f9a4a" />
-          <path d="M0 53q90-7 180-1t180 0v77q-90 9-180 1T0 131z" fill="#a8733f" />
+          <path d="M0 53q90-7 180-1t180 0v94H0z" fill="#a8733f" />
           <path d="M0 129q90 9 180 1t180-1v121H0z" fill="#8a5a33" />
           <g fill="#6f4626" opacity=".55">
             <circle cx="38" cy="86" r="3" />
