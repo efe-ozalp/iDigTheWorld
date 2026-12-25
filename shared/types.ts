@@ -12,9 +12,19 @@ export interface LatLon {
 
 /** Somewhere a dig starts or ends: a town, a stretch of countryside, or open sea. */
 export interface Place extends LatLon {
+  /**
+   * Stable name for the place, and the key its cards are stored under (see
+   * PlaceId in contracts.ts). Always set by the server; missing only when the
+   * browser had to look the place up by itself.
+   */
+  placeId?: string;
   name: string;
+  /** State or province, or ''. */
+  region?: string;
   /** Empty for international waters. */
   country: string;
+  /** ISO 3166-1 alpha-2, for example "NZ". */
+  countryCode?: string;
   isOcean: boolean;
   /** The ocean or sea, set when isOcean is true. */
   oceanName?: string;
@@ -26,8 +36,8 @@ export interface Place extends LatLon {
   photoCredit: string;
   /** The photo's page at its source (for Wikimedia Commons, the file page), which the credit links to. */
   photoPageUrl?: string;
-  /** Wall-clock time at the place when it was looked up, e.g. "Saturday 9:41 PM". */
-  localTime: string;
+  /** Wall-clock time at the place when it was looked up, e.g. "Saturday 9:41 PM". Only used without a timeZone. */
+  localTime?: string;
   /**
    * IANA zone such as "Pacific/Auckland". When present the UI renders a live
    * clock from it, so cached places don't show a stale localTime.
@@ -79,7 +89,7 @@ export interface GeocodeResult {
 /** How many cards deep a topic can be followed before it ends in bedrock. */
 export const MAX_TOPIC_DEPTH = 5;
 
-/** What the browser sends to POST /api/card. */
+/** What the browser sends to the hackathon version of POST /api/card. The public app uses CardRequest in contracts.ts. */
 export interface CardRequest {
   placeName: string;
   /** Empty for open water. */

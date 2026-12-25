@@ -2,11 +2,12 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { cloudflare } from '@cloudflare/vite-plugin';
 import { runApiHandler, sendJson } from './server/adapter.js';
 
 /**
- * Serves /api/<name> from api/<name>.ts during `npm run dev`. This is the same
- * mapping Vercel and server.js use, so one command runs the whole app locally.
+ * The hackathon server: serves /api/<name> from api/<name>.ts during
+ * `npm run dev:node`. This is the same mapping server.js uses on Databricks.
  */
 function devApi(): Plugin {
   return {
@@ -39,15 +40,25 @@ function devApi(): Plugin {
   };
 }
 
-export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), devApi()],
-  define: {
-    // Changes with every build. Added to the addresses of images that keep their
-    // file names, so a new deploy can never be shown an old saved copy.
-    __BUILD_ID__: JSON.stringify(Date.now().toString(36)),
-  },
-  build: {
-    // The second build pass (server/routes.ts into dist-server/) has no use for the public folder.
-    copyPublicDir: !isSsrBuild,
-  },
-}));
+/**
+ * Two builds live side by side until the move to Cloudflare is finished:
+ *
+ *   npm run dev, npm run build:worker   the public app, on the Workers runtime
+ *   --mode node (npm run build, start)  the hackathon version, for Databricks
+ */
+export default defineConfig(({ mode, isSsrBuild }) => {
+  const node = mode === 'node';
+  return {
+    plugins: [react(), node ? devApi() : cloudflare({ persistState: true })],
+    define: {
+      // Changes with every build. Added to the addresses of images that keep their
+      // file names, so a new deploy can never be shown an old saved copy.
+      __BUILD_ID__: JSON.stringify(Date.now().toString(36)),
+    },
+    build: {
+      outDir: node ? 'dist' : 'dist-worker',
+      // The second Node build pass (server/routes.ts into dist-server/) has no use for the public folder.
+      copyPublicDir: !(node && isSsrBuild),
+    },
+  };
+});

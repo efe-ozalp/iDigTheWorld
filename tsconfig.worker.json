@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2023"
+    ],
+    "types": [
+      "node",
+      "@cloudflare/vitest-plugin/types"
+    ]
+  },
+  "include": [
+    "worker",
+    "server/*.ts",
+    "server/*/**/*.ts",
+    "ai",
+    "api",
+    "config",
+    "shared",
+    "test",
+    "vitest.config.ts"
+  ],
+  "exclude": [
+    "server/routes.ts"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "idigtheworld",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "send_metrics": false,
+
+  // Static files are served without running the Worker. Only /api runs code.
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // This top level is local development. Staging and production get their own
+  // databases, bucket and settings, added by the platform work.
+  "vars": { "ENVIRONMENT": "development" },
+  "d1_databases": [
+    { "binding": "CONTENT", "database_name": "idig-content-dev", "database_id": "content-dev", "migrations_dir": "migrations/content" },
+    { "binding": "GAME", "database_name": "idig-game-dev", "database_id": "game-dev", "migrations_dir": "migrations/game" }
+  ],
+  "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art-dev" }],
+
+  // UTC. Keep in step with worker/jobs.ts.
+  "triggers": { "crons": ["0 12 * * *", "0 23 * * *", "20 0 * * *", "0 3 * * SUN"] }
+}

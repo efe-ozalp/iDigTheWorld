@@ -1,0 +1,30 @@
+import { defineConfig, devices } from '@playwright/test';
+
+/**
+ * The whole loop in a real browser, against the built Worker running locally.
+ * Set E2E_BASE_URL to test a deployed preview instead.
+ */
+const deployed = process.env.E2E_BASE_URL;
+const port = Number(process.env.E2E_PORT ?? 4310);
+
+export default defineConfig({
+  testDir: './e2e',
+  timeout: 60_000,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? 'github' : 'list',
+  use: {
+    baseURL: deployed ?? `http://localhost:${port}`,
+    ...devices['Desktop Chrome'],
+    // The globe needs WebGL, which headless Chromium draws in software.
+    launchOptions: { args: ['--enable-unsafe-swiftshader'] },
+    screenshot: 'only-on-failure',
+  },
+  webServer: deployed
+    ? undefined
+    : {
+        command: `npm run db:local && npm run build:worker && npx vite preview --port ${port} --strictPort`,
+        url: `http://localhost:${port}/api/health`,
+        timeout: 120_000,
+        reuseExistingServer: !process.env.CI,
+      },
+});

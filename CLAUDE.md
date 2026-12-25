@@ -6,12 +6,14 @@ This file records the team's decisions. Follow them. When a decision changes, up
 
 ## Commands
 
-- `npm run dev`: the whole app locally, including `/api`. This is the only command needed for development.
-- `npm run build`: builds the client into `dist/`, then the `/api` handlers into `dist-server/`.
-- `npm start`: the production server (`server.js`). Run `npm run build` first.
-- `npm run typecheck`: type-checks client and server code. The build does not type-check, so run this before committing.
+- `npm run dev`: the whole app locally, on the Workers runtime with local databases. This is the only command needed for development.
+- `npm run typecheck`: type-checks client and server code. The builds do not type-check, so run this before committing.
+- `npm test`: unit and route tests. The server's run inside the Workers runtime with real local databases, and nothing reaches the network.
+- `npx playwright test`: plays a dig in a real browser. Run `npx playwright install chromium` once first.
+- `npm run build:worker`: builds the public app into `dist-worker/`.
+- `npm run build`, `npm start`, `npm run dev:node`: the hackathon version for Databricks, built into `dist/` and `dist-server/`. Kept working until the cutover.
 
-For local secrets, copy `.env.example` to `.env.local`.
+The app runs with no settings. For AI cards, copy `.env.example` to `.env.local` and fill in a provider.
 
 ## How we work
 
@@ -124,12 +126,14 @@ Think 1990s DK Eyewitness books and Encarta CD-ROMs: optimistic, wonder-driven, 
 ## Layout
 
 ```
-api/        one file per /api route, in Vercel's format
-ai/         provider.ts: the Databricks and Anthropic backends
-server/     adapter.js (Fetch handlers on Node), routes.ts (production route table)
-server.js   production server for Databricks Apps
-app.yaml    Databricks Apps configuration
-shared/     types.ts, imported by both the client and the server
+worker/     the public app's server: router, routes/ (one file per area), scheduled jobs
+server/     modules the routes share: players, places, limits. modules.ts says what each offers
+ai/         provider.ts (the Databricks and Anthropic backends), card and hint writing
+shared/     types.ts, contracts.ts and geo.ts, imported by both the client and the server
+config/     settings for the sticker, AI and limits
+migrations/ the two databases: content (the world) and game (players)
+api/, server.js, server/adapter.js, server/routes.ts, app.yaml
+            the hackathon server for Databricks. Frozen; removed after the cutover
 src/        the React app: components/, lib/, data/, styles/
 public/     Earth textures, bundled photos, the topic objects (objects/), particles/ and stickers/
 ```
