@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Dig, LatLon } from '../shared/types';
+import Colophon from './components/Colophon';
 import DigPanel, { type Side } from './components/DigPanel';
 import ErrorBoundary from './components/ErrorBoundary';
 import Passport from './components/Passport';
@@ -297,6 +298,7 @@ export default function App() {
             {stickers.length > 0 && <span className="passport-button__count">{stickers.length}</span>}
           </button>
         )}
+        <Colophon hidden={covered} />
         {passportOpen && !covered && <Passport onClose={closePassport} />}
 
         {onOriginPage && origin && (
