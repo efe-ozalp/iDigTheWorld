@@ -3,8 +3,14 @@ import articles from '../data/world/articles.tsv?raw';
 import outlines from '../data/world/outlines.tsv?raw';
 import regions from '../data/world/regions.tsv?raw';
 import towns from '../data/world/towns.tsv?raw';
+import { FIXTURE_LAND, fixtureOcean } from '../server/fixtures.js';
 
-/** The committed sample of the gazetteer, for tests that ask about real points. */
+/**
+ * The committed sample of the gazetteer, for tests that ask about real points.
+ * The few places in server/fixtures.ts have words as well, so a test can use
+ * them as if they had been visited before; any other place comes back "thin",
+ * because no test reaches Wikipedia.
+ */
 
 const NUMBERS = new Set(['cell', 'id', 'lat', 'lon', 'population', 'page', 'guide', 'tile', 'is_ocean']);
 
@@ -28,5 +34,29 @@ export async function loadWorld(db: D1Database): Promise<void> {
   await load(db, 'gazetteer', towns);
   await load(db, 'articles', articles);
   await load(db, 'places', areas, { id: 'place_id', ocean: 'is_ocean' });
-  await db.prepare(`UPDATE places SET area = 'land:' || cc WHERE cc <> '' AND place_id <> 'land:' || cc`).run();
+  const visited = [...FIXTURE_LAND, fixtureOcean(-30, 80)];
+  await db.batch([
+    db.prepare(`UPDATE places SET area = 'land:' || cc WHERE cc <> '' AND place_id <> 'land:' || cc`),
+    ...visited.map((p) =>
+      db
+        .prepare(
+          `INSERT INTO places (place_id, name, region, country, cc, is_ocean, lat, lon, tz, area, details, fetched_at)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, 4102444800000)
+           ON CONFLICT (place_id) DO UPDATE SET details = excluded.details, fetched_at = excluded.fetched_at`,
+        )
+        .bind(
+          p.placeId!,
+          p.name,
+          p.region,
+          p.country,
+          p.countryCode ?? '',
+          p.isOcean ? 1 : 0,
+          p.lat,
+          p.lon,
+          p.timeZone,
+          p.countryCode ? `land:${p.countryCode}` : '',
+          JSON.stringify({ summary: p.summary, summaryUrl: p.summaryUrl, facts: [], photo: null }),
+        ),
+    ),
+  ]);
 }

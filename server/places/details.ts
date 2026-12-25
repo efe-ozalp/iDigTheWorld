@@ -29,6 +29,8 @@ interface Found {
   details: Details;
   /** False when a source did not answer, so that something better may still be found. */
   complete: boolean;
+  /** True when the words are the place's own, not its region's or its country's. */
+  ownWords: boolean;
   /** The article that is about the place itself, once it is known. */
   page?: number;
   wikidata?: string;
@@ -66,7 +68,7 @@ async function fetchDetails(row: PlaceRow, ctx: Ctx): Promise<Found> {
   /** The details of a wider place, fetched and stored for all its towns the first time one needs them. */
   const borrowed = async (pick: (details: Details) => boolean): Promise<Details | null> => {
     for (const place of wider) {
-      const details = readDetails(place) ?? (await refresh(place, ctx));
+      const details = readDetails(place) ?? (await refresh(place, ctx)).details;
       if (details && pick(details)) return details;
     }
     return null;
@@ -96,22 +98,29 @@ async function fetchDetails(row: PlaceRow, ctx: Ctx): Promise<Found> {
   return {
     details: { summary: words?.summary ?? '', summaryUrl: words?.summaryUrl ?? '', facts: words?.facts ?? [], photo: await photo() },
     complete,
+    ownWords: !!text?.summary,
     page,
     wikidata,
   };
 }
 
-/** Fetches and stores a place's details. Null when nothing at all could be had. */
-async function refresh(row: PlaceRow, ctx: Ctx): Promise<Details | null> {
-  const { details, complete, page, wikidata } = await fetchDetails(row, ctx);
+interface Answer {
+  details: Details | null;
+  /** True for something to show now that is not worth keeping. */
+  thin: boolean;
+}
+
+/** Fetches and stores a place's details. */
+async function refresh(row: PlaceRow, ctx: Ctx): Promise<Answer> {
+  const { details, complete, ownWords, page, wikidata } = await fetchDetails(row, ctx);
   const before = readDetails(row);
   // A bad day at Wikimedia must not cost a place the words or the picture it already has.
   if (!complete && before) {
     details.photo ??= before.photo;
     if (!details.summary) Object.assign(details, { summary: before.summary, summaryUrl: before.summaryUrl, facts: before.facts });
   }
-  const empty = !details.summary && !details.photo;
-  if (empty && !complete) return null;
+  // While Wikimedia is out of reach, the country's words will do for this visitor but not for the next.
+  if (!complete && !before && !ownWords) return { details: details.summary || details.photo ? details : null, thin: true };
   const now = ctx.now().getTime();
   await ctx.env.CONTENT.prepare(
     `UPDATE places SET details = ?2, fetched_at = ?3, trying_until = NULL, page = coalesce(page, ?4), wikidata = coalesce(wikidata, ?5)
@@ -125,7 +134,7 @@ async function refresh(row: PlaceRow, ctx: Ctx): Promise<Details | null> {
       wikidata ?? null,
     )
     .run();
-  return details;
+  return { details, thin: false };
 }
 
 /** True for the one request that gets to fetch a place; everyone else waits for what it finds. */
@@ -141,14 +150,16 @@ async function takeLease(row: PlaceRow, ctx: Ctx): Promise<boolean> {
 
 const pause = (ms: number) => new Promise<null>((resolve) => setTimeout(() => resolve(null), ms));
 
+const NOTHING: Answer = { details: null, thin: true };
+
 /** Waits for another request's answer to appear in the table. */
-async function watch(row: PlaceRow, until: number, ctx: Ctx): Promise<Details | null> {
+async function watch(row: PlaceRow, until: number, ctx: Ctx): Promise<Answer> {
   while (Date.now() < until) {
     await pause(POLL_MS);
     const now = await readPlace(ctx.env.CONTENT, row.place_id);
-    if (now?.details) return readDetails(now);
+    if (now?.details) return { details: readDetails(now), thin: false };
   }
-  return null;
+  return NOTHING;
 }
 
 /**
@@ -160,18 +171,18 @@ export async function ensureDetails(row: PlaceRow, ctx: Ctx, patienceMs = PATIEN
   const old = !row.fetched_at || row.fetched_at < ctx.now().getTime() - KEEP_DAYS * DAY_MS;
   if (row.details && !old) return true;
 
-  let found: Promise<Details | null>;
+  let found: Promise<Answer>;
   if (await takeLease(row, ctx)) {
-    found = refresh(row, ctx).catch(() => null);
+    found = refresh(row, ctx).catch(() => NOTHING);
     ctx.waitUntil(found);
   } else {
-    found = row.details ? Promise.resolve(null) : watch(row, started + patienceMs, ctx);
+    found = row.details ? Promise.resolve(NOTHING) : watch(row, started + patienceMs, ctx);
   }
   // Something old is better than a wait.
   if (row.details) return true;
   if (patienceMs <= 0) return false;
 
-  const details = await Promise.race([found, pause(patienceMs)]);
+  const { details, thin } = (await Promise.race([found, pause(patienceMs)])) ?? NOTHING;
   if (details) row.details = JSON.stringify(details);
-  return details !== null;
+  return !thin;
 }

@@ -107,7 +107,7 @@ export const places: PlaceModule = {
     for (const shore of shores) {
       if (close && close.km <= shore.km) break;
       const town = towns.get(shore.id);
-      if (shore.id && !town) continue;
+      // Only the sample may be loaded, and then most towns are missing. The shore still has a region.
       const found = town ? { town: { ...town, km: shore.km } } : await locate(shore, ctx);
       if ('area' in found && !found.area.startsWith('land:')) continue;
       return { ...(await answer(await rowOf(found, ctx), shore, ctx, true)), distanceKm: Math.round(shore.km) };

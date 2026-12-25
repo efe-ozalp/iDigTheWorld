@@ -16688,6 +16688,7 @@ cell	id	name	lat	lon	code	cc	admin1	population	tz
 905666	2126724	Berëzovka	67.1315	156.5809	PPL	RU	63	0	Asia/Magadan
 905780	4031590	Nutepel’men	67.4257	-174.9249	PPL	RU	15	0	Asia/Anadyr
 905945	6169740	Tsiigehtchic	67.4429	-133.7437	PPL	CA	13	0	America/Edmonton
+906537	3160881	Bodø	67.2827	14.3751	PPLA	NO	09	34073	Europe/Oslo
 906794	1489853	Tazovsky	67.4715	78.7162	PPL	RU	87	5981	Asia/Yekaterinburg
 906826	1505991	Igarka	67.4655	86.6027	PPL	RU	91	7470	Asia/Krasnoyarsk
 907002	2024645	Dzhargalakh	67.2728	130.5435	PPL	RU	63	0	Asia/Yakutsk
@@ -16703,7 +16704,6 @@ cell	id	name	lat	lon	code	cc	admin1	population	tz
 909230	3424495	Aputiteeq	67.7833	-32.2833	PPL	GL	07	0	America/Nuuk
 910193	5879390	Anaktuvuk Pass	68.1433	-151.7358	PPL	US	AK	337	America/Anchorage
 910259	5882953	Aklavik	68.2191	-135.0107	PPL	CA	13	590	America/Edmonton
-910858	3135020	Svolvær	68.2342	14.5683	PPLA2	NO	09	4720	Europe/Oslo
 910958	556268	Ostrovnoy	68.0545	39.5121	PPL	RU	49	4746	Europe/Moscow
 911407	2120853	Svatay	68.0596	151.7997	PPL	RU	63	0	Asia/Magadan
 911465	2126682	Bilibino	68.0546	166.4372	PPL	RU	15	5757	Asia/Anadyr

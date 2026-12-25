@@ -27,7 +27,7 @@ def main(work):
             wide = min(720, math.ceil(1 / max(0.004, math.cos(math.radians(lat)))))
             squares |= {(r, (col + c) % 1440) for r in (row - 1, row, row + 1) for c in range(-wide, wide + 1)}
     # The places tests and other modules know by id.
-    named = {3117735, 5261457, 2192362, 3688689, 1850147, 3433899, 184745}
+    named = {3117735, 5261457, 2192362, 3688689, 1850147, 3433899, 184745, 3133895, 3161732, 3160881}
     for row in db.execute(f'SELECT {COLUMNS}, wikidata IS NOT NULL, page FROM gazetteer g LEFT JOIN articles a ON a.id = g.id'):
         *place, linked, page = row
         cell, gid, _, lat, lon, _, _, _, population, _ = place
