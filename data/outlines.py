@@ -4,7 +4,7 @@ Turns the Natural Earth layers into two small tables the server can answer from:
   areas.tsv     every sea, large lake, region and country: its id, name and articles
   outlines.tsv  which of them covers which part of the world, cut into square tiles
 
-  python3 data/outlines.py <work folder> <geonames folder> <output folder>
+  python3 data/outlines.py <work folder> <output folder>
 
 A tile is split in four until it holds few enough corners to test in no time, so
 the open Pacific is one row and the Norwegian coast is many. The server reads
@@ -19,6 +19,7 @@ import sys
 import unicodedata
 
 import shapefile
+from wikimedia import Wikimedia
 
 # About 900 m: well under what a click on a globe can aim at.
 TOLERANCE = 0.008
@@ -209,37 +210,51 @@ def nautical(lon):
     return 'Etc/GMT' if hours == 0 else f'Etc/GMT{"-" if hours > 0 else "+"}{abs(hours)}'
 
 
-def main(work, geo, out):
-    entities = json.load(open(f'{work}/entities.json', encoding='utf8'))
+def lake_names(work, pages, rows):
+    """The English names of the lakes: their articles' titles. Natural Earth has "Represa Itaipu" and "Tai Hu"."""
+    wanted = {pages[r['wikidataid']][0] for r in rows if pages.get(r['wikidataid'], [''])[0]}
+    names = {}
+    for answer in Wikimedia(work).batches('en.wikipedia.org', 'pageids', sorted(wanted, key=int), action='query', prop='info'):
+        for page in answer['query']['pages']:
+            if 'title' in page:
+                names[str(page['pageid'])] = plain_title(page['title'])
+    return {r['wikidataid']: names.get(pages.get(r['wikidataid'], [''])[0], '') for r in rows}
+
+
+def main(work, out):
+    pages = {}
+    for line in open(f'{work}/pages.tsv', encoding='utf8'):
+        qid, page, guide, _ = line.rstrip('\n').split('\t')
+        pages[qid] = (page, guide)
     admin1 = {}
-    for line in open(f'{geo}/admin1.txt', encoding='utf8'):
+    for line in open(f'{work}/geonames/admin1CodesASCII.txt', encoding='utf8'):
         code, name, *_ = line.split('\t')
         admin1[code] = name
     countries = {}
-    for line in open(f'{geo}/countryInfo.txt', encoding='utf8'):
+    for line in open(f'{work}/geonames/countryInfo.txt', encoding='utf8'):
         if not line.startswith('#'):
             a = line.rstrip('\n').split('\t')
             countries[a[0]] = {'name': a[4], 'capital': a[5]}
 
     # The time zone of a region is that of its largest town.
-    db = sqlite3.connect(f'file:{geo}/gaz.sqlite?mode=ro', uri=True)
+    db = sqlite3.connect(f'file:{work}/gazetteer.sqlite?mode=ro', uri=True)
     zone, capital = {}, {}
-    for cc, a1, tz, lat, lon, code, _ in db.execute('SELECT cc,a1,tz,lat,lon,code,max(pop) FROM gaz GROUP BY cc,a1,code="PPLC"'):
+    for cc, a1, tz, lat, lon, code, _ in db.execute('SELECT cc,admin1,tz,lat,lon,code,max(population) FROM gazetteer GROUP BY cc,admin1,code="PPLC"'):
         zone.setdefault(f'{cc}.{a1}', tz)
         if code == 'PPLC':
             capital[cc] = (lat, lon, tz)
-    for cc, tz, lat, lon, _ in db.execute('SELECT cc,tz,lat,lon,max(pop) FROM gaz GROUP BY cc'):
+    for cc, tz, lat, lon, _ in db.execute('SELECT cc,tz,lat,lon,max(population) FROM gazetteer GROUP BY cc'):
         capital.setdefault(cc, (lat, lon, tz))
 
     areas, entries, by_code = {}, [], {}
 
     def add(place_id, name, region, cc, water, rings, qid, tz=None):
-        found = entities.get(qid, {})
+        page, guide = pages.get(qid, ('', ''))
         if place_id not in areas:
             lat, lon = inner_point(rings) if rings else capital[cc][:2]
             areas[place_id] = {'id': place_id, 'name': name, 'region': region, 'country': countries.get(cc, {}).get('name', ''),
                                'cc': cc, 'ocean': int(water), 'lat': lat, 'lon': lon, 'tz': tz or nautical(lon),
-                               'wikidata': qid, 'title': found.get('title', ''), 'guide': found.get('guide', '')}
+                               'wikidata': qid, 'page': page, 'guide': guide}
 
     def outline(place_id, rings):
         small = [s for r in rings if len(s := simplify(r)) >= 4]
@@ -257,17 +272,12 @@ def main(work, geo, out):
         elif row['name_en'] and name not in KEEP_NAME:
             name = row['name_en']
         water.append((float(row['scalerank']), name, rings, row['wikidataid']))
-    lakes = 0
-    for row, rings in shapefile.read(f'{work}/ne', 'ne_10m_lakes'):
-        if not row['name'] or row['name'] in DRY or not rings:
-            continue
-        mid = math.cos(math.radians(rings[0][0][1]))
-        if abs(sum(ring_area(r) for r in rings)) * 111.3 ** 2 * mid < LAKE_KM2:
-            continue
-        found = entities.get(row['wikidataid'], {})
-        name = plain_title(found.get('title', '')) or found.get('label') or re.sub(r'\s+', ' ', row['name'])
+    lakes = [(row, rings) for row, rings in shapefile.read(f'{work}/ne', 'ne_10m_lakes') if row['name'] and row['name'] not in DRY and rings
+             and abs(sum(map(ring_area, rings))) * 111.3 ** 2 * math.cos(math.radians(rings[0][0][1])) >= LAKE_KM2]
+    named = lake_names(work, pages, [row for row, _ in lakes])
+    for row, rings in lakes:
+        name = named[row['wikidataid']] or re.sub(r'\s+', ' ', row['name'])
         water.append((20 + float(row['scalerank']), name, rings, row['wikidataid']))
-        lakes += 1
     for _, name, rings, qid in sorted(water, key=lambda w: -w[0]):
         place_id = f'sea:{slug(name)}'
         add(place_id, name, '', '', True, rings, qid)
@@ -289,8 +299,7 @@ def main(work, geo, out):
             outline(place_id, rings)
             continue
         cc = SAME_AS_COUNTRY.get(name, cc) if row['iso_a2'].startswith('-') or name == 'UNDOF' else cc
-        found = entities.get(row['wikidataid'], {})
-        label = admin1[gn] if gn in admin1 and codes[gn] == 1 else row['name_en'] or found.get('label') or name
+        label = admin1[gn] if gn in admin1 and codes[gn] == 1 else row['name_en'] or name
         alone = not label or label == countries[cc]['name'] or name in SAME_AS_COUNTRY or iso in REDRAWN or cc == 'AQ'
         if alone:
             place_id = f'land:{cc}'
@@ -331,8 +340,8 @@ def main(work, geo, out):
             text = json.dumps(body, separators=(',', ':'), ensure_ascii=False)
             f.write(f'{key}\t{text}\n')
             count, size, most = count + 1, size + len(text), max(most, len(text))
-    print(f'{len(areas)} areas ({lakes} lakes), {count} tiles, {size / 1e6:.1f} MB, largest tile {most / 1e3:.1f} KB')
+    print(f'{len(areas)} areas ({len(lakes)} lakes), {count} tiles, {size / 1e6:.1f} MB, largest tile {most / 1e3:.1f} KB')
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:3])

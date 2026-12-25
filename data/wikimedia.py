@@ -71,8 +71,10 @@ class Wikimedia:
                     wait = int(err.headers.get('Retry-After') or 0) if err.code in (429, 503) else 0
                     if err.code in (400, 404):
                         raise
+                    print(f'  retry {attempt + 1}: HTTP {err.code}, waiting {max(wait, 5 * (attempt + 1))} s', flush=True)
                     time.sleep(max(wait, 5 * (attempt + 1)))
-                except (OSError, ValueError):
+                except (OSError, ValueError) as err:
+                    print(f'  retry {attempt + 1}: {type(err).__name__} {str(err)[:60]}', flush=True)
                     time.sleep(5 * (attempt + 1))
         raise RuntimeError(f'Wikimedia did not answer: {url[:120]}')
 
