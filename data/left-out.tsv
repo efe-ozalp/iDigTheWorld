@@ -1,0 +1,61 @@
+kind	value	reason
+# Places that are never offered as the daily sticker's hiding place. Anyone can still dig
+# there and read about them. This list was written from general knowledge in December 2026
+# and has to be read again by a person before launch, and every few months after that.
+#
+# country: ISO code. region: GeoNames code. place: GeoNames id. sea: its name.
+# words: looked for in an article's opening and its categories, and counted in the rest.
+country	AF	humanitarian crisis
+country	BF	armed conflict
+country	CF	armed conflict
+country	HT	armed violence and humanitarian crisis
+country	IL	armed conflict
+country	LB	armed conflict
+country	LY	armed conflict
+country	ML	armed conflict
+country	MM	civil war
+country	NE	armed conflict
+country	PS	war and humanitarian crisis
+country	SD	civil war and famine
+country	SO	armed conflict
+country	SS	armed conflict and famine
+country	SY	aftermath of civil war
+country	UA	war
+country	YE	civil war and famine
+country	EH	disputed territory
+region	AZ.61	Nagorno-Karabakh: recent war and displacement
+region	CD.11	North Kivu: armed conflict
+region	CD.12	South Kivu: armed conflict
+region	CD.17	Ituri: armed conflict
+region	CM.07	North-West: armed conflict
+region	CM.09	South-West: armed conflict
+region	CM.12	Far North: armed conflict
+region	ET.53	Tigray: aftermath of war
+region	ET.46	Amhara: armed conflict
+region	GE.02	Abkhazia: disputed territory
+region	IN.12	Jammu and Kashmir: disputed territory
+region	MZ.01	Cabo Delgado: armed conflict
+region	NG.27	Borno: armed conflict
+region	NG.35	Adamawa: armed conflict
+region	NG.44	Yobe: armed conflict
+region	PK.02	Balochistan: armed conflict
+region	PK.03	Khyber Pakhtunkhwa: armed conflict
+region	PK.06	Azad Kashmir: disputed territory
+region	RU.09	Belgorod: war
+region	RU.10	Bryansk: war
+region	RU.41	Kursk: war
+sea	Sea of Japan	disputed name
+sea	Persian Gulf	disputed name
+sea	South China Sea	disputed waters
+sea	Sea of Azov	war
+words	concentration camp	atrocity
+words	extermination camp	atrocity
+words	death camp	atrocity
+words	genocide	atrocity
+words	massacre	atrocity
+words	mass grave	atrocity
+words	mass murder	atrocity
+words	ethnic cleansing	atrocity
+words	mass shooting	atrocity
+words	slave trade	atrocity
+words	nuclear disaster	disaster
