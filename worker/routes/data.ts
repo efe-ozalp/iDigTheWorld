@@ -1,6 +1,7 @@
 import { HttpError, publicJson, readPoint } from '../../server/http.js';
-import type { Route } from '../../server/modules.js';
+import type { Ctx, Route } from '../../server/modules.js';
 import { places } from '../../server/places.js';
+import { refreshCandidates } from '../../server/places/candidatesJob.js';
 import type { CoastResponse, PlaceResponse } from '../../shared/contracts.js';
 
 const DAY = 86_400;
@@ -28,4 +29,9 @@ export const dataRoutes: Route[] = [
       return publicJson(coast satisfies CoastResponse, coast.thin ? 60 : DAY);
     },
   },
+];
+
+/** Run by worker/jobs.ts. The time is one of those in wrangler.jsonc: Sundays at 03:00 UTC. */
+export const dataJobs: { cron: string; name: string; run(ctx: Ctx): Promise<void> }[] = [
+  { cron: '0 3 * * SUN', name: 'data: refresh candidates', run: refreshCandidates },
 ];

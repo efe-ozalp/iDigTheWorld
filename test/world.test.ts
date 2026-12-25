@@ -1,6 +1,8 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import points from '../data/points.txt?raw';
+import { candidates } from '../server/candidates.js';
 import { places } from '../server/places.js';
+import { refreshCandidates } from '../server/places/candidatesJob.js';
 import { shoresNear } from '../server/places/coast.js';
 import { compose, tokensIn } from '../server/places/sources.js';
 import { testCtx, testEnv, Visitor } from './helpers.js';
@@ -164,6 +166,46 @@ describe('words and pictures', () => {
     wikimedia({});
     expect((await visitor.get('/api/place?lat=60.39&lon=5.32')).headers.get('Cache-Control')).toBe('public, max-age=60');
     expect((await visitor.get('/api/place?lat=40.4&lon=-3.7')).headers.get('Cache-Control')).toBe('public, max-age=86400');
+  });
+});
+
+describe('the weekly look at the sticker candidates', () => {
+  const list = async () => (await candidates.list(testCtx())).map((c) => c.placeId).sort();
+  const row = (id: string) => testEnv.CONTENT.prepare('SELECT photo_url, checked_at FROM candidates WHERE place_id = ?1').bind(id).first();
+  const give = (id: string, title: string) =>
+    testEnv.CONTENT.prepare('UPDATE candidates SET photo_page_url = ?2, checked_at = 0 WHERE place_id = ?1')
+      .bind(id, `https://commons.wikimedia.org/wiki/File:${title}`)
+      .run();
+
+  it('knows its places', async () => {
+    expect(await candidates.list(testCtx())).toContainEqual(
+      expect.objectContaining({ placeId: 'gn:3117735', name: 'Madrid', country: 'Spain', subregion: 'Southern Europe', isOcean: false, quality: 80 }),
+    );
+  });
+
+  it('changes nothing while Wikimedia is out of reach', async () => {
+    const before = await list();
+    wikimedia({});
+    await refreshCandidates(testCtx());
+    expect(await list()).toEqual(before);
+    expect(await row('gn:3117735')).toMatchObject({ checked_at: 0 });
+  });
+
+  it('replaces a photo that has gone, and drops a place that has none left', async () => {
+    for (const { placeId } of await candidates.list(testCtx())) await give(placeId, 'Good_town.jpg');
+    await give('gn:3117735', 'Gone.jpg');
+    await give('gn:1850147', 'Sold.jpg');
+    wikimedia({
+      'commons titles=File': pages(picture('Good town.jpg', 'CC BY 4.0'), { title: 'File:Gone.jpg', missing: true }, picture('Sold.jpg', 'CC BY-NC 4.0')),
+      'exintro Madrid': pages({ ...article, title: 'Madrid', pageimage: 'New.jpg', coordinates: [{ lat: 40.4165, lon: -3.7026 }] }),
+      'generator=images': pages(picture('New.jpg', 'CC0')),
+      exintro: {},
+      commons: {},
+    });
+    await refreshCandidates(testCtx('2027-01-03T03:00:00Z'));
+    expect(await row('gn:3117735')).toEqual({ photo_url: 'https://upload.wikimedia.org/thumb/New.jpg', checked_at: Date.parse('2027-01-03T03:00:00Z') });
+    expect(await list()).not.toContain('gn:1850147');
+    expect(await list()).toHaveLength(6);
   });
 });
 

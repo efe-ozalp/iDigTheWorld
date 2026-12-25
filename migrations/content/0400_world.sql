@@ -46,3 +46,6 @@ ALTER TABLE places ADD COLUMN area TEXT NOT NULL DEFAULT '';
 ALTER TABLE places ADD COLUMN clock TEXT NOT NULL DEFAULT 'own';
 -- While somebody is fetching the details: when another request may take over.
 ALTER TABLE places ADD COLUMN trying_until INTEGER;
+
+-- Where a candidate's photo comes from. photo_key names our own copy, once one is made.
+ALTER TABLE candidates ADD COLUMN photo_url TEXT NOT NULL DEFAULT '';

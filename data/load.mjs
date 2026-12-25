@@ -56,6 +56,24 @@ const AREAS = [...table('areas', ['wikidata', 'page', 'guide'])].map((r) => [
   r.cc && r.id !== `land:${r.cc}` ? `land:${r.cc}` : '',
 ]);
 const AREA_COLUMNS = ['place_id', 'name', 'region', 'country', 'cc', 'is_ocean', 'lat', 'lon', 'tz', 'clock', 'wikidata', 'page', 'guide', 'area'];
+/** The sticker candidates that are towns; the seas among them are areas already. */
+const PLACES = [...table('candidates', ['guide'])];
+AREAS.push(
+  ...PLACES.filter((r) => r.ocean === '0').map((r) => [
+    r.id, r.name, r.region, r.country, r.cc, 0, number(r.lat), number(r.lon), r.tz, 'own', r.wikidata, number(r.page), number(r.guide), r.area,
+  ]),
+);
+SMALL.push(
+  ['aliases', ['place_id', 'names'], () => [...table('aliases')].map((r) => [r.id, r.names])],
+  [
+    'candidates',
+    ['place_id', 'continent', 'subregion', 'is_ocean', 'quality', 'photo_key', 'photo_url', 'photo_credit', 'photo_page_url', 'checked_at'],
+    () =>
+      PLACES.map((r) => [
+        r.id, r.continent, r.subregion, number(r.ocean), number(r.quality), `photos/${r.id.replace(':', '-')}.jpg`, r.photo, r.credit, r.photo_page, Date.parse(r.checked),
+      ]),
+  ],
+);
 const KEEP = `ON CONFLICT (place_id) DO UPDATE SET ${AREA_COLUMNS.slice(1).map((c) => `${c} = excluded.${c}`).join(', ')}`;
 
 const big = work ? new DatabaseSync(join(work, 'gazetteer.sqlite'), { readOnly: true }) : null;
@@ -93,7 +111,8 @@ function loadLocal() {
       written++;
     }
   };
-  if (!work) db.exec('DELETE FROM outlines');
+  // A place that is no longer a candidate, or an outline that is cut differently, must not stay behind.
+  db.exec('DELETE FROM outlines; DELETE FROM candidates');
   for (const [name, columns, rows] of SMALL) {
     if (big && BIG[name]) insert(name, columns, (function* () { for (const row of big.prepare(BIG[name]).iterate()) yield Object.values(row); })());
     else insert(name, columns, rows());
@@ -142,6 +161,7 @@ async function writeSql() {
     }
     await flush();
   };
+  await say('DELETE FROM outlines;\nDELETE FROM candidates;\n');
   for (const [name, columns, rows] of SMALL) {
     if (big && BIG[name]) await insert(name, columns, (function* () { for (const row of big.prepare(BIG[name]).iterate()) yield Object.values(row); })());
     else await insert(name, columns, rows());

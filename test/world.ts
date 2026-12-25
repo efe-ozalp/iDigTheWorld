@@ -12,6 +12,17 @@ import { FIXTURE_LAND, fixtureOcean } from '../server/fixtures.js';
  * because no test reaches Wikipedia.
  */
 
+/** The seven land fixtures are the sticker candidates, so that a test can use any of them. */
+const REGIONS: Record<string, [continent: string, subregion: string]> = {
+  ES: ['EU', 'Southern Europe'],
+  US: ['NA', 'Northern America'],
+  NZ: ['OC', 'Australia and New Zealand'],
+  CO: ['SA', 'South America'],
+  JP: ['AS', 'Eastern Asia'],
+  AR: ['SA', 'South America'],
+  KE: ['AF', 'Eastern Africa'],
+};
+
 const NUMBERS = new Set(['cell', 'id', 'lat', 'lon', 'population', 'page', 'guide', 'tile', 'is_ocean']);
 
 /** Sends a .tsv file to a table in lists of rows, which is far quicker than a statement each. */
@@ -34,6 +45,10 @@ export async function loadWorld(db: D1Database): Promise<void> {
   await load(db, 'gazetteer', towns);
   await load(db, 'articles', articles);
   await load(db, 'places', areas, { id: 'place_id', ocean: 'is_ocean' });
+  const insert = db.prepare(
+    `INSERT INTO candidates (place_id, continent, subregion, is_ocean, quality, photo_key, photo_credit, photo_page_url, checked_at)
+     VALUES (?1, ?2, ?3, 0, 80, '', '', '', 0)`,
+  );
   const visited = [...FIXTURE_LAND, fixtureOcean(-30, 80)];
   await db.batch([
     db.prepare(`UPDATE places SET area = 'land:' || cc WHERE cc <> '' AND place_id <> 'land:' || cc`),
@@ -58,5 +73,6 @@ export async function loadWorld(db: D1Database): Promise<void> {
           JSON.stringify({ summary: p.summary, summaryUrl: p.summaryUrl, facts: [], photo: null }),
         ),
     ),
+    ...FIXTURE_LAND.map((p) => insert.bind(p.placeId!, ...REGIONS[p.countryCode!])),
   ]);
 }
