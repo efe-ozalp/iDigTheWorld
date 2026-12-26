@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DailyResponse, DigResponse, MyDailyResponse, SurfaceResponse, SwimResponse } from '../../shared/contracts.js';
 import { antipode } from '../../shared/geo.js';
 import type { LatLon } from '../../shared/types.js';
-import { clearGame, plant } from '../../server/daily/testing.js';
+import { clearGame, plant, quietWikimedia } from '../../server/daily/testing.js';
 import { testEnv, Visitor } from '../../test/helpers.js';
 
 const DAY = '2026-12-24';
@@ -28,9 +28,13 @@ async function digTo(visitor: Visitor, target: LatLon) {
 beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'] });
   at('10:00:00');
+  quietWikimedia();
   await clearGame();
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+});
 
 describe('POST /api/digs', () => {
   it('works out the antipode and makes a player', async () => {

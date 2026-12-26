@@ -34,7 +34,7 @@ function sunTime(lon: number): string {
 export async function whereToStart(target: Candidate, places: PlaceModule, ctx: Ctx): Promise<string> {
   const start = antipode(target);
   const from = await places
-    .at(start, ctx)
+    .at(start, ctx, { wait: false })
     .then(({ place }) => (place.isOcean ? `in the ${place.name.replace(/^the /i, '')}` : `in ${place.country || place.name}`))
     .catch(() => `${half(start.lat)} of the Equator`);
   return `${from}, ${belt(start.lat)}`;

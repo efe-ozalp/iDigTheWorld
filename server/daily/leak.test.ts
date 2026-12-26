@@ -7,7 +7,7 @@ import { testCtx, testEnv, Visitor as OneVisitor } from '../../test/helpers.js';
 import { runScheduled } from '../../worker/jobs.js';
 import { addDays } from '../http.js';
 import type { Route } from '../modules.js';
-import { clearGame, plant, type Planted } from './testing.js';
+import { clearGame, plant, quietWikimedia, type Planted } from './testing.js';
 
 /**
  * The promise the whole game rests on: until a player has found the day's
@@ -58,6 +58,7 @@ beforeEach(async () => {
       printed.push(words.map((word) => (word instanceof Error ? `${word.name} ${word.message} ${word.stack}` : typeof word === 'string' ? word : JSON.stringify(word))).join(' '));
     });
   }
+  quietWikimedia();
   await clearGame();
   picks = [await plant(TODAY, SECRET), await plant(addDays(TODAY, 1), NEXT)];
 });

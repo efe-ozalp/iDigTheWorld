@@ -1,10 +1,20 @@
+import { vi } from 'vitest';
 import { testEnv } from '../../test/helpers.js';
 import type { Day, Hint } from '../../shared/contracts.js';
 import type { LatLon } from '../../shared/types.js';
 import { drawSticker } from './art/index.js';
 import { secureRandom } from './pick.js';
+import { upstream } from '../upstream.js';
 
 /** Helpers for this folder's tests. Nothing in the app imports this. */
+
+/**
+ * Wikimedia with nothing to say, at once. Its queue tells the time by the
+ * clock, so under a test's stopped clock a call would wait for ever.
+ */
+export function quietWikimedia(): void {
+  vi.spyOn(upstream, 'fetchJson').mockResolvedValue(null);
+}
 
 export interface Planted extends LatLon {
   day: Day;

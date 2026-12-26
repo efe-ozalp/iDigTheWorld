@@ -56,9 +56,9 @@ function suppliers(list: Candidate[] = pool, write: HintModule['write'] = async 
         const found = list.find((one) => one.placeId === id);
         return found ? { ...found, summary: 'A town.', photoUrl: '', photoCredit: '' } : null;
       },
-      at: async (point, ctx) => {
+      at: async (point, ctx, options) => {
         lookups.push(`${point.lat},${point.lon}`);
-        return places.at(point, ctx);
+        return places.at(point, ctx, options);
       },
       sources: async (id) => {
         sources.push(id);
@@ -293,7 +293,7 @@ describe('plain hints', () => {
       'Look in South America, north of the Equator and in the tropics.',
       'When the sun stands at noon over Greenwich, a sundial there would say about 7 in the morning.',
       'The name on the sticker begins with “B” and has 6 letters.',
-      'To come up there, set your explorer down in the Indian Ocean, in the tropics.',
+      'To come up there, set your explorer down in the Java Sea, in the tropics.',
     ]);
   });
 });

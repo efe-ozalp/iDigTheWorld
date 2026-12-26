@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { build, type Rollup } from 'vite';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { MOCK_DIGS } from './data/mock';
 
 /**
  * Builds the browser app and searches what players would download. The day's
@@ -48,8 +49,9 @@ describe('the built browser app', () => {
     for (const secret of ['daily_players', 'daily_skips', 'art_id', 'place_id', 'continentWeights', 'reserveDays', 'radiusKm', 'ADMIN_TOKEN', '/api/admin']) {
       expect(all, secret).not.toContain(secret);
     }
-    // Place IDs from the lists that stickers are chosen from.
-    expect(all).not.toMatch(/\bgn:\d+/);
+    // Place IDs from the lists that stickers are chosen from. The sample digs show theirs on purpose.
+    const sampleDigs = MOCK_DIGS.flatMap((dig) => [dig.origin.placeId, dig.destination.placeId]);
+    expect((all.match(/\bgn:\d+/g) ?? []).filter((id) => !sampleDigs.includes(id))).toEqual([]);
   });
 
   it('ships no source maps', () => {
