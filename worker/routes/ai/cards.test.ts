@@ -330,6 +330,49 @@ describe('reports', () => {
     expect(await isLive('culture')).toBe(false);
   });
 
+  it('let one player take down only so many cards a day, and an admin put them back in one go', async () => {
+    const day = new Date().toISOString().slice(0, 10);
+    const down = (n: number) => `${n}`.padStart(32, '0');
+    // Eighteen taken down earlier today, and one yesterday, which does not count.
+    await env.CONTENT.batch(
+      Array.from({ length: 19 }, (_, i) =>
+        env.CONTENT.prepare(
+          `INSERT INTO cards (card_id, place_id, path, depth, lang, prompt_version, model, status, body, created_at, taken_down_on)
+           VALUES (?1, 'gn:1', ?1, 1, 'en', 1, 'x', 'retired', '{}', 0, ?2)`,
+        ).bind(down(i), i === 0 ? '2020-01-01' : day),
+      ),
+    );
+    const topics = ['cuisine', 'culture', 'history', 'biosphere'];
+    const ids: string[] = [];
+    for (const topic of topics) ids.push(await written(topic));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    // Four at the same moment: two fit in.
+    const vandals = await Promise.all(topics.map(newPlayer));
+    await Promise.all(ids.map((id, i) => report(id, 'unkind', vandals[i])));
+    const live = async () => (await Promise.all(topics.map(isLive))).filter(Boolean).length;
+    expect(await live()).toBe(2);
+    const list = async () => (await (await call('/api/admin/reports', { headers: admin })).json()) as { takenDownByOneReport: unknown };
+    expect((await list()).takenDownByOneReport).toEqual({ today: 20, limit: 20 });
+
+    // Past the limit, a third player still takes a card down.
+    const left = ids[(await Promise.all(topics.map(isLive))).indexOf(true)];
+    await report(left, 'unkind', await newPlayer());
+    expect(await live()).toBe(2);
+    await report(left, 'unkind', await newPlayer());
+    expect(await live()).toBe(1);
+
+    const restore = (body: unknown, headers: Record<string, string> = admin) => call('/api/admin/cards', { method: 'POST', body, headers });
+    expect((await restore({ action: 'restore', cardIds: ids }, {})).status).toBe(401);
+    for (const body of [{ action: 'retire', cardIds: ids }, { action: 'restore', cardIds: [] }, { action: 'restore', cardIds: ['x'] }, { action: 'restore', cardIds: Array(101).fill(ids[0]) }]) {
+      expect((await restore(body)).status).toBe(400);
+    }
+    const answer = (await (await restore({ action: 'restore', cardIds: [...ids, 'f'.repeat(32)] })).json()) as { restored: string[]; skipped: string[] };
+    expect(answer.restored.sort()).toEqual([...ids].sort());
+    expect(answer.skipped).toEqual(['f'.repeat(32)]);
+    expect(await live()).toBe(4);
+    expect(await list()).toMatchObject({ reports: [], takenDownByOneReport: { today: 20 } });
+  });
+
   it('cannot be sent by the hundred', async () => {
     const id = await written('cuisine');
     const cookie = await newPlayer();
