@@ -292,6 +292,8 @@ Call this the moment a dig starts. The animation never waits for it. *Private.* 
 ```ts
 interface DigRequest {
   origin: LatLon;
+  /** Made by the browser: 16 to 64 letters, digits, "-" or "_". */
+  requestId?: string;
 }
 interface DigResponse {
   digId: string;
@@ -302,7 +304,9 @@ interface DigResponse {
 }
 ```
 
-Limits: 30 digs in 10 minutes and 300 a day per player.
+- The browser sends the request again if no answer comes, with the same `requestId`. The server then gives the first answer again: same dig, same day, counted once.
+- A `requestId` only ever finds the player's own digs. Two players sending the same one get a dig each.
+- Limits: 30 digs in 10 minutes and 300 a day per player. Repeats don't count.
 
 ### `POST /api/digs/:digId/surface`
 
@@ -360,6 +364,8 @@ interface MyDailyResponse {
   foundWith: string | null;
   /** Whether it is in the passport. */
   claimed: boolean;
+  /** Every sticker found but not peeled that can still be claimed, newest first. Not only today's. */
+  unpeeled: { digId: string; sticker: { image: string; place: string; day: Day } }[];
 }
 ```
 
@@ -382,6 +388,7 @@ interface ClaimResponse {
 
 - Accepted only when that dig's stored result is `found`, it belongs to this player, and today's sticker isn't already theirs. The server never takes a position, distance or time from the browser.
 - What counts is that the dig started on that day. A sticker that was found but not peeled can still be peeled until 48 hours after its day ends.
+- The browser keeps every find until those 48 hours are up, whatever a claim answers.
 - A day that was missed can never be claimed later.
 
 ### `GET /api/stickers/:artId.svg`
@@ -451,7 +458,7 @@ interface PlayerExport {
 | `GET /api/admin/reports` | `{ reports, takenDownByOneReport: { today, limit } }`: the 100 cards reported last, and how many cards a single `unkind` report has taken down today (AI) |
 | `POST /api/admin/cards/:id` `{ action }` | `rewrite`, `restore` or `retire` (AI) |
 | `POST /api/admin/cards` `{ action: 'restore', cardIds }` | Puts up to 100 cards back in one call and clears their reports. Answers `{ restored, skipped }`; a card without a text is skipped (AI) |
-| `GET /api/admin/health` | Database, job, Wikimedia, model and spending status (platform) |
+| `GET /api/admin/health` | Database, job, Wikimedia, model and spending status, and `warnings`: no sticker today, or fewer than 3 of the coming days ready (platform) |
 
 ### `GET /api/health`
 
@@ -826,8 +833,11 @@ All times UTC. Every job can be run twice without harm.
 |---|---|---|
 | 12:00 daily | Fill the reserve: pick, write hints and draw art for any of the next 7 days without a ready sticker | Sticker |
 | 23:00 daily | Check that tomorrow is ready. If not, retry and raise an alert | Sticker |
+| 00:05 daily | Fill today if it is still empty. Otherwise nothing | Sticker |
 | 00:20 daily | Delete digs older than 30 days, expired counters and abandoned players, in small batches | Passport |
 | Sunday 03:00 | Refresh some candidates: article, photo, licence | Data |
+
+When hints fail because of the place (a `HintError`, or the model declining), another place is tried. Any other failure is about the service: that day gets plain hints made in code, and the run stops.
 
 If a day has no ready sticker, `GET /api/daily` says `live: false` and the game goes on without one.
 

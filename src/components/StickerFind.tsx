@@ -1,11 +1,8 @@
-import { useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { DailyDig } from '../data/dailyDigs';
+import { t } from '../i18n';
 import { collectSticker, usePassport } from '../lib/passport';
-
-interface Props {
-  dig: DailyDig;
-}
 
 /** Where the peeled sticker starts, and how far it flies to the passport's corner. */
 interface Flight {
@@ -16,18 +13,39 @@ interface Flight {
   dy: number;
 }
 
+interface PeelProps {
+  image: string;
+  /** What pressing it does, for screen readers. */
+  label: string;
+  /** Takes the sticker. False means it would not come off, and stays where it is. */
+  onPeel: () => boolean | Promise<boolean>;
+  /** Called when the picture cannot be loaded. */
+  onImageError?: () => void;
+  /** Shown beside the sticker while it is still there. */
+  children?: ReactNode;
+}
+
 /**
- * The sticker stuck to the day's bedrock card. Clicking it peels it off: it
- * lifts away from the card, then flies to the bottom-right corner, where the
- * passport is kept on the globe view.
+ * A sticker that can be peeled off whatever it is stuck to. Clicking it lifts
+ * it away, then flings it to the bottom-right corner, where the passport is
+ * kept on the globe view.
  */
-export default function StickerFind({ dig }: Props) {
-  const held = usePassport().some((sticker) => sticker.id === dig.id);
+export function PeelSticker({ image, label, onPeel, onImageError, children }: PeelProps) {
   const [flight, setFlight] = useState<Flight | null>(null);
+  const [state, setState] = useState<'stuck' | 'lifting' | 'gone'>('stuck');
   const button = useRef<HTMLButtonElement>(null);
 
-  const peel = () => {
+  const peel = async () => {
+    if (state !== 'stuck') return;
+    // Measured now: once it is taken, the sticker may be off the page before the next line runs.
     const box = button.current?.getBoundingClientRect();
+    setState('lifting');
+    const taken = await onPeel();
+    if (!taken) {
+      setState('stuck');
+      return;
+    }
+    setState('gone');
     if (box && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setFlight({
         left: box.left,
@@ -37,38 +55,30 @@ export default function StickerFind({ dig }: Props) {
         dy: window.innerHeight - 80 - (box.top + box.height / 2),
       });
     }
-    // Kept at once, so closing the card mid-flight cannot lose it.
-    collectSticker({ id: dig.id, image: dig.sticker, place: dig.name });
   };
 
   return (
-    <div className="sticker-find">
-      {held ? (
-        <p className="sticker-find__note" role="status">
-          <strong>Sticker peeled!</strong> It is in your passport. Open the passport from the globe, at the bottom
-          right, and stick it wherever you like.
-        </p>
-      ) : (
+    <>
+      {state !== 'gone' && (
         <>
           <button
             ref={button}
             type="button"
-            className="sticker"
-            onClick={peel}
-            aria-label={`Peel off the ${dig.name} sticker`}
+            className={state === 'lifting' ? 'sticker sticker--lifting' : 'sticker'}
+            onClick={() => void peel()}
+            aria-label={label}
+            aria-disabled={state === 'lifting'}
           >
-            <img src={dig.sticker} alt="" draggable={false} />
+            <img src={image} alt="" draggable={false} onError={onImageError} />
           </button>
-          <p className="sticker-find__note">
-            <strong>Something is stuck to the bedrock.</strong> Peel it off for your passport!
-          </p>
+          {children}
         </>
       )}
       {flight &&
         createPortal(
           <img
             className="sticker-fly"
-            src={dig.sticker}
+            src={image}
             alt=""
             style={
               {
@@ -83,6 +93,44 @@ export default function StickerFind({ dig }: Props) {
           />,
           document.body,
         )}
+    </>
+  );
+}
+
+interface Props {
+  dig: DailyDig;
+}
+
+/** The permanent sticker stuck to a place's bedrock card, such as Madison's. */
+export default function StickerFind({ dig }: Props) {
+  const held = usePassport().some((sticker) => sticker.id === dig.id);
+  // Kept at once, so closing the card mid-flight cannot lose it.
+  const keep = () => {
+    collectSticker({ id: dig.id, image: dig.sticker, place: dig.name });
+    return true;
+  };
+
+  return (
+    <div className="sticker-find">
+      {held && (
+        <p className="sticker-find__note" role="status">
+          <strong>{t('daily.keepsakePeeled')}</strong> {t('daily.keepsakePeeledNote')}
+        </p>
+      )}
+      {/* Stays mounted once peeled, so that the sticker can finish its flight. */}
+      <Peelable held={held}>
+        <PeelSticker image={dig.sticker} label={t('daily.keepsakePeel', { place: dig.name })} onPeel={keep}>
+          <p className="sticker-find__note">
+            <strong>{t('daily.keepsakeFound')}</strong> {t('daily.keepsakeFoundNote')}
+          </p>
+        </PeelSticker>
+      </Peelable>
     </div>
   );
+}
+
+/** Shows its children unless the sticker was already in the passport when this appeared. */
+function Peelable({ held, children }: { held: boolean; children: ReactNode }) {
+  const [heldAtFirst] = useState(held);
+  return heldAtFirst ? null : children;
 }

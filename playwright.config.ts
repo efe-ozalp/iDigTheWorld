@@ -7,6 +7,14 @@ import { defineConfig, devices } from '@playwright/test';
 const deployed = process.env.E2E_BASE_URL;
 const port = Number(process.env.E2E_PORT ?? 4310);
 
+/**
+ * The daily sticker's test asks the staff preview where to dig, with a made-up
+ * token that only the local build is given. It is added to the build's own
+ * settings, because passing the shell's environment on would write all of it,
+ * real secrets included, into dist/.
+ */
+const staffToken = `printf '\\nADMIN_TOKEN=e2e-admin-token\\n' >> dist/idigtheworld_dev/.dev.vars`;
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 60_000,
@@ -22,7 +30,7 @@ export default defineConfig({
   webServer: deployed
     ? undefined
     : {
-        command: `npm run db:local && npm run build && npx vite preview --port ${port} --strictPort`,
+        command: `npm run db:local && npm run build && ${staffToken} && npx vite preview --port ${port} --strictPort`,
         // Not /api/health: that also needs a live daily sticker, and a fresh database has none.
         url: `http://localhost:${port}/`,
         timeout: 120_000,

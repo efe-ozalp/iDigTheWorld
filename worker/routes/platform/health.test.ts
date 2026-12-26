@@ -71,6 +71,7 @@ describe('GET /api/admin/health', () => {
       environment: 'development',
       databases: { content: { ok: true }, game: { ok: true } },
       daily: { live: true, readyAhead: 1 },
+      warnings: ['Stickers are ready for only 1 of the coming days. Below 3 is too few.'],
       wikimedia: { today: { day: today }, inFlight: 0, pausedUntil: null },
       model: { keySet: false },
       spending: { spent: 0.25, reserved: 0, cap: 1 },
@@ -78,6 +79,16 @@ describe('GET /api/admin/health', () => {
       errors: expect.any(Array),
     });
     for (const secret of [SECRET_PLACE, 'Nowhere', '987654321', '12.3456', '65.4321', 'test-admin-token']) expect(text).not.toContain(secret);
+  });
+
+  it('warns while fewer than three of the coming days are ready, and when today has none', async () => {
+    const warnings = async () => (await (await ask('test-admin-token')).json<{ warnings: string[] }>()).warnings;
+    await addDaily(addDays(today, 3), 'ready');
+    expect(await warnings()).toHaveLength(1);
+    await addDaily(addDays(today, 4), 'ready');
+    expect(await warnings()).toEqual([]);
+    await testEnv.GAME.prepare('DELETE FROM daily WHERE day = ?1').bind(today).run();
+    expect(await warnings()).toEqual(['There is no sticker today.']);
   });
 });
 

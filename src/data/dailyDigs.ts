@@ -2,8 +2,10 @@ import type { LatLon, Topic } from '../../shared/types';
 import { distanceKm } from '../lib/geo';
 
 /**
- * Today's Dig: one place a day hides a sticker on the deepest card of one of
- * its topics. Finding it means digging all the way down to bedrock there.
+ * Permanent stickers: a place that keeps a sticker of its own on the deepest
+ * card of one of its topics, on every day of the year. Finding one means
+ * digging all the way down to bedrock there. They have nothing to do with the
+ * day's hidden sticker, whose place this app is never told (see lib/daily.ts).
  *
  * The sticker pictures are the team's own PNGs in /public/stickers, used
  * exactly as supplied.
@@ -11,7 +13,7 @@ import { distanceKm } from '../lib/geo';
 export interface DailyDig {
   /** Also the sticker's ID in the passport. */
   id: string;
-  /** The place's name, as shown in the "Today's Dig" tag. */
+  /** The place's name. */
   name: string;
   point: LatLon;
   /** The topic whose bedrock card carries the sticker. */
@@ -22,9 +24,9 @@ export interface DailyDig {
 
 declare const __BUILD_ID__: string;
 
-/** One is picked per day. For the demo there is only Madison, so it is always Madison. */
-const DAILY_DIGS: readonly DailyDig[] = [
+const KEEPSAKES: readonly DailyDig[] = [
   {
+    // The first of them all, from MadHacks 2026.
     id: 'madison',
     name: 'Madison',
     point: { lat: 43.0747, lon: -89.3842 },
@@ -33,18 +35,10 @@ const DAILY_DIGS: readonly DailyDig[] = [
   },
 ];
 
-/** How close a spot must be to count as the day's place. */
+/** How close a spot must be to count as the sticker's place. */
 const NEAR_KM = 40;
 
-/** The day's place. It changes at local midnight and is the same for everyone on a given date. */
-export function todaysDig(now = new Date()): DailyDig {
-  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000);
-  // Scramble the day number so consecutive days do not simply walk the list in order.
-  const pick = Math.abs(Math.floor(Math.sin(day * 12.9898) * 43758.5453)) % DAILY_DIGS.length;
-  return DAILY_DIGS[pick];
-}
-
-/** Whether a spot on the globe is the day's place. */
-export function isDailyDig(dig: DailyDig, point: LatLon): boolean {
-  return distanceKm(dig.point, point) <= NEAR_KM;
+/** The permanent sticker kept at a spot under a topic, if there is one. */
+export function keepsakeAt(point: LatLon, topic: Topic): DailyDig | undefined {
+  return KEEPSAKES.find((one) => one.topic === topic && distanceKm(one.point, point) <= NEAR_KM);
 }

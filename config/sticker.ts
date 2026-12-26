@@ -6,6 +6,8 @@ export const sticker = {
   minDigMs: 1000,
   /** How far ahead picks are kept ready. */
   reserveDays: 7,
+  /** With fewer of the coming days ready than this, the staff health page warns. */
+  lowReserveDays: 3,
 
   noRepeatDays: 90,
   /** No two stickers in the same UN subregion within this many days. */
