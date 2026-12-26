@@ -130,6 +130,8 @@ const article = {
 };
 const picture = (title: string, licence: string) => ({
   title: `File:${title}`,
+  // What Commons itself says of its own files.
+  imagerepository: 'local',
   imageinfo: [
     {
       url: `https://upload.wikimedia.org/${title}`,

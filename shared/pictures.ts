@@ -32,8 +32,6 @@ export interface ImageInfo {
 
 export interface PicturePage {
   title: string;
-  /** "shared" for a file on Commons; "local" for one kept on a single Wikipedia, which is often not free. */
-  imagerepository?: string;
   imageinfo?: ImageInfo[];
 }
 
@@ -102,7 +100,8 @@ export function licenceOf(info: ImageInfo): string | null {
 export function isUsable(page: PicturePage, info: ImageInfo): boolean {
   const shape = info.width / info.height;
   if (info.mime !== 'image/jpeg' || info.width < 1000 || shape < 1.15 || shape > 2.6) return false;
-  if (page.imagerepository === 'local' || !licenceOf(info)) return false;
+  // A file kept on a single Wikipedia instead of on Commons is often there because it is not free.
+  if (!info.descriptionurl.startsWith('https://commons.wikimedia.org/') || !licenceOf(info)) return false;
   if (!isPossible(page.title)) return false;
   const described = `${field(info, 'Artist')} ${field(info, 'ImageDescription').slice(0, 300)}`;
   return !DESCRIBED_AS_NOT_A_VIEW.test(described) && !NOT_FOR_CHILDREN.test(`${page.title.replace(/_/g, ' ')} ${described}`);
