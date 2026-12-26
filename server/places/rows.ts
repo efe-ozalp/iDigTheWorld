@@ -24,6 +24,12 @@ export interface PlaceRow {
   clock: 'own' | 'map' | 'ship';
   trying_until: number | null;
   rest_until: number | null;
+  /** An admin has hidden the words. See takedowns.ts. */
+  text_hidden?: number;
+  /** The photo in the details has been banned since it was stored. */
+  photo_banned?: number;
+  /** Some photo has been banned here. */
+  has_ban?: number;
 }
 
 /** What has been written about a place, as kept in the details column. */
@@ -36,7 +42,16 @@ export interface Details {
   partial?: true;
 }
 
-export const readDetails = (row: PlaceRow): Details | null => (row.details ? (JSON.parse(row.details) as Details) : null);
+export const storedDetails = (row: PlaceRow): Details | null => (row.details ? (JSON.parse(row.details) as Details) : null);
+
+/** The same without anything an admin has taken down. This is what may be shown. */
+export function readDetails(row: PlaceRow): Details | null {
+  const details = storedDetails(row);
+  if (!details) return null;
+  if (row.text_hidden) Object.assign(details, { summary: '', summaryUrl: '', facts: [] });
+  if (row.photo_banned) details.photo = null;
+  return details;
+}
 
 /** Ships keep nautical time: one hour per 15° of longitude. IANA writes UTC+6 as "Etc/GMT-6". */
 export function nauticalZone(lon: number): string {
@@ -92,8 +107,15 @@ export function settled<Row extends PlaceRow>(row: Row): Row {
   return disputed ? withoutCountry(renamed, disputed) : renamed;
 }
 
+/** How every row is read, so that nothing taken down gets past. */
+export const SELECT_PLACE = `SELECT p.*,
+  EXISTS (SELECT 1 FROM hidden_texts h WHERE h.place_id = p.place_id) AS text_hidden,
+  EXISTS (SELECT 1 FROM banned_photos b WHERE b.page_url = json_extract(p.details, '$.photo.pageUrl')) AS photo_banned,
+  EXISTS (SELECT 1 FROM banned_photos b WHERE b.place_id = p.place_id) AS has_ban
+  FROM places p`;
+
 export async function readPlace(db: D1Database, placeId: string): Promise<PlaceRow | null> {
-  const row = await db.prepare('SELECT * FROM places WHERE place_id = ?1').bind(placeId).first<PlaceRow>();
+  const row = await db.prepare(`${SELECT_PLACE} WHERE p.place_id = ?1`).bind(placeId).first<PlaceRow>();
   return row && settled(row);
 }
 

@@ -458,6 +458,7 @@ interface PlayerExport {
 | `GET /api/admin/reports` | `{ reports, takenDownByOneReport: { today, limit } }`: the 100 cards reported last, and how many cards a single `unkind` report has taken down today (AI) |
 | `POST /api/admin/cards/:id` `{ action }` | `rewrite`, `restore` or `retire` (AI) |
 | `POST /api/admin/cards` `{ action: 'restore', cardIds }` | Puts up to 100 cards back in one call and clears their reports. Answers `{ restored, skipped }`; a card without a text is skipped (AI) |
+| `POST /api/admin/places/:id` `{ action, photo? }` | `hide-text`, `show-text`, `ban-photo`, `allow-photo` or `look`. Hides a place's encyclopedia text, or bans the photo it shows now, until it is undone: fetching the place again brings nothing back. A hidden text is not given to the card writer either, and a banned photo is banned for every place. `allow-photo` lifts one ban (`photo` is its Commons page) or all of them. Answers `{ placeId, name, textHidden, summary, photo, bannedPhotos }`. **Browsers keep `/api/place` for a day**, so somebody who has just been there may see the old page until then. Cards already written from the text stay: use the card actions for those (data) |
 | `GET /api/admin/health` | Database, job, Wikimedia, model and spending status, and `warnings`: no sticker today, or fewer than 3 of the coming days ready (platform) |
 
 ### `GET /api/health`

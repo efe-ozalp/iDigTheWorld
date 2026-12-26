@@ -16,9 +16,10 @@ export function sentences(text: string): string[] {
 /**
  * The opening of an article is the summary, and the sentences after it are the
  * facts. A short article gives up only its first sentence as the summary.
+ * A sentence that does not suit is left out, and the next one takes its place.
  */
-export function openingOf(extract: string, maxFacts = 4): { summary: string; facts: string[] } {
-  const lines = sentences(extract.replace(/\s*\((?:[^()]|\([^()]*\))*(?:listen|pronounced|\[)(?:[^()]|\([^()]*\))*\)/gi, ''));
+export function openingOf(extract: string, suits: (sentence: string) => boolean = () => true, maxFacts = 4): { summary: string; facts: string[] } {
+  const lines = sentences(extract.replace(/\s*\((?:[^()]|\([^()]*\))*(?:listen|pronounced|\[)(?:[^()]|\([^()]*\))*\)/gi, '')).filter(suits);
   const lead = lines.length >= 4 ? 2 : 1;
   return { summary: lines.slice(0, lead).join(' '), facts: lines.slice(lead, lead + maxFacts).filter((line) => line.length <= 320) };
 }

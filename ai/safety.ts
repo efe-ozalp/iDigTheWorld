@@ -101,7 +101,8 @@ const besideAName = (text: string, start: number, end: number) =>
   /(?<!\p{L})(?!(?:The|An?|This|That|Every|Some|Any|No|Another|One|Stupid|Dirty|Filthy)[ -])\p{Lu}[\p{L}\p{M}'’]+[ -]$/u.test(text.slice(0, start)) ||
   /^[ -]\p{Lu}\p{Ll}/u.test(text.slice(end));
 
-function unsuitableWord(original: string): string | null {
+/** The first word in a text that has no place on a page for children, or null. */
+export function unsuitableWord(original: string): string | null {
   const text = original.normalize('NFC').replace(harmless, ' ');
   const found = never.exec(text)?.[0];
   if (found) return found;
