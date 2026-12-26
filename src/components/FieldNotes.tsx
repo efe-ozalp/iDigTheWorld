@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from 'react';
+import { t } from '../i18n';
 import type { NotesSection } from '../lib/fieldNotes';
 
 interface Props {
@@ -13,17 +14,17 @@ const CLOSE_DELAY_MS = 300;
 function Notes({ sections }: { sections: readonly NotesSection[] }) {
   return (
     <div className="notes">
-      <p className="notes__title">Field notes</p>
+      <p className="notes__title">{t('common.notes')}</p>
       {sections.map((section) => (
         <section key={section.id} className="notes__section">
           <h3 className="notes__heading">{section.heading}</h3>
 
           {section.kind === 'summary' && (
             <>
-              <p className="notes__summary">{section.text}</p>
+              <p className="notes__summary" dir="auto">{section.text}</p>
               {section.source && (
                 <p className="notes__source">
-                  Source:{' '}
+                  {t('common.notes.source')}{' '}
                   <a href={section.source.url} target="_blank" rel="noreferrer">
                     {section.source.label}
                   </a>
@@ -35,7 +36,7 @@ function Notes({ sections }: { sections: readonly NotesSection[] }) {
           {section.kind === 'facts' && (
             <ol className="notes__facts">
               {section.facts.map((fact, i) => (
-                <li key={fact}>
+                <li key={fact} dir="auto">
                   <span className="notes__marker">{i + 1}</span>
                   {fact}
                 </li>
@@ -48,7 +49,7 @@ function Notes({ sections }: { sections: readonly NotesSection[] }) {
               {section.rows.map((row) => (
                 <div key={row.label}>
                   <dt>{row.label}</dt>
-                  <dd>{row.value}</dd>
+                  <dd dir="auto">{row.value}</dd>
                 </div>
               ))}
             </dl>
@@ -95,22 +96,33 @@ export default function FieldNotes({ sections, compact }: Props) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, close]);
 
+  // The sheet covers the page, so the keyboard goes into it and comes back out.
+  const opener = useRef<HTMLButtonElement>(null);
+  const closer = useRef<HTMLButtonElement>(null);
+  const wasPinned = useRef(false);
+  useEffect(() => {
+    if (compact && pinned) closer.current?.focus();
+    else if (compact && wasPinned.current) opener.current?.focus();
+    wasPinned.current = pinned;
+  }, [compact, pinned]);
+
   if (compact) {
     return (
       <>
         <button
           type="button"
+          ref={opener}
           className="btn notes-button"
           aria-expanded={pinned}
           aria-controls={id}
           onClick={() => setPinned(!pinned)}
         >
-          Field notes
+          {t('common.notes')}
         </button>
         {pinned && (
-          <div className="sheet" id={id} role="dialog" aria-label="Field notes">
-            <button type="button" className="btn btn--small sheet__close" onClick={close}>
-              Close
+          <div className="sheet" id={id} role="dialog" aria-label={t('common.notes')}>
+            <button type="button" ref={closer} className="btn btn--small sheet__close" onClick={close}>
+              {t('common.close')}
             </button>
             <Notes sections={sections} />
           </div>
@@ -148,10 +160,10 @@ export default function FieldNotes({ sections, compact }: Props) {
         aria-controls={id}
         onClick={() => (pinned ? close() : setPinned(true))}
       >
-        <span className="scroll__tag">Field notes</span>
+        <span className="scroll__tag">{t('common.notes')}</span>
       </button>
 
-      <div className="scroll__paper" id={id} role="region" aria-label="Field notes" inert={!open}>
+      <div className="scroll__paper" id={id} role="region" aria-label={t('common.notes')} inert={!open}>
         <div className="scroll__page">
           <Notes sections={sections} />
         </div>

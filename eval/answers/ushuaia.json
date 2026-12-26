@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The town at the bottom of the map",
+    "hook": {
+      "text": "Ushuaia calls itself the southernmost city in the world. It lies on the Beagle Channel, with mountains behind it, on the large island of Tierra del Fuego.",
+      "source": 1,
+      "quote": "Ushuaia claims the title of the world's southernmost city"
+    },
+    "facts": [
+      {
+        "text": "The Yaghan people, also known as Yámana, lived here long before there was a town. The name Ushuaia comes from their language.",
+        "source": 1,
+        "quote": "using the native Yámana name for the area"
+      },
+      {
+        "text": "The Beagle Channel is named after a British ship, HMS Beagle. The ship first came here on 29 January 1833, with Captain Robert FitzRoy in command.",
+        "source": 1,
+        "quote": "first reached the channel on January 29, 1833"
+      },
+      {
+        "text": "For a long time Ushuaia was a prison town. Argentina planned a penal colony here so that more of its own people would live in the far south.",
+        "source": 1,
+        "quote": "promoted the establishment of a penal colony for re-offenders"
+      }
+    ],
+    "subtopics": [
+      "Yámana",
+      "Beagle Channel",
+      "HMS Beagle"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look for a town in a wide bay, far in the south of the world. Mountains and a glacier stand behind it, and a channel of the sea lies in front.",
+      "source": 1,
+      "quote": "located on the shores of the Beagle Channel surrounded by the mountain range of the Martial Glacier"
+    },
+    "culture": {
+      "text": "The Yaghan people lived here first. Later came missionaries, people looking for gold that was not there, and prisoners.",
+      "source": 1,
+      "quote": "many gold prospectors came to Ushuaia following rumors of large gold fields, which proved to be false"
+    },
+    "giveaway": {
+      "text": "No city in the world lies further south, or so this one says. Many ships and travellers on their way to Antarctica set out from here.",
+      "source": 1,
+      "quote": "claims the title of the world's southernmost city"
+    },
+    "antipode": "Start your hole on land, about 130 km west of Bagdarin, Russia."
+  },
+  "guesses": [
+    "Punta Arenas, Magallanes, Chile",
+    "Queenstown, Otago, New Zealand",
+    "Puerto Williams, Chile"
+  ]
+}

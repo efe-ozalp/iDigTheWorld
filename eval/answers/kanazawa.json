@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Gardens, tea houses and secret doors",
+    "hook": {
+      "text": "Kanazawa was one of the few large Japanese cities that was not bombed from the air in World War II. Many of its old buildings are still standing.",
+      "source": 1,
+      "quote": "Kanazawa was one of the few major Japanese cities to be spared destruction by air raids during World War II"
+    },
+    "facts": [
+      {
+        "text": "Kenrokuen is counted as one of the \"three great gardens of Japan\". In winter its trees are held up by ropes tied in the shape of a cone, so that heavy wet snow does not break the branches.",
+        "source": 1,
+        "quote": "ropes attached in a conical array to trees to support the branches under the weight of the heavy wet snow"
+      },
+      {
+        "text": "The temple Myōryū-ji is nicknamed the Ninja Temple. It has hidden doors, secret passages and escape routes. A local legend says rulers could hide there in times of danger.",
+        "source": 1,
+        "quote": "an amalgamation of traditional temple architecture, hidden doors, passageways, and hidden escape routes"
+      },
+      {
+        "text": "Old houses in the city are often long and thin. People paid tax on the width of the front of a house, so a narrow front was cheaper.",
+        "source": 1,
+        "quote": "Houses were taxed on the width of the frontage, leading to the development of many long, thin houses."
+      }
+    ],
+    "subtopics": [
+      "Kenrokuen",
+      "Ninja Temple",
+      "Higashi Chaya District"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look in the east of Asia for a city where winter brings heavy, wet snow.",
+      "source": 1,
+      "quote": "under the weight of the heavy wet snow"
+    },
+    "culture": {
+      "text": "A feudal lord once lived in the castle here. Houses were taxed on the width of their fronts, so people built them long and thin.",
+      "source": 1,
+      "quote": "Houses were taxed on the width of the frontage, leading to the development of many long, thin houses."
+    },
+    "giveaway": {
+      "text": "In winter the trees of its famous garden are held up by cones of rope. Nearby stands a temple full of hidden doors, nicknamed after the ninja.",
+      "source": 1,
+      "quote": "hidden doors, passageways, and hidden escape routes"
+    },
+    "antipode": "Start your hole at sea, in the Atlantic Ocean, south of the Equator."
+  },
+  "guesses": [
+    "Sapporo, Hokkaido, Japan",
+    "Harbin, Heilongjiang, China",
+    "Niigata, Japan"
+  ]
+}

@@ -1,8 +1,11 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { MAX_TOPIC_DEPTH, type Place, type Topic, type TopicCard } from '../../shared/types';
-import { getCard, type CardResult } from '../lib/ai';
 import type { DailyDig } from '../data/dailyDigs';
+import { t } from '../i18n';
+import { getCard, type CardResult } from '../lib/ai';
 import { findCard } from '../lib/cards';
+import CardFootnote, { ExtractFootnote, siteName } from './cards/CardFootnote';
+import CardWaiting from './cards/CardWaiting';
 import StickerFind from './StickerFind';
 
 interface Props {
@@ -13,7 +16,7 @@ interface Props {
   topicName: string;
   /** Encyclopedia text about the place, which the cards are written from. */
   grounding: string;
-  /** Cards already written for this place; these are shown without asking the model. */
+  /** Cards that come with the app for its sample digs. Shown when the server has none. */
   prepared: readonly TopicCard[];
   /** Where the card sits on a wide screen. */
   position?: CSSProperties;
@@ -35,45 +38,52 @@ export default function TopicCards({ place, topic, topicName, grounding, prepare
   // earlier card can never be shown under a newer one.
   const trailKey = trail.join(' > ');
   const [loaded, setLoaded] = useState<{ key: string; result: CardResult } | null>(null);
-  const ready = findCard(prepared, place.name, trail);
   useEffect(() => {
-    if (ready) return;
     let current = true;
-    void getCard(place, trail, grounding).then((result) => {
-      if (current) setLoaded({ key: trailKey, result });
+    void getCard(place, trail, grounding).then((answer) => {
+      const sample = answer.kind === 'card' ? undefined : findCard(prepared, place.name, trail);
+      if (current) setLoaded({ key: trailKey, result: sample ? { kind: 'card', card: sample } : answer });
     });
     return () => {
       current = false;
     };
     // The trail's contents are captured by trailKey.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [place, trailKey, grounding, ready]);
+  }, [place, trailKey, grounding, prepared]);
+  const result = loaded?.key === trailKey ? loaded.result : null;
 
-  const result: CardResult | null = ready ? { kind: 'card', card: ready } : loaded?.key === trailKey ? loaded.result : null;
+  // A long card may have been scrolled; the next one starts at its top.
+  const plate = useRef<HTMLElement>(null);
+  useEffect(() => {
+    plate.current?.scrollTo({ top: 0 });
+  }, [trailKey]);
 
   return (
-    <aside className={`topic-plate topic-plate--${topic}`} style={position} aria-label={`${topicName} card`}>
+    <aside
+      ref={plate}
+      className={`topic-plate topic-plate--${topic}`}
+      style={position}
+      aria-label={t('cards.label', { topic: topicName })}
+    >
       <div className="topic-plate__bar">
-        <p className="eyebrow">
-          {topicName} · layer {depth} of {MAX_TOPIC_DEPTH}
-        </p>
+        <p className="eyebrow">{t('cards.layer', { topic: topicName, depth, max: MAX_TOPIC_DEPTH })}</p>
         <div className="topic-plate__buttons">
           {depth > 1 && (
             <button type="button" className="btn btn--small" onClick={() => setTrail(trail.slice(0, -1))}>
-              Back up
+              {t('cards.back')}
             </button>
           )}
           <button type="button" className="btn btn--small" onClick={onClose}>
-            Close
+            {t('cards.close')}
           </button>
         </div>
       </div>
 
       {depth > 1 && <p className="topic-plate__trail">{trail.slice(1).join(' › ')}</p>}
 
-      <div aria-live="polite">
+      <div aria-live="polite" aria-busy={result === null}>
         {result === null ? (
-          <p className="topic-plate__hook topic-plate__digging">Digging…</p>
+          <CardWaiting key={trailKey} subject={depth > 1 ? trail[depth - 1] : place.name} />
         ) : result.kind === 'card' ? (
           <>
             <h3 className="topic-plate__title">{result.card.title}</h3>
@@ -89,16 +99,16 @@ export default function TopicCards({ place, topic, topicName, grounding, prepare
                 {sticker && <StickerFind dig={sticker} />}
                 <div className="topic-plate__bedrock">
                   <p>
-                    <strong>You’ve hit bedrock.</strong> This is as deep as the digging goes here.
+                    <strong>{t('cards.bedrock')}</strong> {t('cards.bedrockText')}
                   </p>
                   <button type="button" className="btn btn--small" onClick={() => setTrail([topic])}>
-                    Back to the top
+                    {t('cards.toTop')}
                   </button>
                 </div>
               </>
             ) : (
               <div className="topic-plate__deeper">
-                <p className="topic-plate__next">Dig deeper:</p>
+                <p className="topic-plate__next">{t('cards.deeper')}</p>
                 {result.card.subtopics.map((subtopic) => (
                   <button key={subtopic} type="button" className="btn btn--small" onClick={() => setTrail([...trail, subtopic])}>
                     {subtopic}
@@ -106,14 +116,24 @@ export default function TopicCards({ place, topic, topicName, grounding, prepare
                 ))}
               </div>
             )}
+
+            {'sources' in result.card && <CardFootnote key={result.card.id} card={result.card} />}
+          </>
+        ) : result.kind === 'encyclopedia' ? (
+          <>
+            <p className="card-extract__label">{t('cards.extract')}</p>
+            <h3 className="topic-plate__title">{result.card.title}</h3>
+            <p className="card-extract__text">{result.card.text}</p>
+            <p className="topic-plate__next">{t('cards.extractNote', { site: siteName(result.card.source.site) })}</p>
+            <ExtractFootnote sources={[result.card.source]} />
           </>
         ) : (
           <>
-            <p className="topic-plate__hook">{result.text}</p>
-            <p className="topic-plate__next">
-              The guide could not be reached, so this is the encyclopedia entry for {place.name}. Close the card and
-              open it again to retry.
-            </p>
+            <p className="card-extract__label">{t('cards.extract')}</p>
+            <h3 className="topic-plate__title">{place.name}</h3>
+            <p className="card-extract__text">{result.text}</p>
+            <p className="topic-plate__next">{t('cards.summaryNote', { place: place.name })}</p>
+            {result.url && <ExtractFootnote sources={[{ title: place.name, url: result.url }]} />}
           </>
         )}
       </div>

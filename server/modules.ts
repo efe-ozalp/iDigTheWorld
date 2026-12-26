@@ -36,13 +36,16 @@ export interface PlayerModule {
 
 /** server/places.ts, owner: data */
 export interface PlaceModule {
-  at(point: LatLon, ctx: Ctx): Promise<{ place: Place; facts: string[]; thin: boolean }>;
+  /** With wait false it answers at once, and fetches the words and picture of a new place after the reply. */
+  at(point: LatLon, ctx: Ctx, options?: { wait?: boolean }): Promise<{ place: Place; facts: string[]; thin: boolean }>;
   byId(placeId: PlaceId, ctx: Ctx): Promise<Place | null>;
   /** Up to 100 at once, for the passport's stamps. Unknown ids are left out. */
   many(placeIds: PlaceId[], ctx: Ctx): Promise<Map<PlaceId, Place>>;
-  nearestCoast(point: LatLon, ctx: Ctx): Promise<{ place: Place; facts: string[]; thin: boolean; distanceKm: number } | null>;
+  nearestCoast(point: LatLon, ctx: Ctx, options?: { wait?: boolean }): Promise<{ place: Place; facts: string[]; thin: boolean; distanceKm: number } | null>;
   /** Text to write from, best first, at most about 3,500 tokens. Fetched once, then stored. */
   sources(placeId: PlaceId, topicPath: string[], ctx: Ctx): Promise<SourceText[]>;
+  /** Every name the place and its region go by, for the check that a hint gives nothing away. */
+  aliases(placeId: PlaceId, ctx: Ctx): Promise<string[]>;
 }
 export interface SourceText extends CardSource {
   body: string;

@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The town that gold built",
+    "hook": {
+      "text": "In August 1896 a gold rush began on the Klondike. By 1898 about 16,000 people or more had crowded into Dawson City, and by 1899 it was already over.",
+      "source": 1,
+      "quote": "with a population of 16,000–17,000 from all over by 1898"
+    },
+    "facts": [
+      {
+        "text": "Long before the gold rush, Hän-speaking people hunted and gathered here. Their fishing camp, Tr'ochëk, stood where the Klondike River meets the Yukon River.",
+        "source": 1,
+        "quote": "The heart of their land was Tr'ochëk, a fishing camp at the confluence of the Klondike River and the Yukon River"
+      },
+      {
+        "text": "The town had bad luck with fire and water. Fires destroyed the centre in 1897, 1899 and 1900, and floods came back again and again.",
+        "source": 1,
+        "quote": "Fires had destroyed the downtown in 1897, 1899 and 1900"
+      },
+      {
+        "text": "In 1978 builders dug up more than 500 old films. The frozen ground, called permafrost, had preserved them since the days of silent cinema.",
+        "source": 1,
+        "quote": "uncovered a forgotten collection of more than 500 discarded films"
+      }
+    ],
+    "subtopics": [
+      "Klondike Gold Rush",
+      "Dawson Film Find",
+      "Tr'ochëk"
+    ]
+  }
+}

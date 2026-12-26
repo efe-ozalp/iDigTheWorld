@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "A sea without a shore",
+    "hook": {
+      "text": "The Sargasso Sea is the only named sea in the world that touches no land. Four currents of the Atlantic Ocean flow around it, and brown seaweed floats on its calm blue water.",
+      "source": 1,
+      "quote": "It is the only named sea without land boundaries."
+    },
+    "facts": [
+      {
+        "text": "The seaweed is called Sargassum, and it drifts in huge masses on the surface. A small frogfish, the sargassum fish, is made to blend in with it.",
+        "source": 1,
+        "quote": "a species of frogfish specially adapted to blend in among the sargassum seaweed"
+      },
+      {
+        "text": "European eels hatch here and then travel all the way to Europe. When they are grown, they swim back to the Sargasso Sea to lay their own eggs.",
+        "source": 1,
+        "quote": "the matured eel migrates back to the Sargasso Sea to spawn and lay eggs"
+      },
+      {
+        "text": "The water is so clear that you can see up to 60 metres down.",
+        "source": 1,
+        "quote": "with underwater visibility of up to 60 m (200 ft)"
+      }
+    ],
+    "subtopics": [
+      "Sargassum",
+      "European eel",
+      "Loggerhead sea turtles"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look for calm, very clear blue water, far out in one of the great oceans, where there is often hardly any wind.",
+      "source": 1,
+      "quote": "due to the often-calm winds of the horse latitudes"
+    },
+    "culture": {
+      "text": "Eels hatch here and swim to rivers on two continents. Years later they come all the way back to lay their eggs. Long ago, sailing ships were stuck here without wind.",
+      "source": 1,
+      "quote": "as they grow they travel to Europe or the east coast of North America"
+    },
+    "giveaway": {
+      "text": "No coast touches this sea. Four ocean currents are its only borders, and golden-brown seaweed floats on it in great masses.",
+      "source": 1,
+      "quote": "It is the only named sea without land boundaries."
+    },
+    "antipode": "Start your hole at sea, in the Indian Ocean, about 36 km south-west of Kalbarri, Australia."
+  },
+  "guesses": [
+    "South Pacific Gyre, Pacific Ocean",
+    "Coral Sea, Pacific Ocean",
+    "Gulf of Guinea, Atlantic Ocean"
+  ]
+}

@@ -14,7 +14,11 @@ export default defineConfig({
                 // Fixed values, so a developer's own .env.local can never change a result or be used up.
                 AI_PROVIDER: 'anthropic',
                 ANTHROPIC_API_KEY: '',
-                DATABRICKS_TOKEN: '',
+                ANTHROPIC_MODEL: 'claude-haiku-5-5',
+                ANTHROPIC_CHECK_MODEL: 'claude-haiku-5-5',
+                ANTHROPIC_HINT_MODEL: 'claude-sonnet-5-6',
+                ANTHROPIC_BASE_URL: '',
+                AI_DAILY_CAP_USD: '',
                 COOKIE_SECRET: 'test-cookie-secret',
                 NETWORK_SALT: 'test-network-salt',
                 ADMIN_TOKEN: 'test-admin-token',

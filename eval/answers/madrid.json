@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Small dishes to share",
+    "hook": {
+      "text": "People have moved to Madrid from all over Spain since the time of King Felipe II. They brought their recipes with them, so the food of the city is a mixture.",
+      "source": 1,
+      "quote": "developed, in part, by mass migration to the capital city starting during the reign of King Felipe II"
+    },
+    "facts": [
+      {
+        "text": "Eating tapas means going to several bars and ordering small dishes in each. Everyone in the group shares them.",
+        "source": 1,
+        "quote": "This is the practice of visiting several bars and ordering a number of small, varied dishes"
+      },
+      {
+        "text": "Cocido madrileño is a stew of chickpeas, meat and vegetables. It comes to the table in three courses, and the first is a soup made from the broth.",
+        "source": 1,
+        "quote": "the dish is served in three courses"
+      },
+      {
+        "text": "Almost every bar in Madrid can make you a bocadillo de calamares. It is a sandwich filled with rings of fried squid.",
+        "source": 1,
+        "quote": "A bocadillo of fried squid rings that can be ordered in practically every bar."
+      }
+    ],
+    "subtopics": [
+      "Cocido madrileño",
+      "Bocadillo de calamares",
+      "Patatas bravas"
+    ]
+  }
+}

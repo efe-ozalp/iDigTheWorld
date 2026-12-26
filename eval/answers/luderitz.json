@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "From small bay to diamond rush",
+    "hook": {
+      "text": "Lüderitz lies on one of the least welcoming coasts in Africa. Sailors, traders and diamond hunters all came here, and each left a mark on the town.",
+      "source": 1,
+      "quote": "It lies on one of the least hospitable coasts in Africa."
+    },
+    "facts": [
+      {
+        "text": "The Portuguese sailor Bartolomeu Dias came to this bay in 1487. He named it Angra Pequena, which means \"small bay\", and set up a stone cross.",
+        "source": 1,
+        "quote": "He named the bay Angra Pequena (Portuguese: Small Bay) and erected a padrão (stone cross)"
+      },
+      {
+        "text": "From 1905 to 1907, German authorities held Herero and Nama people in a camp on Shark Island and forced them to work. Between 1,000 and 3,000 people died there.",
+        "source": 1,
+        "quote": "Between 1,000 and 3,000 Africans from the Herero and Nama tribes died here"
+      },
+      {
+        "text": "In 1908 a railway worker, Zacharias Lewala, found a diamond in the sand nearby. The village of Kolmanskop grew up there, with a theatre and an ice factory. Today it is a ghost town.",
+        "source": 2,
+        "quote": "a railroad worker Zacharias Lewala found a diamond while working in this area"
+      }
+    ],
+    "subtopics": [
+      "Kolmanskop",
+      "Shark Island",
+      "Bartolomeu Dias"
+    ]
+  }
+}

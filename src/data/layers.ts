@@ -1,5 +1,6 @@
 /**
- * The Earth's four main layers and the timetable of a dig through them.
+ * The Earth's four main layers and the timetable of a dig through them. What is
+ * said about each layer is in src/i18n, under "common.dig." and its id.
  *
  * Depths follow the standard reference model of the Earth's interior.
  * Temperatures are textbook approximations: estimates for the deep Earth vary
@@ -14,11 +15,6 @@ export interface Layer {
   id: LayerId;
   /** The callout number printed on the diagram. */
   number: number;
-  name: string;
-  /** What the layer is made of, in a few words. */
-  state: string;
-  /** One line worth remembering. */
-  fact: string;
   /** Depth below the surface of the layer's upper and lower boundaries, in km. */
   topKm: number;
   bottomKm: number;
@@ -41,9 +37,6 @@ export const LAYERS: readonly Layer[] = [
   {
     id: 'crust',
     number: 1,
-    name: 'Crust',
-    state: 'solid rock',
-    fact: 'About 35 km thick under the continents and 5 to 10 km under the oceans. It is about 1% of Earth’s volume.',
     topKm: 0,
     bottomKm: 35,
     topC: 15,
@@ -56,9 +49,6 @@ export const LAYERS: readonly Layer[] = [
   {
     id: 'mantle',
     number: 2,
-    name: 'Mantle',
-    state: 'hot rock that slowly flows',
-    fact: 'Solid, yet it flows a few centimetres a year. It makes up about 84% of Earth’s volume.',
     topKm: 35,
     bottomKm: 2890,
     topC: 800,
@@ -71,9 +61,6 @@ export const LAYERS: readonly Layer[] = [
   {
     id: 'outer-core',
     number: 3,
-    name: 'Outer core',
-    state: 'liquid iron and nickel',
-    fact: 'About 2,260 km thick. Its motion generates Earth’s magnetic field.',
     topKm: 2890,
     bottomKm: 5150,
     topC: 3700,
@@ -86,9 +73,6 @@ export const LAYERS: readonly Layer[] = [
   {
     id: 'inner-core',
     number: 4,
-    name: 'Inner core',
-    state: 'solid iron and nickel',
-    fact: 'About 1,220 km in radius, and kept solid by pressure. At its centre, every direction is up.',
     topKm: 5150,
     bottomKm: EARTH_RADIUS_KM,
     topC: 5000,

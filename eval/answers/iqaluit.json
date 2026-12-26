@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Icebergs off a tundra city",
+    "hook": {
+      "text": "Iqaluit is the northernmost city in Canada. It lies on Baffin Island, among the Everett Mountains, and its winters are long and cold.",
+      "source": 1,
+      "quote": "Iqaluit is the northernmost city in Canada"
+    },
+    "facts": [
+      {
+        "text": "Icebergs are a common sight here. They drift in from Davis Strait.",
+        "source": 1,
+        "quote": "icebergs from Davis Strait are a common sighting"
+      },
+      {
+        "text": "For eight months of the year, the average temperature stays below freezing. The summers are short and cool.",
+        "source": 1,
+        "quote": "Average monthly temperatures are below freezing for eight months of the year."
+      },
+      {
+        "text": "The cold, deep water of the Labrador Current flows past Baffin Island and helps to keep the city cold.",
+        "source": 1,
+        "quote": "influenced by the cold deep waters of the Labrador Current"
+      }
+    ],
+    "subtopics": [
+      "Davis Strait",
+      "Labrador Current",
+      "Frobisher Bay"
+    ]
+  }
+}

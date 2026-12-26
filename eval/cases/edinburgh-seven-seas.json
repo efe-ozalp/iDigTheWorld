@@ -1,0 +1,38 @@
+{
+  "place": {
+    "placeId": "gn:3370684",
+    "name": "Edinburgh of the Seven Seas",
+    "region": "Tristan da Cunha",
+    "country": "Saint Helena",
+    "countryCode": "SH",
+    "lat": -37.0674,
+    "lon": -12.3112,
+    "isOcean": false,
+    "summary": "",
+    "photoUrl": "",
+    "photoCredit": ""
+  },
+  "topicPath": [
+    "history"
+  ],
+  "sources": [
+    {
+      "title": "Edinburgh of the Seven Seas",
+      "url": "https://en.wikipedia.org/wiki/Edinburgh_of_the_Seven_Seas",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1375810259,
+      "body": "Edinburgh of the Seven Seas (ESS), known locally as The Settlement or The Village, is a small village and the only settlement on the remote island of Tristan da Cunha, a part of the British Overseas Territory of Saint Helena, Ascension and Tristan da Cunha in the South Atlantic Ocean. It is one of the most remote permanent settlements in the world, lying 2,434 kilometres (1,512 mi) away from Jamestown, St. Helena, the nearest settlement to the village.\n== History ==\nThe settlement was founded on the island of Tristan da Cunha in 1816 by Sergeant William Glass from Kelso, Scottish Borders, who named it after Prince Alfred, Duke of Edinburgh, the second son of Queen Victoria, in honour of his visit to the island in 1867 following the United Kingdom's annexation of Tristan da Cunha.\nA military garrison was maintained on the islands to assist in guarding against French attempts to rescue Napoleon, who was briefly imprisoned on Saint Helena. The garrison remained until the end of World War II.\nThe settlement was damaged in a volcanic eruption on the island in 1961, destroying the island's original crayfish factory and forcing the population to evacuate to Calshot, United Kingdom (UK); most islanders returned in 1963. The village's harbour was subsequently named Calshot Harbour after the British town.\nEdinburgh of the Seven Seas remains the only permanent settlement of Tristan da Cunha, and contains a small port, the administrator's residence, post office, school (St. Mary's school), and church (St. Joseph's church). It also has an internet café, a bar, a supermarket, a golf club, and a swimming pool."
+    },
+    {
+      "title": "Tristan da Cunha",
+      "url": "https://en.wikipedia.org/wiki/Tristan_da_Cunha",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1392693405,
+      "body": "Tristan da Cunha (), colloquially known as Tristan, is a remote group of volcanic islands in the South Atlantic Ocean. It is one of three constituent parts of the British Overseas Territory of Saint Helena, Ascension and Tristan da Cunha, with its own constitution.\nThe territory consists of the inhabited island Tristan da Cunha, which has a diameter of roughly 11 kilometres (6.8 mi) and an area of 98 square kilometres (38 sq mi); the wildlife reserves of Gough Island and Inaccessible Island; and the smaller, uninhabited Nightingale Islands. As of September 2026, the main island had 222 permanent inhabitants, all of whom hold British Overseas Territories citizenship. The other islands are uninhabited, except for the South African personnel at a weather station on Gough Island.\nThe island has no airstrip; the only way to travel to or from Tristan is by ship. It is a six-day journey from Cape Town, South Africa, and some cruises depart from Ushuaia, Argentina. The island of Tristan da Cunha is considered to be the most remote inhabited place in the world.\n== History ==\n=== Discovery ===\nThe islands were first recorded as sighted in 1506 by Portuguese explorer Tristão da Cunha, though rough seas prevented a landing. He believed them to be uninhabited and named the main island after himself, Ilha de Tristão da Cunha. It was later anglicised from its earliest mention on British Admiralty charts to Tristan da Cunha Island. Some sources state that the Portuguese made the first landing in 1520, when Lás Rafael, captained by Ruy Vaz Pereira, called at Tristan for water.\nThe first undisputed landing was made on 7 February 1643 by the crew of the Dutch East India Company ship Heemstede, captained by Claes Gerritsz Bierenbroodspot. The Dutch stopped at the island four more times in the next 25 years, and in 1656 created the first rough charts of the archipelago.\nThe first full survey of the archipelago was made by the crew of the French corvette L'Heure du Berger (The Shepherd's Hour) in 1767. Measurements were taken and a rough sounding of the coast was carried out. The presence of water at the great waterfall of Big Watron and in a lake on the north coast was noted, with the survey results later published by a Royal Navy hydrographer in 1781.\nOn his voyage out from Europe to East Africa and India in command of the Imperial Asiatic Company of Trieste and Antwerp ship, Joseph and Theresa, William Bolts sighted Tristan da Cunha, put a landing party ashore on 2 February 1777 and hoisted the flag of the Holy Roman Empire, naming it and its neighbouring islets the Brabant Islands. However, no settlement or facilities were ever set up there by the company.\nAfter the outbreak of the American Revolutionary War halted penal transportation to the Thirteen Colonies, British prisons became overcrowded. As several stopgap measures proved ineffective, the British Government announced in December 1785 that it would proceed with the settlement of New South Wales. In September 1786 Alexander Dalrymple, presumably goaded by Bolts's actions, published a pamphlet with an alternative proposal of his own for settlements on Tristan da Cunha, St. Paul and Amsterdam islands in the Southern Ocean.\nRoyal Navy Captain John Blankett also suggested independently to his superiors in August 1786 that convicts be used to establish a British settlement on Tristan. In consequence, the Admiralty received orders from the government in October 1789 to examine the island as part of a general survey of the South Atlantic and the coasts of southern Africa. That did not happen, but an investigation of Tristan, Amsterdam and St. Paul was undertaken in December 1792 and January 1793 by George Macartney, Britain's first ambassador to China. During his voyage to China, he established that none of the islands were suitable for settlement.\nLater in the same month, the first scientific exploration on the island was conducted by French botanist Louis-Marie Aubert du Petit-Thouars, who stayed on the island for three days during a French mercantile expedition from Brest, France, to Isle de France (Mauritius). Thouars made botanical collections and reported traces of human habitation, including fireplaces and overgrown gardens, probably left by Dutch explorers in the 17th century."
+    }
+  ]
+}

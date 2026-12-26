@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The clearest and iciest sea",
+    "hook": {
+      "text": "The Weddell Sea lies beside Antarctica, and a giant shelf of ice covers much of its southern part. Scientists say that no other sea has clearer water.",
+      "source": 1,
+      "quote": "has been deemed by scientists to have the clearest water of any sea"
+    },
+    "facts": [
+      {
+        "text": "In 1986 researchers lowered a white disc into the sea to test how clear it was. They could still see it 80 metres down.",
+        "source": 1,
+        "quote": "on finding a Secchi disc visible at a depth of 80 metres"
+      },
+      {
+        "text": "Huge icebergs drift through the narrow water at the tip of the Antarctic Peninsula. People have nicknamed it Iceberg Alley.",
+        "source": 1,
+        "quote": "also referred to as \"Iceberg Alley\", because of the huge icebergs that are often seen here"
+      },
+      {
+        "text": "The sea can freeze very suddenly. In 1915 the ice trapped and later crushed the Endurance, the ship of the explorer Ernest Shackleton. He and his men got home safely.",
+        "source": 1,
+        "quote": "Ernest Shackleton's ship, Endurance, also got trapped and was later crushed by ice in this sea"
+      }
+    ],
+    "subtopics": [
+      "Ernest Shackleton",
+      "Iceberg Alley",
+      "Filchner–Ronne Ice Shelf"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "place": {
+    "placeId": "sea:sargasso-sea",
+    "name": "Sargasso Sea",
+    "region": "",
+    "country": "",
+    "lat": 28,
+    "lon": -66,
+    "isOcean": true,
+    "oceanName": "Sargasso Sea",
+    "summary": "",
+    "photoUrl": "",
+    "photoCredit": ""
+  },
+  "topicPath": [
+    "biosphere"
+  ],
+  "sources": [
+    {
+      "title": "Sargasso Sea",
+      "url": "https://en.wikipedia.org/wiki/Sargasso_Sea",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1392991181,
+      "body": "The Sargasso Sea () is a region of the Atlantic Ocean bounded by four currents forming an ocean gyre. It is the only named sea without land boundaries. It is distinguished from other parts of the Atlantic Ocean by its characteristic brown Sargassum seaweed and  calm blue waters.\nThe sea is bounded on the west by the Gulf Stream, on the north by the North Atlantic Current, on the east by the Canary Current, and on the south by the North Atlantic Equatorial Current, the four together forming a clockwise-circulating system of ocean currents termed the North Atlantic Gyre. It lies between 20° and 35° north and 40° and 70° west and is approximately 1,100 kilometres (600 nautical miles) wide by 3,200 km (1,750 nmi) long. Bermuda is near the western fringes of the sea. While all of the above currents deposit marine plants and refuse into the sea, ocean water in the Sargasso Sea is distinctive for its deep blue color and exceptional clarity, with underwater visibility of up to 60 m (200 ft).\n== Ecology ==\nThe Sargasso Sea is home to seaweed of the genus Sargassum, which floats en masse on the surface. The sargassum masses generally are not a threat to shipping, and historic incidents of sailing ships being trapped there are due to the often-calm winds of the horse latitudes.\nThe Sargasso Sea plays a role in the migration of catadromous eel species, such as the European eel, the American eel, and the American conger eel. The larvae of these species hatch within the sea, and as they grow they travel to Europe or the east coast of North America. Later in life, the matured eel migrates back to the Sargasso Sea to spawn and lay eggs. It is also believed that after hatching, young loggerhead sea turtles use currents, such as the Gulf Stream, to travel to the Sargasso Sea, where they use the sargassum as cover from predators until they are mature. The sargassum fish is a species of frogfish specially adapted to blend in among the sargassum seaweed. Millions of European eel babies are born there and then make a three-year journey back to UK waters; many seabird species also fly and feed across it on their way to Britain.\nIn the early 2000s, the Sargasso Sea was sampled as part of the Global Ocean Sampling Expedition, to evaluate its diversity of microbial life through metagenomics. Contrary to previous theories, results indicated the area has a wide variety of prokaryotic life. Commonly called seaweed, Sargassum is a type of macroalgae. Like all algae, it produces oxygen. Based on 1975 measurements of oxygen production, and estimates of the total mass of Sargassum in the sea, it can be calculated that the Sargasso Sea may produce 2.2 billion litres of O2 per hour, making the sea one of the primary sources of atmospheric oxygen.\n=== Threats ===\nThe Sargasso Sea, like many unique ocean ecosystems, is under various threats, such as industrial-scale fishing, plastic waste pollution, oil drilling, and deep-sea mining. Owing to surface currents, the Sargasso accumulates a high concentration of non-biodegradable plastic waste. The area contains the huge North Atlantic garbage patch. Several nations and nongovernmental organizations have united to protect the Sargasso Sea. These organizations include the Sargasso Sea Commission established in 2014 by the governments of the Azores (Portugal), Bermuda (United Kingdom), Monaco, the United Kingdom and the United States.\nBacteria that consume plastic have been found in the plastic-polluted waters of the Sargasso Sea; however, it is unknown whether these bacteria ultimately clean up poisons or simply spread them elsewhere in the marine microbial ecosystem. Plastic debris can absorb toxic chemicals from ocean pollution, potentially poisoning anything that eats it. Human activity in the Sargasso Sea has negatively affected it, such as over-fishing and shipping."
+    }
+  ]
+}

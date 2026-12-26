@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "A capital that began on paper",
+    "hook": {
+      "text": "Madison lies on a narrow strip of land between two lakes, Mendota and Monona. When it was chosen as the capital in 1836, not one house of the city had been built.",
+      "source": 1,
+      "quote": "Although the city existed only on paper, the territorial legislature voted on November 28, 1836"
+    },
+    "facts": [
+      {
+        "text": "The Ho-Chunk people call this region Teejop, which means \"land of the four lakes\". People lived here for about 12,000 years before Europeans came.",
+        "source": 1,
+        "quote": "The Ho-Chunk called the region Teejop"
+      },
+      {
+        "text": "More than 1,000 years before the city was built, people made mounds of earth around the lakes. They used these effigy mounds for ceremonies and burials.",
+        "source": 1,
+        "quote": "Numerous effigy mounds, constructed for ceremonial and burial purposes"
+      },
+      {
+        "text": "James Duane Doty wanted his new city to be the capital. To win votes, he gave warm buffalo robes to the freezing lawmakers and sold them land there at a low price.",
+        "source": 1,
+        "quote": "offering buffalo robes to the freezing legislators and choice lots in Madison at discount prices"
+      }
+    ],
+    "subtopics": [
+      "Ho-Chunk",
+      "Effigy mounds",
+      "James Duane Doty"
+    ]
+  }
+}

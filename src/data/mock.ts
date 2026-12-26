@@ -9,7 +9,8 @@ import { localTimeIn } from '../lib/time';
  *
  * Summaries and facts are condensed from the lead sections of the matching
  * English Wikipedia articles. Photos are bundled in /public/photos and are all
- * public domain or CC0.
+ * public domain or CC0. The ids are the ones /api/place gives for these points,
+ * which test/world.test.ts checks.
  */
 
 type PlaceDetails = Omit<Place, 'lat' | 'lon' | 'localTime' | 'timeZone'>;
@@ -30,6 +31,7 @@ const MADRID: LatLon = { lat: 40.4169, lon: -3.7033 };
 const MADRID_TO_WEBER: Dig = {
   id: 'madrid-weber',
   origin: place(MADRID, 'Europe/Madrid', {
+    placeId: 'gn:3117735',
     name: 'Madrid',
     country: 'Spain',
     isOcean: false,
@@ -42,6 +44,7 @@ const MADRID_TO_WEBER: Dig = {
       'https://commons.wikimedia.org/wiki/File:Madrid_-_Sky_Bar_360%C2%BA_(Hotel_Riu_Plaza_Espa%C3%B1a),_vistas_19.jpg',
   }),
   destination: place(antipode(MADRID), 'Pacific/Auckland', {
+    placeId: 'gn:2179573',
     name: 'Weber',
     country: 'New Zealand',
     isOcean: false,
@@ -102,6 +105,7 @@ const MADISON: LatLon = { lat: 43.0747, lon: -89.3842 };
 const MADISON_TO_INDIAN_OCEAN: Dig = {
   id: 'madison-indian-ocean',
   origin: place(MADISON, 'America/Chicago', {
+    placeId: 'gn:5261457',
     name: 'Madison',
     country: 'United States',
     isOcean: false,
@@ -116,6 +120,7 @@ const MADISON_TO_INDIAN_OCEAN: Dig = {
   // 15° of longitude, which puts 90.6° E at UTC+6. IANA spells that
   // "Etc/GMT-6": the sign in these zone names is inverted.
   destination: place(antipode(MADISON), 'Etc/GMT-6', {
+    placeId: 'sea:indian-ocean',
     name: 'Indian Ocean',
     country: '',
     isOcean: true,

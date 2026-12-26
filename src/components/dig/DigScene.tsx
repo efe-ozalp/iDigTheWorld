@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { LatLon } from '../../../shared/types';
 import { DIG_SECONDS, EARTH_RADIUS_KM, LAYERS, LEGS, journeyAt, type JourneyPoint } from '../../data/layers';
+import { DIRECTION, formatNumber, t } from '../../i18n';
 import type { DestinationState } from '../../lib/destination';
 import { formatCoords } from '../../lib/geo';
 import EarthCutaway, { CALLOUT_Y, LABEL_X, LAYER_COLOR, VIEW } from './EarthCutaway';
@@ -26,8 +27,6 @@ const STEP_SECONDS = 0.5;
 
 /** How long the finished diagram stays up before the arrival takes over the screen. */
 const ARRIVAL_PAUSE_MS = 700;
-
-const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 
 /** Places an HTML block on the diagram using the SVG's own coordinates. */
 function at(x: number, y: number, width: number): CSSProperties {
@@ -122,11 +121,11 @@ export default function DigScene({
   const located = destination.status === 'ready';
   const status = finished
     ? located
-      ? 'You are through!'
-      : 'Breaking through the surface…'
+      ? 'common.dig.status.through'
+      : 'common.dig.status.breaking'
     : located
-      ? 'Exit located. Hold on!'
-      : 'Looking up where you will come out…';
+      ? 'common.dig.status.located'
+      : 'common.dig.status.looking';
 
   // Move keyboard focus off the hidden globe and onto the scene.
   const root = useRef<HTMLElement>(null);
@@ -143,10 +142,11 @@ export default function DigScene({
       className={compact ? 'dig dig--compact' : 'dig'}
       ref={root}
       tabIndex={-1}
-      aria-label="Digging through the Earth"
+      aria-label={t('common.dig.scene')}
       style={{ '--view-w': VIEW.width, '--view-h': VIEW.height } as CSSProperties}
     >
-      <div className="dig__spread">
+      {/* The diagram reads from left to right in every language; the words in it follow their own direction. */}
+      <div className="dig__spread" dir="ltr">
         <EarthCutaway
           position={point.position}
           turn={turn}
@@ -159,35 +159,35 @@ export default function DigScene({
           exitLabel={exitCoords}
         />
 
-        <header className="dig__block dig__heading" style={place(at(LABEL_X, 12, 385))}>
-          <p className="dig__eyebrow">Cross-section</p>
-          <h2 className="dig__title">Straight through the Earth</h2>
+        <header className="dig__block dig__heading" dir={DIRECTION} style={place(at(LABEL_X, 12, 385))}>
+          <p className="dig__eyebrow">{t('common.dig.eyebrow')}</p>
+          <h2 className="dig__title">{t('common.dig.title')}</h2>
         </header>
 
         {/* The numbers change every frame, so keep them out of screen readers' way;
             the layer announcements below carry the story instead. */}
-        <div className="dig__block readout" style={place(at(LABEL_X, 70, 385))} aria-hidden="true">
+        <div className="dig__block readout" dir={DIRECTION} style={place(at(LABEL_X, 70, 385))} aria-hidden="true">
           <div className="readout__cell">
-            <span className="readout__label">Depth</span>
+            <span className="readout__label">{t('common.dig.depth')}</span>
             <span className="readout__value">
-              {whole.format(point.depthKm)} <small>km</small>
+              {formatNumber(point.depthKm)} <small>{t('common.dig.unit.km')}</small>
             </span>
           </div>
           <div className="readout__cell">
-            <span className="readout__label">Temperature, about</span>
+            <span className="readout__label">{t('common.dig.temperature')}</span>
             <span className="readout__value">
-              {whole.format(Math.round(point.temperatureC / 10) * 10)} <small>°C</small>
+              {formatNumber(Math.round(point.temperatureC / 10) * 10)} <small>{t('common.dig.unit.celsius')}</small>
             </span>
           </div>
           <div className="readout__track">
             <span className="readout__fill" style={{ width: `${(point.dugKm / TUNNEL_KM) * 100}%` }} />
           </div>
           <p className="readout__dug">
-            {whole.format(point.dugKm)} of {whole.format(TUNNEL_KM)} km dug
+            {t('common.dig.dug', { dug: formatNumber(point.dugKm), total: formatNumber(TUNNEL_KM) })}
           </p>
         </div>
 
-        <ol className="callouts">
+        <ol className="callouts" dir={DIRECTION}>
           {LAYERS.map((layer) => {
             const state = layer.number > reached ? 'is-ahead' : layer.number === point.layer.number ? 'is-here' : 'is-seen';
             return (
@@ -199,31 +199,38 @@ export default function DigScene({
                 <span className="callouts__number">{layer.number}</span>
                 <div>
                   <h3 className="callouts__name">
-                    {layer.name} <span className="callouts__state">{layer.state}</span>
+                    {t(`common.dig.${layer.id}`)} <span className="callouts__state">{t(`common.dig.${layer.id}.state`)}</span>
                   </h3>
                   <p className="callouts__range">
-                    {whole.format(layer.topKm)}–{whole.format(layer.bottomKm)} km deep · about {whole.format(layer.topC)}–
-                    {whole.format(layer.bottomC)} °C
+                    {t('common.dig.range', {
+                      top: formatNumber(layer.topKm),
+                      bottom: formatNumber(layer.bottomKm),
+                      cool: formatNumber(layer.topC),
+                      hot: formatNumber(layer.bottomC),
+                    })}
                   </p>
-                  <p className="callouts__fact">{layer.fact}</p>
+                  <p className="callouts__fact">{t(`common.dig.${layer.id}.fact`)}</p>
                 </div>
               </li>
             );
           })}
         </ol>
 
-        <div className="dig__block dig__status" style={place(at(LABEL_X, 590, 385))}>
-          <p role="status">{status}</p>
+        <div className="dig__block dig__status" dir={DIRECTION} style={place(at(LABEL_X, 590, 385))}>
+          <p role="status">{t(status)}</p>
           {!finished && (
             <button type="button" className="btn btn--small" onClick={skip}>
-              Skip
+              {t('common.dig.skip')}
             </button>
           )}
         </div>
 
         <p className="visually-hidden" aria-live="polite">
-          {point.ascending ? 'Climbing back up through the' : 'Now in the'} {point.layer.name.toLowerCase()}.{' '}
-          {point.ascending ? '' : point.layer.fact}
+          {t(point.ascending ? 'common.dig.climbing' : 'common.dig.now', {
+            number: point.layer.number,
+            layer: t(`common.dig.${point.layer.id}`).toLowerCase(),
+            fact: t(`common.dig.${point.layer.id}.fact`),
+          })}
         </p>
       </div>
     </section>

@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "An Arctic city without permafrost",
+    "hook": {
+      "text": "Tromsø lies on an island more than 300 kilometres north of the Arctic Circle. Mild sea air keeps its winters less cold than you would expect so far north.",
+      "source": 1,
+      "quote": "over 300 kilometres (190 mi) north of the Arctic Circle"
+    },
+    "facts": [
+      {
+        "text": "The Norwegian Sea beside the city does not freeze. Winds from the west blow its mild air onto the land.",
+        "source": 1,
+        "quote": "Owing to the ice-free Norwegian Sea and the westerlies bringing the mild air ashore"
+      },
+      {
+        "text": "Tromsø has the northernmost botanical garden in the world, where plants are collected and shown to visitors.",
+        "source": 1,
+        "quote": "also houses the northernmost botanical garden and planetarium"
+      },
+      {
+        "text": "Tall mountains and deep fjords surround the city. The highest mountain is Jiehkkevárri, at 1,830.7 metres.",
+        "source": 1,
+        "quote": "The highest point in the municipality is the 1,830.7-metre (6,006 ft) tall mountain Jiehkkevárri."
+      }
+    ],
+    "subtopics": [
+      "Lyngen Alps",
+      "Jiehkkevárri",
+      "Botanical garden"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look for a city on an island in the far north, with tall mountains and fjords around it and mild air from a sea that does not freeze.",
+      "source": 1,
+      "quote": "Owing to the ice-free Norwegian Sea and the westerlies bringing the mild air ashore"
+    },
+    "culture": {
+      "text": "Old wooden houses fill the middle of this city, and the oldest is from 1789. In summer it holds several festivals.",
+      "source": 1,
+      "quote": "the oldest dating from 1789"
+    },
+    "giveaway": {
+      "text": "Students come here to the northernmost university in the world. The city also has the northernmost botanical garden and planetarium.",
+      "source": 1,
+      "quote": "The city is home to the world's northernmost university"
+    },
+    "antipode": "Start your hole at sea, in the Southern Ocean, south of the Equator."
+  },
+  "guesses": [
+    "Hammerfest, Finnmark, Norway",
+    "Bodø, Nordland, Norway",
+    "Akureyri, Iceland"
+  ]
+}

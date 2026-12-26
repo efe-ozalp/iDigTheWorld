@@ -9,12 +9,14 @@
   "scripts": {
     "dev": "npm run db:local && vite",
     "build": "vite build",
-    "db:local": "wrangler d1 migrations apply CONTENT --local && wrangler d1 migrations apply GAME --local",
+    "db:local": "wrangler d1 migrations apply CONTENT --local && wrangler d1 migrations apply GAME --local && node data/load.mjs",
+    "db:full": "npm run db:local && data/build.sh .data",
     "types": "wrangler types worker/runtime.d.ts --include-env=false",
-    "typecheck": "npm run types --silent && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
+    "typecheck": "npm run types --silent && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p eval",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "eval": "node eval/run.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",
