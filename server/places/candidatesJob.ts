@@ -1,6 +1,7 @@
 import { describe } from '../../shared/describe.js';
 import { IMAGE_FIELDS, isUsable, OCEAN_FALLBACK, type PicturePage } from '../../shared/pictures.js';
 import type { Ctx } from '../modules.js';
+import { bannedPhotos } from './details.js';
 import { type PlaceRow, settled } from './rows.js';
 import { wikimediaFor } from './wikimedia.js';
 
@@ -24,6 +25,7 @@ const titleOf = (pageUrl: string) => decodeURIComponent(pageUrl.split('/wiki/')[
 export async function refreshCandidates(ctx: Ctx): Promise<void> {
   const db = ctx.env.CONTENT;
   const get = wikimediaFor(ctx);
+  const banned = await bannedPhotos(ctx);
   const now = ctx.now().getTime();
   const { results } = await db
     .prepare('SELECT p.*, c.photo_page_url FROM candidates c JOIN places p USING (place_id) ORDER BY c.checked_at, c.place_id LIMIT ?1')
@@ -41,7 +43,7 @@ export async function refreshCandidates(ctx: Ctx): Promise<void> {
     )) as { query?: { pages?: PicturePage[] } } | null;
     // No answer says nothing about the photos: these stay first in line for next week.
     if (!reply?.query?.pages) return;
-    const good = new Set(reply.query.pages.filter((page) => page.imageinfo?.[0] && isUsable(page, page.imageinfo[0])).map((page) => page.title));
+    const good = new Set(reply.query.pages.filter((page) => page.imageinfo?.[0] && !banned.has(page.imageinfo[0].descriptionurl) && isUsable(page, page.imageinfo[0])).map((page) => page.title));
     const fine = rows.filter((row) => !asked.includes(row) || good.has(titleOf(row.photo_page_url)));
     lost.push(...asked.filter((row) => !good.has(titleOf(row.photo_page_url))));
     await db
@@ -51,7 +53,7 @@ export async function refreshCandidates(ctx: Ctx): Promise<void> {
   }
 
   for (const row of lost.slice(0, MOST_REPLACED)) {
-    const { photo, complete } = await describe({ ...settled(row), kind: row.is_ocean ? 'water' : 'town' }, get);
+    const { photo, complete } = await describe({ ...settled(row), kind: row.is_ocean ? 'water' : 'town' }, get, banned);
     if (photo) {
       await db
         .prepare('UPDATE candidates SET photo_url = ?2, photo_credit = ?3, photo_page_url = ?4, checked_at = ?5 WHERE place_id = ?1')

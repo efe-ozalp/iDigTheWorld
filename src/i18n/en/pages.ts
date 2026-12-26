@@ -28,7 +28,7 @@ export const pages = {
   'common.privacy.kids.2':
     'Your passport has to remember which stickers are yours. To do that, we keep a secret number in your browser. The number is random. It says nothing about you.',
   'common.privacy.kids.3': 'Nobody else can see your passport, and you cannot write to other players or read about them.',
-  'common.privacy.kids.4': 'You can delete your passport whenever you like. Then it is gone for good.',
+  'common.privacy.kids.4': 'You can delete your passport whenever you like, and nobody can bring it back for you.',
   'common.privacy.parents': 'For parents and teachers',
   'common.privacy.parents.lead': 'iDigTheWorld has no accounts, no advertising and no trackers. This is everything it stores.',
   'common.privacy.cookie': 'One cookie',
@@ -48,7 +48,7 @@ export const pages = {
     'The site runs on Cloudflare, which handles every visit on our behalf. Photographs load from Wikimedia, and text sometimes does too, so Wikimedia sees the network address that asks for them. The topic cards are written by an AI service that is sent the name of a place and articles about it, and nothing about the player.',
   'common.privacy.rights': 'Seeing it and deleting it',
   'common.privacy.rights.text':
-    'The passport has a button that saves everything it holds as a file, and another that deletes it from our server and from the browser.',
+    'The passport has a button that saves everything it holds as a file, and another that deletes it from our server and from the browser. We keep safety copies of the database in case something breaks, so what you delete can stay in those for up to 30 days. After that it is gone from them too.',
   'common.privacy.contact': 'Questions',
   'common.privacy.contact.text': 'Write to {contact}.',
 } as const;

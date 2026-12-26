@@ -5,9 +5,9 @@ import type { Ctx, PlaceModule } from './modules.js';
 import { shoresNear, townsById } from './places/coast.js';
 import { ensureDetails } from './places/details.js';
 import { pickTown, type Town, townRows, townsNear } from './places/gazetteer.js';
-import { type DisputedArea, disputedAt, formerName } from './places/naming.js';
+import { type DisputedArea, disputedAt, formerName, shortAreaName } from './places/naming.js';
 import { areaIn, oceanAt, tileKeys } from './places/outlines.js';
-import { keepDisputed, keepTown, nauticalZone, type PlaceRow, readDetails, readPlace, settled, toPlace, withoutCountry } from './places/rows.js';
+import { keepDisputed, keepTown, nauticalZone, type PlaceRow, readDetails, readPlace, SELECT_PLACE, settled, toPlace, withoutCountry } from './places/rows.js';
 import { sourcesFor } from './places/sources.js';
 
 /**
@@ -73,7 +73,8 @@ async function answer(row: PlaceRow, point: LatLon, ctx: Ctx, wait: boolean) {
   return {
     place: toPlace(disputed ? withoutCountry(row, disputed) : row, { lat: point.lat, lon: point.lon, tz: zoneAt(row, point) }),
     facts: readDetails(row)?.facts ?? [],
-    thin: !complete,
+    // The browser must not go and find for itself what has been taken down here.
+    thin: !complete && !row.text_hidden && !row.has_ban,
   };
 }
 
@@ -93,7 +94,7 @@ export const places: PlaceModule = {
 
   async many(placeIds, ctx) {
     if (placeIds.length === 0) return new Map();
-    const { results } = await ctx.env.CONTENT.prepare('SELECT * FROM places WHERE place_id IN (SELECT value FROM json_each(?1))')
+    const { results } = await ctx.env.CONTENT.prepare(`${SELECT_PLACE} WHERE p.place_id IN (SELECT value FROM json_each(?1))`)
       .bind(JSON.stringify(placeIds.slice(0, 100)))
       .all<PlaceRow>();
     return new Map(results.map((row) => [row.place_id, toPlace(settled(row))]));
@@ -138,6 +139,6 @@ export const places: PlaceModule = {
       .prepare('SELECT names FROM aliases WHERE place_id IN (?1, ?2)')
       .bind(row.place_id, row.area)
       .all<{ names: string }>();
-    return [...new Set([row.name, formerName(row.place_id) ?? '', row.region, ...results.flatMap((r) => JSON.parse(r.names) as string[])])].filter(Boolean);
+    return [...new Set([row.name, shortAreaName(row.name), formerName(row.place_id) ?? '', row.region, shortAreaName(row.region), ...results.flatMap((r) => JSON.parse(r.names) as string[])])].filter(Boolean);
   },
 };

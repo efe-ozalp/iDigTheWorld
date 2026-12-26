@@ -60,9 +60,34 @@ const NOT_A_VIEW =
 const DESCRIBED_AS_NOT_A_VIEW =
   /\b(map|maps|chart|diagram|visuali[sz]ation|engraving|painting|painted|drawing|illustration|lithograph|figure|graph|plot|velocities|interferogram|satellite image|earthquakes?|portrait|close-?up|macro|logo|poster|scan|scanned)\b/i;
 
+/** Places, plants and animals with an alarming name. They are taken out before the rest is read. */
+const HARMLESS_NAMES = new RegExp(
+  `\\b(${[
+    'bloody[- ](bay|foreland|island|islands|brook|creek|pass|point|lane|marsh|bridge|cranesbill|crane.s-?bill|dock|nosed)',
+    'naked[- ](mole|neck|necked|rump|rumped|face|faced|back|backed|tail|tailed|nose|nosed|throat|throated|seed|seeded|island|barley|carp|ladies|lady|coral)\\w*',
+    '(upper|lower) slaughter|slaughter (beach|river|canyon|creek|county)|wounded knee|execution rocks?|murder (point|bay|island)|massacre (bay|rocks?|island|lake|canyon)',
+    'dead (man|men|woman|women|indian)[\'’]?s (?!bod|corpse|remains)\\w+|gallows (hill|corner|point)|gibbet (hill|island)|sex (island|river)',
+  ].join('|')})\\b`,
+  'gi',
+);
+
 /** Pictures a children's page should not open with, however well they illustrate an article. */
-const NOT_FOR_CHILDREN =
-  /\b(corpses?|dead bod(y|ies)|massacre|executions?|executed|lynching|mass grave|genocide|atrocit(y|ies)|nude|naked|nudity|torture|hanging of|casualties|wounded|blood(y|shed)|slaughter(ed|ing)?)\b/i;
+const NOT_FOR_CHILDREN = new RegExp(
+  `\\b(${[
+    // The dead and the hurt. "Bodies of water", "the Dead Sea" and "a memorial to the victims" are fine.
+    'corpses?|dead (body|bodies|man|men|woman|women|child|children|soldiers?|civilians?|people|person)|(body|bodies) of (?!water|christ|work)[^.]{0,40}(victims?|dead|killed|murdered|soldiers?|civilians?|children|protesters?|man|men|woman|women|people)',
+    'victims?[’\']? (body|bodies|remains)|(murdered|killed|slain|shot|starved|starving|drowned) (man|men|woman|women|child|children|people|civilians?|soldiers?|protesters?|victims?|prisoners?)',
+    'shot dead|(shot|stabbed|beaten|burned|burnt|stoned|starved|tortured|hacked) to death|(being|been|was|were|fatally) (shot|stabbed|hanged|beheaded|murdered|killed)|gunned down',
+    'casualt(y|ies)|wounded|blood(y|ied|shed|stains?|stained)|pools? of blood|slaughter(s|ed|ing)?|severed|mutilat\\w*|decapitat\\w*|behead\\w*|autops(y|ies)|morgues?|cadavers?|suicides?|carcass(es)?|roadkill',
+    // Killing people. "Hanging gardens", "hanging bridges" and "hanging valleys" are fine, and so is Lynchburg.
+    'massacres?|execut(ed|ions?|ioner|ing)|lynch(ed|ing|ings)|mass graves?|genocide|atrocit(y|ies)|tortur(e|ed|es|ing)|murder(s|ed|ers?|ing)?|firing squads?',
+    '(public|mass|execution by|death by) hangings?|hangings? of|hanged|hanging (square|tree|place|site|ground|men?|bod(y|ies))|gallows|gibbets?|guillotines?|electric chairs?',
+    // Bodies on show, and the sex trade.
+    'nudes?|naked|nudity|nudis[mt]s?|naturis[mt]s?|topless|bare-?breasted|erotic\\w*|sex|sexual|sex(y|-?shops?|-?workers?)|porn\\w*|prostitut\\w*|brothels?|strip ?(club|tease)\\w*|strippers?|red[- ]light district|escort girls?|lingerie|condoms',
+    'heroin|cocaine|drug (addicts?|users?|use|abuse)|overdos\\w*|syringes?|swastikas?|human skulls?|nazi salutes?',
+  ].join('|')})\\b`,
+  'i',
+);
 
 /**
  * Astronaut photographs are tagged with the point below the spacecraft, so a
@@ -110,7 +135,7 @@ export function isUsable(page: PicturePage, info: ImageInfo): boolean {
   if (!info.descriptionurl.startsWith('https://commons.wikimedia.org/') || !toPhoto(info)) return false;
   if (!isPossible(page.title)) return false;
   const described = `${field(info, 'Artist')} ${field(info, 'ImageDescription').slice(0, 300)}`;
-  return !DESCRIBED_AS_NOT_A_VIEW.test(described) && !NOT_FOR_CHILDREN.test(`${page.title.replace(/_/g, ' ')} ${described}`);
+  return !DESCRIBED_AS_NOT_A_VIEW.test(described) && !NOT_FOR_CHILDREN.test(`${page.title.replace(/_/g, ' ')} ${described}`.replace(HARMLESS_NAMES, ' '));
 }
 
 /** Whether a file is worth asking about at all, going by its name. */
