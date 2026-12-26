@@ -1,0 +1,3804 @@
+code	name	area
+AD.02	Canillo	land:AD-02
+AD.03	Encamp	land:AD-03
+AD.04	La Massana	land:AD-04
+AD.05	Ordino	land:AD-05
+AD.06	Sant Julià de Loria	land:AD-06
+AD.07	Andorra la Vella	land:AD-07
+AD.08	Escaldes-Engordany	land:AD-08
+AE.01	Abu Dhabi	land:AE-AZ
+AE.02	Ajman	land:AE-AJ
+AE.03	Dubai	land:AE-DU
+AE.04	Fujairah	land:AE-FU
+AE.05	Ras Al Khaimah	land:AE-RK
+AE.06	Sharjah	land:AE-SH
+AE.07	Umm Al Quwain	land:AE-UQ
+AF.01	Badakhshan	land:AF-BDS
+AF.02	Badghis	land:AF-BDG
+AF.03	Baghlan	land:AF-BGL
+AF.05	Bamyan	land:AF-BAM
+AF.06	Farah	land:AF-FRA
+AF.07	Faryab	land:AF-FYB
+AF.08	Ghazni	land:AF-GHA
+AF.09	Ghowr	land:AF-GHO
+AF.10	Helmand	land:AF-HEL
+AF.11	Herat	land:AF-HER
+AF.13	Kabul	land:AF-KAB
+AF.14	Kapisa	land:AF-KAP
+AF.17	Logar	land:AF-LOG
+AF.18	Nangarhar	land:AF-NAN
+AF.19	Nimroz	land:AF-NIM
+AF.23	Kandahar	land:AF-KAN
+AF.24	Kunduz	land:AF-KDZ
+AF.26	Takhar	land:AF-TAK
+AF.27	Maidan Wardak Province	land:AF-WAR
+AF.28	Zabul	land:AF-ZAB
+AF.29	Paktika	land:AF-PIA
+AF.30	Balkh	land:AF-BAL
+AF.31	Jowzjan	land:AF-JOW
+AF.32	Samangan	land:AF-SAM
+AF.33	Sar-e Pol Province	land:AF-SAR
+AF.34	Kunar	land:AF-KNR
+AF.35	Laghman	land:AF-LAG
+AF.36	Paktia	land:AF-PKA
+AF.37	Khowst	land:AF-KHO
+AF.38	Nuristan	land:AF-NUR
+AF.39	Oruzgan	land:AF-URU-oruzgan
+AF.40	Parwan	land:AF-PAR
+AF.41	Daykundi	land:AF-URU
+AF.42	Panjshir	land:AF-PAR-panjshir
+AG.01	Barbuda	land:AG-10
+AG.03	Saint George Parish	land:AG-03
+AG.04	Saint John Parish	land:AG-04
+AG.05	Saint Mary Parish	land:AG-05
+AG.06	Saint Paul Parish	land:AG-06
+AG.07	Saint Peter Parish	land:AG-07
+AG.08	Saint Philip Parish	land:AG-08
+AG.09	Redonda	land:AG-11
+AI.11205389	Blowing Point	
+AI.11205392	Sandy Ground	
+AI.11205393	Sandy Hill	
+AI.11205396	The Valley	
+AI.11205433	East End	
+AI.11205436	North Hill	
+AI.11205437	West End	
+AI.11205438	South Hill	
+AI.11205439	The Quarter	
+AI.11205440	North Side	
+AI.11205441	Island Harbour	
+AI.11205442	George Hill	
+AI.11205443	Stoney Ground	
+AI.11205444	The Farrington	
+AL.40	Berat County	land:AL-01
+AL.41	Dibër County	land:AL-09
+AL.42	Durrës County	land:AL-02
+AL.43	Elbasan County	land:AL-03
+AL.44	Fier County	land:AL-04
+AL.45	Gjirokastër County	land:AL-05
+AL.46	Korçë County	land:AL-06
+AL.47	Kukës County	land:AL-07
+AL.48	Lezhë County	land:AL-08
+AL.49	Shkodër County	land:AL-10
+AL.50	Tirana	land:AL-11
+AL.51	Vlorë County	land:AL-12
+AM.01	Aragatsotn	land:AM-AG
+AM.02	Ararat	land:AM-AR
+AM.03	Armavir	land:AM-AV
+AM.04	Gegharkunik	land:AM-GR
+AM.05	Kotayk	land:AM-KT
+AM.06	Lori	land:AM-LO
+AM.07	Shirak	land:AM-SH
+AM.08	Syunik	land:AM-SU
+AM.09	Tavush	land:AM-TV
+AM.10	Vayots Dzor	land:AM-VD
+AM.11	Yerevan	land:AM-ER
+AO.01	Benguela	land:AO-BGU
+AO.02	Bíe	land:AO-BIE
+AO.03	Cabinda	land:AO-CAB
+AO.05	Cuanza Norte	land:AO-CNO
+AO.06	Kwanza Sul	land:AO-CUS
+AO.07	Cunene	land:AO-CNN
+AO.08	Huambo	land:AO-HUA
+AO.09	Huíla	land:AO-HUI
+AO.12	Malanje	land:AO-MAL
+AO.13	Namibe	land:AO-NAM
+AO.14	Moxico	land:AO-MOX
+AO.15	Uíge	land:AO-UIG
+AO.16	Zaire	land:AO-ZAI
+AO.17	Luanda Norte	land:AO-LNO
+AO.18	Lunda Sul	land:AO-LSU
+AO.19	Bengo	land:AO-BGO
+AO.20	Luanda	land:AO-LUA
+AO.CBG	Cubango	
+AO.CUB	Cuando Province	
+AO.ICB	Icolo e Bengo Province	
+AO.MLE	Moxico Leste Province	
+AR.01	Buenos Aires	land:AR-B
+AR.02	Catamarca	land:AR-K
+AR.03	Chaco	land:AR-H
+AR.04	Chubut	land:AR-U
+AR.05	Cordoba	land:AR-X
+AR.06	Corrientes	land:AR-W
+AR.07	Buenos Aires F.D.	land:AR-C
+AR.08	Entre Rios	land:AR-E
+AR.09	Formosa	land:AR-P
+AR.10	Jujuy	land:AR-Y
+AR.11	La Pampa	land:AR-L
+AR.12	La Rioja	land:AR-F
+AR.13	Mendoza	land:AR-M
+AR.14	Misiones	land:AR-N
+AR.15	Neuquen	land:AR-Q
+AR.16	Rio Negro	land:AR-R
+AR.17	Salta	land:AR-A
+AR.18	San Juan	land:AR-J
+AR.19	San Luis	land:AR-D
+AR.20	Santa Cruz	land:AR-Z
+AR.21	Santa Fe	land:AR-S
+AR.22	Santiago del Estero	land:AR-G
+AR.23	Tierra del Fuego	land:AR-V
+AR.24	Tucuman	land:AR-T
+AS.010	Eastern District	land:AS-X01
+AS.020	Manu'a	land:AS-X02
+AS.030	Rose Island	land:AS-X03
+AS.040	Swains Island	land:AS-X04
+AS.050	Western District	land:AS-X05
+AT.01	Burgenland	land:AT-1
+AT.02	Carinthia	land:AT-2
+AT.03	Lower Austria	land:AT-3
+AT.04	Upper Austria	land:AT-4
+AT.05	Salzburg	land:AT-5
+AT.06	Styria	land:AT-6
+AT.07	Tyrol	land:AT-7
+AT.08	Vorarlberg	land:AT-8
+AT.09	Vienna	land:AT-9
+AU.01	Australian Capital Territory	land:AU-ACT
+AU.02	New South Wales	
+AU.03	Northern Territory	land:AU-NT
+AU.04	Queensland	land:AU-QLD
+AU.05	South Australia	land:AU-SA
+AU.06	Tasmania	land:AU-TAS
+AU.07	Victoria	land:AU-VIC
+AU.08	Western Australia	land:AU-WA
+AX.211	Mariehamn	
+AX.212	Ålands landsbygd	
+AX.213	Ålands skärgård	
+AZ.01	Abşeron	land:AZ-ABS
+AZ.02	Ağcabǝdi	land:AZ-AGC
+AZ.03	Ağdam	land:AZ-AGM
+AZ.04	Ağdaş	land:AZ-AGS
+AZ.05	Ağstafa	land:AZ-AGA
+AZ.06	Agsu District	land:AZ-AGU
+AZ.07	Shirvan	land:AZ-SR
+AZ.08	Astara	land:AZ-AST
+AZ.09	Baki	land:AZ-BA
+AZ.10	Balakan District	land:AZ-BAL
+AZ.11	Barda	land:AZ-BAR
+AZ.12	Beyləqan	land:AZ-BEY
+AZ.13	Bilasuvar District	land:AZ-BIL
+AZ.14	Jabrayil	land:AZ-CAB
+AZ.15	Jalilabad	land:AZ-CAL
+AZ.16	Daşkǝsǝn	land:AZ-DAS
+AZ.17	Shabran	land:AZ-SBN
+AZ.18	Fuzuli District	land:AZ-FUZ
+AZ.19	Gadabay District	land:AZ-GAD
+AZ.20	Gǝncǝ	land:AZ-GA
+AZ.21	Goranboy District	land:AZ-GOR
+AZ.22	Göyçay	land:AZ-GOY
+AZ.23	Hacıqabul	land:AZ-HAC
+AZ.24	İmişli	land:AZ-IMI
+AZ.25	Ismayilli District	land:AZ-ISM
+AZ.26	Kalbajar	land:AZ-KAL
+AZ.27	Kurdamir District	land:AZ-KUR
+AZ.28	Lachin Rayon	land:AZ-LAN
+AZ.29	Lənkəran	land:AZ-LA
+AZ.30	Lankaran Sahari	land:AZ-LA-lankaran-sahari
+AZ.31	Lerik District	land:AZ-LER
+AZ.32	Masally	land:AZ-MAS
+AZ.33	Mingacevir City	land:AZ-MI
+AZ.34	Naftalan	land:AZ-NA
+AZ.35	Nakhchivan	
+AZ.36	Neftçala	land:AZ-NEF
+AZ.37	Oğuz	land:AZ-OGU
+AZ.38	Qabala District	land:AZ-QAB
+AZ.39	Qax	land:AZ-QAX
+AZ.40	Qazax	land:AZ-QAZ
+AZ.41	Qobustan	land:AZ-QOB
+AZ.42	Quba	land:AZ-QBA
+AZ.43	Qubadlı	land:AZ-QBI
+AZ.44	Qusar District	land:AZ-QUS
+AZ.45	Saatlı	land:AZ-SAT
+AZ.46	Sabirabad District	land:AZ-SAB
+AZ.47	Shaki	land:AZ-SA
+AZ.48	Shaki City	land:AZ-SA-shaki-city
+AZ.49	Salyan District	land:AZ-SAL
+AZ.50	Şamaxı	land:AZ-SMI
+AZ.51	Şǝmkir	land:AZ-SKR
+AZ.52	Samux	land:AZ-SMX
+AZ.53	Siyǝzǝn	land:AZ-SIY
+AZ.54	Sumqayit	land:AZ-SM
+AZ.55	Shusha	land:AZ-SUS
+AZ.56	Shusha City	land:AZ-X01
+AZ.57	Tartar District	land:AZ-TAR
+AZ.58	Tovuz District	land:AZ-TOV
+AZ.59	Ucar	land:AZ-UCA
+AZ.60	Xaçmaz	land:AZ-XAC
+AZ.61	Xankǝndi	land:AZ-XCI
+AZ.62	Goygol Rayon	land:AZ-GYG
+AZ.63	Xızı	land:AZ-XIZ
+AZ.64	Khojaly	land:AZ-XA
+AZ.65	Khojavend	land:AZ-XVD
+AZ.66	Yardimli District	land:AZ-YAR
+AZ.67	Yevlax	land:AZ-YEV
+AZ.68	Yevlax City	land:AZ-YEV-yevlax-city
+AZ.69	Zangilan District	land:AZ-ZAN
+AZ.70	Zaqatala District	land:AZ-ZAQ
+AZ.71	Zardab	land:AZ-ZAR
+BA.01	Federation of B&H	
+BA.02	Srpska	
+BA.BRC	Brčko	land:BA-BRC
+BB.01	Christ Church	land:BB-01
+BB.02	Saint Andrew	
+BB.03	Saint George	land:BB-03
+BB.04	Saint James	land:BB-04
+BB.05	Saint John	land:BB-05
+BB.06	Saint Joseph	
+BB.07	Saint Lucy	land:BB-07
+BB.08	Saint Michael	land:BB-08
+BB.09	Saint Peter	land:BB-09
+BB.10	Saint Philip	land:BB-10
+BB.11	Saint Thomas	land:BB-11
+BD.81	Dhaka Division	land:BD-C
+BD.82	Khulna Division	land:BD-D
+BD.83	Rajshahi Division	land:BD-E
+BD.84	Chittagong	land:BD-B
+BD.85	Barisal Division	land:BD-A
+BD.86	Sylhet Division	land:BD-G
+BD.87	Rangpur Division	land:BD-F
+BD.H	Mymensingh Division	
+BE.BRU	Brussels Capital	land:BE-BRU
+BE.VLG	Flanders	
+BE.WAL	Wallonia	
+BF.01	Boucle du Mouhoun	
+BF.02	Cascades Region	
+BF.03	Centre	
+BF.04	Centre-Est	
+BF.05	Centre-Nord	
+BF.06	Centre-Ouest	
+BF.07	Centre-Sud	
+BF.08	Est	
+BF.09	Hauts-Bassins	
+BF.10	Nord	
+BF.11	Plateau-Central	
+BF.12	Sahel	
+BF.13	Sud-Ouest	
+BG.38	Blagoevgrad	land:BG-01
+BG.39	Burgas	land:BG-02
+BG.40	Dobrich	land:BG-08
+BG.41	Gabrovo	land:BG-07
+BG.42	Sofia-Capital	land:BG-22
+BG.43	Haskovo	land:BG-26
+BG.44	Kardzhali	land:BG-09
+BG.45	Kyustendil	land:BG-10
+BG.46	Lovech	land:BG-11
+BG.47	Montana	land:BG-12
+BG.48	Pazardzhik	land:BG-13
+BG.49	Pernik	land:BG-14
+BG.50	Pleven	land:BG-15
+BG.51	Plovdiv	land:BG-16
+BG.52	Razgrad	land:BG-17
+BG.53	Ruse	land:BG-18
+BG.54	Shumen	land:BG-27
+BG.55	Silistra	land:BG-19
+BG.56	Sliven	land:BG-20
+BG.57	Smolyan	land:BG-21
+BG.58	Sofia	land:BG-23
+BG.59	Stara Zagora	land:BG-24
+BG.60	Targovishte	land:BG-25
+BG.61	Varna	land:BG-03
+BG.62	Veliko Tarnovo	land:BG-04
+BG.63	Vidin	land:BG-05
+BG.64	Vratsa	land:BG-06
+BG.65	Yambol	land:BG-28
+BH.15	Muharraq	land:BH-15
+BH.16	Manama	land:BH-13
+BH.17	Southern Governorate	land:BH-14
+BH.19	Northern	land:BH-17
+BI.09	Bubanza	land:BI-BB
+BI.10	Bururi	land:BI-BR
+BI.11	Cankuzo	land:BI-CA
+BI.12	Cibitoke	land:BI-CI
+BI.13	Gitega	land:BI-GI
+BI.15	Kayanza	land:BI-KY
+BI.16	Kirundo	land:BI-KI
+BI.17	Makamba	land:BI-MA
+BI.18	Muyinga	land:BI-MY
+BI.19	Ngozi	land:BI-NG
+BI.20	Rutana	land:BI-RT
+BI.21	Ruyigi	land:BI-RY
+BI.22	Muramvya	land:BI-MU
+BI.24	Bujumbura Mairie	land:BI-BM
+BI.25	Bujumbura Rural	land:BI-BL
+BI.26	Rumonge	
+BJ.07	Alibori	land:BJ-AL
+BJ.08	Atakora	land:BJ-AK
+BJ.09	Atlantique	land:BJ-AQ
+BJ.10	Borgou	land:BJ-BO
+BJ.11	Collines	land:BJ-CO
+BJ.12	Kouffo	land:BJ-KO
+BJ.13	Donga	land:BJ-DO
+BJ.14	Littoral	land:BJ-LI
+BJ.15	Mono	land:BJ-MO
+BJ.16	Ouémé	land:BJ-OU
+BJ.17	Plateau	land:BJ-PL
+BJ.18	Zou	land:BJ-ZO
+BM.01	Devonshire	land:BM-DEV
+BM.02	Hamilton	land:BM-HAM
+BM.03	Hamilton city	land:BM-HA
+BM.04	Paget	land:BM-PAG
+BM.05	Pembroke	land:BM-PEM
+BM.06	Saint George	land:BM-SG
+BM.07	Saint Georgeʼs	land:BM-SGE
+BM.08	Sandys	land:BM-SAN
+BM.09	Smithʼs	land:BM-SMI
+BM.10	Southampton	land:BM-SOU
+BM.11	Warwick	land:BM-WAR
+BN.01	Belait	land:BN-BE
+BN.02	Brunei-Muara District	land:BN-BM
+BN.03	Temburong	land:BN-TE
+BN.04	Tutong	land:BN-TU
+BO.01	Chuquisaca Department	land:BO-H
+BO.02	Cochabamba	land:BO-C
+BO.03	Beni Department	land:BO-B
+BO.04	La Paz Department	land:BO-L
+BO.05	Oruro	land:BO-O
+BO.06	Pando	land:BO-N
+BO.07	Potosí Department	land:BO-P
+BO.08	Santa Cruz Department	land:BO-S
+BO.09	Tarija Department	land:BO-T
+BQ.BO	Bonaire	
+BQ.SB	Saba	
+BQ.SE	Sint Eustatius	
+BR.01	Acre	land:BR-AC
+BR.02	Alagoas	land:BR-AL
+BR.03	Amapá	land:BR-AP
+BR.04	Amazonas	land:BR-AM
+BR.05	Bahia	land:BR-BA
+BR.06	Ceará	land:BR-CE
+BR.07	Federal District	land:BR-DF
+BR.08	Espírito Santo	land:BR-ES
+BR.11	Mato Grosso do Sul	land:BR-MS
+BR.13	Maranhão	land:BR-MA
+BR.14	Mato Grosso	land:BR-MT
+BR.15	Minas Gerais	land:BR-MG
+BR.16	Pará	land:BR-PA
+BR.17	Paraíba	land:BR-PB
+BR.18	Paraná	land:BR-PR
+BR.20	Piauí	land:BR-PI
+BR.21	Rio de Janeiro	land:BR-RJ
+BR.22	Rio Grande do Norte	land:BR-RN
+BR.23	Rio Grande do Sul	land:BR-RS
+BR.24	Rondônia	land:BR-RO
+BR.25	Roraima	land:BR-RR
+BR.26	Santa Catarina	land:BR-SC
+BR.27	São Paulo	land:BR-SP
+BR.28	Sergipe	land:BR-SE
+BR.29	Goiás	land:BR-GO
+BR.30	Pernambuco	land:BR-PE
+BR.31	Tocantins	land:BR-TO
+BS.05	Bimini	land:BS-BI
+BS.06	Cat Island	land:BS-CI
+BS.10	Exuma	land:BS-EX
+BS.13	Inagua	land:BS-IN
+BS.15	Long Island	land:BS-LI
+BS.16	Mayaguana	land:BS-MG
+BS.18	Ragged Island	land:BS-RI
+BS.22	Harbour Island	land:BS-HI
+BS.23	New Providence	land:BS-X01
+BS.24	Acklins	land:BS-AK
+BS.25	Freeport	land:BS-FP
+BS.32	Berry Islands	land:BS-BY
+BS.35	San Salvador	land:BS-SS
+BS.36	Black Point	land:BS-BP
+BS.37	Central Abaco	land:BS-CO
+BS.38	Central Andros	land:BS-CS
+BS.39	Central Eleuthera	land:BS-CE
+BS.40	Crooked Island and Long Cay	land:BS-CK
+BS.41	East Grand Bahama	land:BS-EG
+BS.42	Grand Cay	
+BS.43	Hope Town	
+BS.44	Mangrove Cay	land:BS-MC
+BS.45	Moore’s Island	land:BS-MI
+BS.46	North Abaco	land:BS-NO
+BS.47	North Andros	land:BS-NS
+BS.48	North Eleuthera	land:BS-NE
+BS.49	Rum Cay	land:BS-RC
+BS.50	South Abaco	land:BS-SO
+BS.51	South Andros	land:BS-SA
+BS.52	South Eleuthera	land:BS-SE
+BS.53	Spanish Wells	land:BS-SW
+BS.54	West Grand Bahama	land:BS-WG
+BT.05	Bumthang District	land:BT-33
+BT.06	Chukha	land:BT-12
+BT.07	Tsirang District	land:BT-21
+BT.08	Dagana	land:BT-22
+BT.09	Sarpang District	land:BT-31
+BT.10	Haa	land:BT-13
+BT.11	Lhuntse	land:BT-44
+BT.12	Mongar	land:BT-42
+BT.13	Paro	land:BT-11
+BT.14	Pemagatshel	land:BT-43
+BT.15	Punakha	land:BT-23
+BT.16	Samtse District	land:BT-14
+BT.17	Samdrup Jongkhar	land:BT-45
+BT.18	Zhemgang District	land:BT-34
+BT.19	Trashigang District	land:BT-41
+BT.20	Thimphu District	land:BT-15
+BT.21	Tongsa	land:BT-32
+BT.22	Wangdi Phodrang	land:BT-24
+BT.23	Gasa	land:BT-GA
+BT.24	Trashi Yangste	land:BT-TY
+BW.01	Central	land:BW-CE
+BW.03	Ghanzi	land:BW-GH
+BW.04	Kgalagadi	land:BW-KG
+BW.05	Kgatleng	land:BW-KL
+BW.06	Kweneng	land:BW-KW
+BW.08	North-East	land:BW-NE
+BW.09	South-East	land:BW-SE
+BW.10	Ngwaketsi	land:BW-SO
+BW.11	North-West	land:BW-NW
+BW.12	Chobe	
+BW.13	City of Francistown	
+BW.14	Gaborone	
+BW.15	Jwaneng	
+BW.16	Lobatse	
+BW.17	Selibe Phikwe	
+BW.18	Sowa Town	
+BY.01	Brest	land:BY-BR
+BY.02	Homyel’ Voblasc’	land:BY-HO
+BY.03	Grodnenskaya	land:BY-HR
+BY.04	Minsk City	land:BY-HM
+BY.05	Minsk	land:BY-MI
+BY.06	Mogilev	land:BY-MA
+BY.07	Vitebsk	land:BY-VI
+BZ.01	Belize District	land:BZ-BZ
+BZ.02	Cayo District	land:BZ-CY
+BZ.03	Corozal District	land:BZ-CZL
+BZ.04	Orange Walk District	land:BZ-OW
+BZ.05	Stann Creek	land:BZ-SC
+BZ.06	Toledo District	land:BZ-TOL
+CA.01	Alberta	land:CA-AB
+CA.02	British Columbia	land:CA-BC
+CA.03	Manitoba	land:CA-MB
+CA.04	New Brunswick	land:CA-NB
+CA.05	Newfoundland and Labrador	land:CA-NL
+CA.07	Nova Scotia	land:CA-NS
+CA.08	Ontario	land:CA-ON
+CA.09	Prince Edward Island	land:CA-PE
+CA.10	Quebec	land:CA-QC
+CA.11	Saskatchewan	land:CA-SK
+CA.12	Yukon	land:CA-YT
+CA.13	Northwest Territories	land:CA-NT
+CA.14	Nunavut	land:CA-NU
+CD.02	Équateur	land:CD-EQ
+CD.04	East Kasai	land:CD-KE
+CD.06	Kinshasa	land:CD-KN
+CD.08	Bas-Congo	land:CD-BC
+CD.10	Maniema	land:CD-MA
+CD.11	North Kivu	land:CD-NK
+CD.12	South Kivu	land:CD-SK
+CD.13	Bas-Uele	
+CD.14	Haut-Katanga	
+CD.15	Haut-Lomami	
+CD.16	Haut-Uele	
+CD.17	Ituri	
+CD.18	Kasai	
+CD.19	Kwango	
+CD.20	Kwilu	
+CD.21	Lomami	
+CD.22	Lualaba	
+CD.23	Kasai-Central	
+CD.24	Mai-Ndombe	
+CD.25	Mongala	
+CD.26	Nord-Ubangi	
+CD.27	Sankuru	
+CD.28	Sud-Ubangi	
+CD.29	Tanganyika	
+CD.30	Tshopo	
+CD.31	Tshuapa	
+CF.01	Bamingui-Bangoran	land:CF-BB
+CF.02	Basse-Kotto	land:CF-BK
+CF.03	Haute-Kotto	land:CF-HK
+CF.04	Mambéré-Kadéï	land:CF-HS
+CF.05	Haut-Mbomou	land:CF-HM
+CF.06	Kémo	land:CF-KG
+CF.07	Lobaye	land:CF-LB
+CF.08	Mbomou	land:CF-MB
+CF.09	Nana-Mambéré	land:CF-NM
+CF.11	Ouaka	land:CF-UK
+CF.12	Ouham	land:CF-AC
+CF.13	Ouham-Pendé	land:CF-OP
+CF.14	Vakaga	land:CF-VK
+CF.15	Nana-Grébizi	land:CF-KB
+CF.16	Sangha-Mbaéré	land:CF-SE
+CF.17	Ombella-M'Poko	land:CF-MP
+CF.18	Bangui	land:CF-BGF
+CF.19	Mambéré	
+CF.20	Ouham-Fafa	
+CF.21	Lim-Pendé	
+CG.01	Bouenza	land:CG-11
+CG.04	Kouilou	land:CG-5
+CG.05	Lékoumou	land:CG-2
+CG.06	Likouala	land:CG-7
+CG.07	Niari	land:CG-9
+CG.08	Plateaux	land:CG-14
+CG.10	Sangha	land:CG-13
+CG.11	Pool	land:CG-12
+CG.12	Brazzaville	land:CG-BZV
+CG.13	Cuvette	land:CG-8
+CG.14	Cuvette-Ouest	land:CG-15
+CG.15	Pointe-Noire	
+CH.AG	Aargau	land:CH-AG
+CH.AI	Appenzell Innerrhoden	land:CH-AI
+CH.AR	Appenzell Ausserrhoden	land:CH-AR
+CH.BE	Bern	land:CH-BE
+CH.BL	Basel-Landschaft	land:CH-BL
+CH.BS	Basel-City	land:CH-BS
+CH.FR	Fribourg	land:CH-FR
+CH.GE	Geneva	land:CH-GE
+CH.GL	Glarus	land:CH-GL
+CH.GR	Grisons	land:CH-GR
+CH.JU	Jura	land:CH-JU
+CH.LU	Lucerne	land:CH-LU
+CH.NE	Neuchâtel	land:CH-NE
+CH.NW	Nidwalden	land:CH-NW
+CH.OW	Obwalden	land:CH-OW
+CH.SG	Saint Gallen	land:CH-SG
+CH.SH	Schaffhausen	land:CH-SH
+CH.SO	Solothurn	land:CH-SO
+CH.SZ	Schwyz	land:CH-SZ
+CH.TG	Thurgau	land:CH-TG
+CH.TI	Ticino	land:CH-TI
+CH.UR	Uri	land:CH-UR
+CH.VD	Vaud	land:CH-VD
+CH.VS	Valais	land:CH-VS
+CH.ZG	Zug	land:CH-ZG
+CH.ZH	Zurich	land:CH-ZH
+CI.76	Bas-Sassandra District	land:CI-09
+CI.77	Denguélé District	land:CI-10
+CI.78	Montagnes	land:CI-06
+CI.81	Lacs District	land:CI-07
+CI.82	Lagunes District	land:CI-01
+CI.87	Savanes District	land:CI-03
+CI.90	Vallée du Bandama District	land:CI-04
+CI.92	Zanzan District	land:CI-08
+CI.93	Abidjan Autonomous District	
+CI.94	Comoé District	
+CI.95	Goh-Djiboua	
+CI.96	Sassandra-Marahoue	
+CI.97	Woroba	
+CI.98	Yamoussoukro	
+CK.11695124	Aitutaki	
+CK.11695126	Atiu	
+CK.11695127	Mangaia	
+CK.11695384	Manihiki	
+CK.11695385	Ma'uke	
+CK.11695386	Mitiaro	
+CK.11695387	Palmerston	
+CK.11695388	Penrhyn	
+CK.11695389	Pukapuka	
+CK.11695390	Rakahanga	
+CK.11695425	Rarotonga	
+CL.01	Valparaiso	land:CL-VS
+CL.02	Aysén	land:CL-AI
+CL.03	Antofagasta	land:CL-AN
+CL.04	Araucania	land:CL-AR
+CL.05	Atacama	land:CL-AT
+CL.06	Biobio	land:CL-BI
+CL.07	Coquimbo Region	land:CL-CO
+CL.08	O'Higgins Region	land:CL-LI
+CL.10	Region of Magallanes	land:CL-MA
+CL.11	Maule Region	land:CL-ML
+CL.12	Santiago Metropolitan	land:CL-RM
+CL.14	Los Lagos Region	land:CL-LL
+CL.15	Tarapacá	land:CL-TA
+CL.16	Arica y Parinacota Region	land:CL-AP
+CL.17	Los Ríos Region	land:CL-LR
+CL.18	Ñuble	
+CM.04	East	land:CM-ES
+CM.05	Littoral	land:CM-LT
+CM.07	North-West	land:CM-NW
+CM.08	West	land:CM-OU
+CM.09	South-West	land:CM-SW
+CM.10	Adamaoua	land:CM-AD
+CM.11	Centre	land:CM-CE
+CM.12	Far North	land:CM-EN
+CM.13	North	land:CM-NO
+CM.14	South	land:CM-SU
+CN.01	Anhui	land:CN-AH
+CN.02	Zhejiang	land:CN-ZJ
+CN.03	Jiangxi	land:CN-JX
+CN.04	Jiangsu	land:CN-JS
+CN.05	Jilin	land:CN-JL
+CN.06	Qinghai	land:CN-QH
+CN.07	Fujian	land:CN-FJ
+CN.08	Heilongjiang	land:CN-HL
+CN.09	Henan	land:CN-HA
+CN.10	Hebei	land:CN-HE
+CN.11	Hunan	land:CN-HN
+CN.12	Hubei	land:CN-HB
+CN.13	Xinjiang	land:CN-XJ
+CN.14	Tibet	land:CN-XZ
+CN.15	Gansu	land:CN-GS
+CN.16	Guangxi	land:CN-GX
+CN.18	Guizhou	land:CN-GZ
+CN.19	Liaoning	land:CN-LN
+CN.20	Inner Mongolia	land:CN-NM
+CN.21	Ningxia	land:CN-NX
+CN.22	Beijing	land:CN-BJ
+CN.23	Shanghai	land:CN-SH
+CN.24	Shanxi	land:CN-SX
+CN.25	Shandong	land:CN-SD
+CN.26	Shaanxi	land:CN-SN
+CN.28	Tianjin	land:CN-TJ
+CN.29	Yunnan	land:CN-YN
+CN.30	Guangdong	land:CN-GD
+CN.31	Hainan	land:CN-HI
+CN.32	Sichuan	land:CN-SC
+CN.33	Chongqing	land:CN-CQ
+CO.01	Amazonas Department	land:CO-AMA
+CO.02	Antioquia	land:CO-ANT
+CO.03	Arauca Department	land:CO-ARA
+CO.04	Atlántico	land:CO-ATL
+CO.08	Caquetá	land:CO-CAQ
+CO.09	Cauca Department	land:CO-CAU
+CO.10	Cesar Department	land:CO-CES
+CO.11	Chocó	land:CO-CHO
+CO.12	Córdoba	land:CO-COR
+CO.14	Guaviare Department	land:CO-GUV
+CO.15	Guainía Department	land:CO-GUA
+CO.16	Huila Department	land:CO-HUI
+CO.17	La Guajira Department	land:CO-LAG
+CO.19	Meta Department	land:CO-MET
+CO.20	Nariño	land:CO-NAR
+CO.21	Norte de Santander Department	land:CO-NSA
+CO.22	Putumayo Department	land:CO-PUT
+CO.23	Quindío Department	land:CO-QUI
+CO.24	Risaralda Department	land:CO-RIS
+CO.25	San Andres y Providencia	land:CO-SAP
+CO.26	Santander Department	land:CO-SAN
+CO.27	Sucre Department	land:CO-SUC
+CO.28	Tolima Department	land:CO-TOL
+CO.29	Valle del Cauca Department	land:CO-VAC
+CO.30	Vaupés	land:CO-VAU
+CO.31	Vichada Department	land:CO-VID
+CO.32	Casanare Department	land:CO-CAS
+CO.33	Cundinamarca	land:CO-CUN
+CO.34	Bogota D.C.	land:CO-CUN-bogota-d-c
+CO.35	Bolívar	land:CO-BOL
+CO.36	Boyacá	land:CO-BOY
+CO.37	Caldas Department	land:CO-CAL
+CO.38	Magdalena Department	land:CO-MAG
+CR.01	Alajuela Province	land:CR-A
+CR.02	Cartago Province	land:CR-C
+CR.03	Guanacaste Province	land:CR-G
+CR.04	Heredia Province	land:CR-H
+CR.06	Limón Province	land:CR-L
+CR.07	Puntarenas Province	land:CR-P
+CR.08	San José	land:CR-SJ
+CU.01	Pinar del Río	land:CU-01
+CU.02	Havana	land:CU-03
+CU.03	Matanzas Province	land:CU-04
+CU.04	Isla de la Juventud	land:CU-99
+CU.05	Camagüey	land:CU-09
+CU.07	Ciego de Ávila Province	land:CU-08
+CU.08	Cienfuegos Province	land:CU-06
+CU.09	Granma Province	land:CU-12
+CU.10	Guantánamo Province	land:CU-14
+CU.12	Holguín Province	land:CU-11
+CU.13	Las Tunas Province	land:CU-10
+CU.14	Sancti Spíritus Province	land:CU-07
+CU.15	Santiago de Cuba Province	land:CU-13
+CU.16	Villa Clara Province	land:CU-05
+CU.AR	Artemisa	land:CU-15
+CU.MA	Mayabeque	land:CU-16
+CV.01	Boa Vista	land:CV-BV
+CV.02	Brava	land:CV-BR
+CV.04	Maio	land:CV-MA
+CV.05	Paul	land:CV-PA
+CV.07	Ribeira Grande	land:CV-RG
+CV.08	Sal	land:CV-SL
+CV.11	São Vicente	land:CV-SV
+CV.13	Mosteiros	land:CV-MO
+CV.14	Praia	land:CV-PR
+CV.15	Santa Catarina	land:CV-CA
+CV.16	Santa Cruz	land:CV-CR
+CV.17	São Domingos	land:CV-SD
+CV.18	São Filipe	land:CV-SF
+CV.19	São Miguel	land:CV-SM
+CV.20	Tarrafal	land:CV-TA
+CV.21	Porto Novo	land:CV-PN
+CV.22	Ribeira Brava	land:CV-RB
+CV.23	Ribeira Grande de Santiago	land:CV-RS
+CV.24	Santa Catarina do Fogo	land:CV-CF
+CV.25	São Lourenço dos Órgãos	land:CV-SO
+CV.26	São Salvador do Mundo	land:CV-SS
+CV.27	Tarrafal de São Nicolau	land:CV-TS
+CY.01	Ammochostos	
+CY.02	Keryneia	
+CY.03	Larnaka	land:CY-03
+CY.04	Nicosia	land:CY-01
+CY.05	Limassol	land:CY-02
+CY.06	Pafos	land:CY-05
+CZ.52	Prague	land:CZ-PR
+CZ.78	South Moravian	land:CZ-JM
+CZ.79	South Bohemian Region	land:CZ-JC
+CZ.80	Vysocina	land:CZ-VY
+CZ.81	Carlsbad Region	land:CZ-KA
+CZ.82	Hradec Králové Region	land:CZ-KR
+CZ.83	Liberec Region	land:CZ-LI
+CZ.84	Olomouc Region	land:CZ-OL
+CZ.85	Moravian-Silesian Region	land:CZ-MO
+CZ.86	Pardubice Region	land:CZ-PA
+CZ.87	Plzeň Region	land:CZ-PL
+CZ.88	Central Bohemia	land:CZ-ST
+CZ.89	Ústí nad Labem Region	land:CZ-US
+CZ.90	Zlín	land:CZ-ZL
+DE.01	Baden-Wurttemberg	land:DE-BW
+DE.02	Bavaria	land:DE-BY
+DE.03	Bremen	land:DE-HB
+DE.04	Hamburg	land:DE-HH
+DE.05	Hesse	land:DE-HE
+DE.06	Lower Saxony	land:DE-NI
+DE.07	North Rhine-Westphalia	land:DE-NW
+DE.08	Rheinland-Pfalz	land:DE-RP
+DE.09	Saarland	land:DE-SL
+DE.10	Schleswig-Holstein	land:DE-SH
+DE.11	Brandenburg	land:DE-BB
+DE.12	Mecklenburg-Vorpommern	land:DE-MV
+DE.13	Saxony	land:DE-SN
+DE.14	Saxony-Anhalt	land:DE-ST
+DE.15	Thuringia	land:DE-TH
+DE.16	State of Berlin	land:DE-BE
+DJ.01	Ali Sabieh	land:DJ-AS
+DJ.04	Obock	land:DJ-OB
+DJ.05	Tadjourah	land:DJ-TA
+DJ.06	Dikhil	land:DJ-DI
+DJ.07	Djibouti	
+DJ.08	Arta	land:DJ-AR
+DK.17	Capital Region	land:DK-84
+DK.18	Central Jutland	land:DK-82
+DK.19	North Denmark	land:DK-81
+DK.20	Zealand	land:DK-85
+DK.21	South Denmark	land:DK-83
+DM.02	Saint Andrew Parish	land:DM-02
+DM.03	Saint David Parish	land:DM-03
+DM.04	Saint George Parish	land:DM-04
+DM.05	Saint John Parish	land:DM-05
+DM.06	Saint Joseph Parish	land:DM-06
+DM.07	Saint Luke Parish	land:DM-07
+DM.08	Saint Mark Parish	land:DM-08
+DM.09	Saint Patrick Parish	land:DM-09
+DM.10	Saint Paul Parish	land:DM-10
+DM.11	Saint Peter Parish	land:DM-11
+DO.01	Azua Province	land:DO-02
+DO.02	Baoruco Province	land:DO-03
+DO.03	Barahona Province	land:DO-04
+DO.04	Dajabón	land:DO-05
+DO.06	Duarte Province	land:DO-06
+DO.08	Espaillat Province	land:DO-09
+DO.09	Independencia	land:DO-10
+DO.10	La Altagracia Province	land:DO-11
+DO.11	Elías Piña	land:DO-07
+DO.12	La Romana	land:DO-12
+DO.14	María Trinidad Sánchez	land:DO-14
+DO.15	Monte Cristi Province	land:DO-15
+DO.16	Pedernales Province	land:DO-16
+DO.18	Puerto Plata	land:DO-18
+DO.19	Hermanas Mirabal	land:DO-19
+DO.20	Samaná	land:DO-20
+DO.21	Sánchez Ramírez	land:DO-24
+DO.23	San Juan Province	land:DO-22
+DO.24	San Pedro de Macorís	land:DO-23
+DO.25	Santiago Province	land:DO-25
+DO.26	Santiago Rodríguez	land:DO-26
+DO.27	Valverde Province	land:DO-27
+DO.28	El Seíbo	land:DO-08
+DO.29	Hato Mayor Province	land:DO-30
+DO.30	La Vega	land:DO-13
+DO.31	Monseñor Nouel	land:DO-28
+DO.32	Monte Plata Province	land:DO-29
+DO.33	San Cristóbal	land:DO-21
+DO.34	Nacional	land:DO-01
+DO.35	Peravia	land:DO-17
+DO.36	San José de Ocoa	land:DO-31
+DO.37	Santo Domingo Province	land:DO-32
+DZ.01	Algiers	land:DZ-16
+DZ.03	Batna	land:DZ-05
+DZ.04	Constantine	land:DZ-25
+DZ.06	Medea	land:DZ-26
+DZ.07	Mostaganem	land:DZ-27
+DZ.09	Oran	land:DZ-31
+DZ.10	Saida	land:DZ-20
+DZ.12	Sétif	land:DZ-19
+DZ.13	Tiaret	land:DZ-14
+DZ.14	Tizi Ouzou	land:DZ-15
+DZ.15	Tlemcen	land:DZ-13
+DZ.18	Béjaïa	land:DZ-06
+DZ.19	Biskra	land:DZ-07
+DZ.20	Blida	land:DZ-09
+DZ.21	Bouira	land:DZ-10
+DZ.22	Djelfa	land:DZ-17
+DZ.23	Guelma	land:DZ-24
+DZ.24	Jijel	land:DZ-18
+DZ.25	Laghouat	land:DZ-03
+DZ.26	Mascara	land:DZ-29
+DZ.27	M'Sila	land:DZ-28
+DZ.29	Oum el Bouaghi	land:DZ-04
+DZ.30	Sidi Bel Abbès	land:DZ-22
+DZ.31	Skikda	land:DZ-21
+DZ.33	Tébessa	land:DZ-12
+DZ.34	Adrar	land:DZ-01
+DZ.35	Aïn Defla	land:DZ-44
+DZ.36	Aïn Témouchent	land:DZ-46
+DZ.37	Annaba	land:DZ-23
+DZ.38	Béchar	land:DZ-08
+DZ.39	Bordj Bou Arréridj	land:DZ-34
+DZ.40	Boumerdes	land:DZ-35
+DZ.41	Chlef	land:DZ-02
+DZ.42	El Bayadh	land:DZ-32
+DZ.43	El Oued	land:DZ-39
+DZ.44	El Tarf	land:DZ-36
+DZ.45	Ghardaia	land:DZ-47
+DZ.46	Illizi	land:DZ-33
+DZ.47	Khenchela	land:DZ-40
+DZ.48	Mila	land:DZ-43
+DZ.49	Naama	land:DZ-45
+DZ.50	Ouargla	land:DZ-30
+DZ.51	Relizane	land:DZ-48
+DZ.52	Souk Ahras	land:DZ-41
+DZ.53	Tamanrasset	land:DZ-11
+DZ.54	Tindouf	land:DZ-37
+DZ.55	Tipaza	land:DZ-42
+DZ.56	Tissemsilt	land:DZ-38
+DZ.BA	Beni Abbes	
+DZ.BB	Bordj Badji Mokhtar	
+DZ.DJ	Djanet	
+DZ.EM	El Menia	
+DZ.IG	In Guezzam	
+DZ.IS	In Salah	
+DZ.MG	El Mghair	
+DZ.OD	Ouled Djellal	
+DZ.TG	Touggourt	
+DZ.TM	Timimoun	
+EC.01	Galápagos	land:EC-W
+EC.02	Azuay	land:EC-A
+EC.03	Bolívar	land:EC-B
+EC.04	Canar	land:EC-F
+EC.05	Carchi	land:EC-C
+EC.06	Chimborazo Province	land:EC-H
+EC.07	Cotopaxi	land:EC-X
+EC.08	El Oro	land:EC-O
+EC.09	Esmeraldas	land:EC-E
+EC.10	Guayas	land:EC-G
+EC.11	Imbabura	land:EC-I
+EC.12	Loja	land:EC-L
+EC.13	Los Ríos	land:EC-R
+EC.14	Manabí	land:EC-M
+EC.15	Morona-Santiago Province	land:EC-S
+EC.17	Pastaza Province	land:EC-Y
+EC.18	Pichincha	land:EC-P
+EC.19	Tungurahua Province	land:EC-N
+EC.20	Zamora Chinchipe	land:EC-Z
+EC.22	Sucumbíos	land:EC-U
+EC.23	Napo	land:EC-T
+EC.24	Orellana Province	land:EC-D
+EC.25	Santa Elena	land:EC-SE
+EC.26	Santo Domingo de los Tsáchilas	land:EC-SD
+EE.01	Harjumaa	land:EE-37
+EE.02	Hiiumaa	land:EE-39
+EE.03	Ida-Virumaa	land:EE-44
+EE.04	Järvamaa	land:EE-51
+EE.05	Jõgevamaa	land:EE-49
+EE.07	Lääne	land:EE-57
+EE.08	Lääne-Virumaa	land:EE-59
+EE.11	Pärnumaa	land:EE-67
+EE.12	Põlvamaa	land:EE-65
+EE.13	Raplamaa	land:EE-70
+EE.14	Saare	land:EE-74
+EE.18	Tartu	land:EE-78
+EE.19	Valgamaa	land:EE-82
+EE.20	Viljandimaa	land:EE-84
+EE.21	Võrumaa	land:EE-86
+EG.01	Dakahlia	land:EG-DK
+EG.02	Red Sea	land:EG-BA
+EG.03	Beheira	land:EG-BH
+EG.04	Faiyum	land:EG-FYM
+EG.05	Gharbia	land:EG-GH
+EG.06	Alexandria	land:EG-ALX
+EG.07	Ismailia	land:EG-IS
+EG.08	Giza	land:EG-GZ
+EG.09	Monufia	land:EG-MNF
+EG.10	Minya	land:EG-MN
+EG.11	Cairo	land:EG-C
+EG.12	Qalyubia	land:EG-KB
+EG.13	New Valley	land:EG-WAD
+EG.14	Sharqia	land:EG-SHR
+EG.15	Suez	land:EG-SUZ
+EG.16	Aswan	land:EG-ASN
+EG.17	Asyut	land:EG-AST
+EG.18	Beni Suweif	land:EG-BNS
+EG.19	Port Said	land:EG-PTS
+EG.20	Damietta	land:EG-DT
+EG.21	Kafr el-Sheikh	land:EG-KFS
+EG.22	Matruh	land:EG-MT
+EG.23	Qena	land:EG-KN
+EG.24	Sohag	land:EG-SHG
+EG.26	South Sinai	land:EG-JS
+EG.27	North Sinai	land:EG-SIN
+EG.28	Luxor	land:EG-LX
+ER.01	Anseba	land:ER-SK
+ER.02	Debub	land:ER-MA
+ER.03	Southern Red Sea	land:ER-DK
+ER.04	Gash-Barka	land:ER-GB
+ER.05	Maekel	land:ER-AN
+ER.06	Northern Red Sea	land:ER-DU
+ES.07	Balearic Islands	
+ES.27	La Rioja	
+ES.29	Madrid	
+ES.31	Murcia	
+ES.32	Navarre	
+ES.34	Asturias	
+ES.39	Cantabria	
+ES.51	Andalusia	
+ES.52	Aragon	
+ES.53	Canary Islands	
+ES.54	Castille-La Mancha	
+ES.55	Castille and León	
+ES.56	Catalonia	
+ES.57	Extremadura	
+ES.58	Galicia	
+ES.59	Basque Country	
+ES.60	Valencia	
+ES.CE	Ceuta	land:ES-CE
+ES.ML	Melilla	
+ET.44	Addis Ababa	land:ET-AA
+ET.45	Āfar	land:ET-AF
+ET.46	Amhara	land:ET-AM
+ET.47	Bīnshangul Gumuz	land:ET-BE
+ET.48	Dire Dawa	land:ET-DD
+ET.49	Gambela	land:ET-GA
+ET.50	Harari	land:ET-HA
+ET.51	Oromiya	land:ET-OR
+ET.52	Somali	land:ET-SO
+ET.53	Tigray	land:ET-TI
+ET.55	Central Ethiopia Regional State	
+ET.56	South Ethiopia Regional State	
+ET.SI	Sidama Region	
+ET.SW	South West Ethiopia Peoples' Region	
+FI.01	Uusimaa	land:FI-18
+FI.02	Southwest Finland	land:FI-19
+FI.04	Satakunta	land:FI-17
+FI.05	Kanta-Häme	land:FI-06
+FI.06	Pirkanmaa	land:FI-11
+FI.07	Paijat-Hame	land:FI-16
+FI.08	Kymenlaakso	land:FI-09
+FI.09	South Karelia	land:FI-02
+FI.10	South Savo	land:FI-04
+FI.11	North Savo	land:FI-15
+FI.12	North Karelia	land:FI-13
+FI.13	Central Finland	land:FI-08
+FI.14	South Ostrobothnia	land:FI-03
+FI.15	Ostrobothnia	land:FI-12
+FI.16	Central Ostrobothnia	land:FI-07
+FI.17	North Ostrobothnia	land:FI-14
+FI.18	Kainuu	land:FI-05
+FI.19	Lapland	land:FI-10
+FJ.01	Central	land:FJ-C
+FJ.02	Eastern	land:FJ-E
+FJ.03	Northern	land:FJ-N
+FJ.04	Rotuma	land:FJ-R
+FJ.05	Western	land:FJ-W
+FM.01	Kosrae	land:FM-KSA
+FM.02	Pohnpei State	land:FM-PNI
+FM.03	Chuuk	land:FM-TRK
+FM.04	Yap State	land:FM-YAP
+FO.NO	Norðoyar	
+FO.OS	Eysturoy	
+FO.SA	Sandoy	
+FO.ST	Streymoy	
+FO.SU	Suðuroy	
+FO.VG	Vágar	
+FR.11	Île-de-France	land:FR-11
+FR.24	Centre-Val de Loire	land:FR-24
+FR.27	Bourgogne-Franche-Comté	land:FR-27
+FR.28	Normandy	land:FR-28
+FR.32	Hauts-de-France	land:FR-32
+FR.44	Grand Est	land:FR-44
+FR.52	Pays de la Loire	land:FR-52
+FR.53	Brittany	land:FR-53
+FR.75	New Aquitaine	land:FR-75
+FR.76	Occitanie	land:FR-76
+FR.84	Auvergne-Rhône-Alpes	land:FR-84
+FR.93	Provence-Alpes-Côte d'Azur	land:FR-93
+FR.94	Corsica	land:FR-94
+GA.01	Estuaire	land:GA-1
+GA.02	Haut-Ogooué	land:GA-2
+GA.03	Moyen-Ogooué	land:GA-3
+GA.04	Ngouni	land:GA-4
+GA.05	Nyanga	land:GA-5
+GA.06	Ogooué-Ivindo	land:GA-6
+GA.07	Ogooué-Lolo	land:GA-7
+GA.08	Ogooué-Maritime	land:GA-8
+GA.09	Woleu-Ntem	land:GA-9
+GB.ENG	England	
+GB.NIR	Northern Ireland	
+GB.SCT	Scotland	
+GB.WLS	Wales	
+GD.01	Saint Andrew Parish	land:GD-01
+GD.02	Saint David Parish	land:GD-02
+GD.03	Saint George Parish	land:GD-03
+GD.04	Saint John Parish	land:GD-04
+GD.05	Saint Mark Parish	land:GD-05
+GD.06	Saint Patrick Parish	land:GD-06
+GD.10	Carriacou and Petite Martinique	land:GD-10
+GE.02	Abkhazia	land:GE-AB
+GE.04	Adjara	land:GE-AJ
+GE.51	Tbilisi	land:GE-TB
+GE.65	Guria	land:GE-GU
+GE.66	Imereti	land:GE-IM
+GE.67	Kakheti	land:GE-KA
+GE.68	Kvemo Kartli	land:GE-KK
+GE.69	Mtskheta-Mtianeti	land:GE-MM
+GE.70	Racha-Lechkhumi and Kvemo Svaneti	land:GE-RL
+GE.71	Samegrelo and Zemo Svaneti	land:GE-SZ
+GE.72	Samtskhe-Javakheti	land:GE-SJ
+GE.73	Shida Kartli	land:GE-SK
+GF.GF	Guyane	
+GG.6417213	St Pierre du Bois	
+GG.6417214	Torteval	
+GG.6417215	Saint Saviour	
+GG.6417223	Forest	
+GG.6417224	St Martin	
+GG.6417226	Saint Andrew	
+GG.6417228	St Peter Port	
+GG.6417229	Castel	
+GG.6417230	Vale	
+GG.6417233	St Sampson	
+GG.8989934	Alderney	
+GH.01	Greater Accra	land:GH-AA
+GH.02	Ashanti	land:GH-AH
+GH.04	Central	land:GH-CP
+GH.05	Eastern	land:GH-EP
+GH.06	Northern	land:GH-NP
+GH.08	Volta	land:GH-TV
+GH.09	Western	land:GH-WP
+GH.10	Upper East	land:GH-UE
+GH.11	Upper West	land:GH-UW
+GH.12	Ahafo	
+GH.13	Bono	
+GH.14	Bono East	
+GH.15	North East	
+GH.16	Oti	
+GH.17	Savannah	
+GH.18	Western North	
+GL.04	Kujalleq	land:GL-KU
+GL.06	Qeqqata	land:GL-QE
+GL.07	Sermersooq	land:GL-SM
+GL.11839534	Qeqertalik	
+GL.11839537	Avannaata	
+GM.01	Banjul	land:GM-B
+GM.02	Lower River	land:GM-L
+GM.03	Central River	land:GM-M
+GM.04	Upper River	land:GM-U
+GM.05	Western	land:GM-W
+GM.07	North Bank	land:GM-N
+GN.04	Conakry	land:GN-C
+GN.B	Boké Region	
+GN.D	Kindia	
+GN.F	Faranah	
+GN.K	Kankan Region	
+GN.L	Labé Region	
+GN.M	Mamou Region	
+GN.N	Nzérékoré Region	
+GP.GP	Guadeloupe	
+GQ.03	Annobon	land:GQ-AN
+GQ.04	Bioko Norte	land:GQ-BN
+GQ.05	Bioko Sur	land:GQ-BS
+GQ.06	Centro Sur	land:GQ-CS
+GQ.07	Kié-Ntem	land:GQ-KN
+GQ.08	Litoral	land:GQ-LI
+GQ.09	Wele-Nzas	land:GQ-WN
+GQ.10	Djibloho	
+GR.736572	Mount Athos	land:GR-69
+GR.ESYE11	East Macedonia and Thrace	land:GR-A
+GR.ESYE12	Central Macedonia	land:GR-B
+GR.ESYE13	West Macedonia	land:GR-C
+GR.ESYE14	Thessaly	land:GR-E
+GR.ESYE21	Epirus	land:GR-D
+GR.ESYE22	Ionian Islands	land:GR-F
+GR.ESYE23	West Greece	land:GR-G
+GR.ESYE24	Central Greece	land:GR-H
+GR.ESYE25	Peloponnese	land:GR-J
+GR.ESYE31	Attica	land:GR-A1
+GR.ESYE41	North Aegean	land:GR-K
+GR.ESYE42	South Aegean	land:GR-L
+GR.ESYE43	Crete	land:GR-M
+GT.01	Alta Verapaz	land:GT-AV
+GT.02	Baja Verapaz	land:GT-BV
+GT.03	Chimaltenango	land:GT-CM
+GT.04	Chiquimula	land:GT-CQ
+GT.05	El Progreso	land:GT-PR
+GT.06	Escuintla	land:GT-ES
+GT.07	Guatemala	
+GT.08	Huehuetenango	land:GT-HU
+GT.09	Izabal Department	land:GT-IZ
+GT.10	Jalapa	land:GT-JA
+GT.11	Jutiapa	land:GT-JU
+GT.12	Petén	land:GT-PE
+GT.13	Quetzaltenango	land:GT-QZ
+GT.14	Quiché	land:GT-QC
+GT.15	Retalhuleu	land:GT-RE
+GT.16	Sacatepéquez	land:GT-SA
+GT.17	San Marcos	land:GT-SM
+GT.18	Santa Rosa Department	land:GT-SR
+GT.19	Sololá	land:GT-SO
+GT.20	Suchitepeque	land:GT-SU
+GT.21	Totonicapán	land:GT-TO
+GT.22	Zacapa	land:GT-ZA
+GU.AH	Agana Heights	
+GU.AN	Hagatna	
+GU.AS	Asan	
+GU.AT	Agat	
+GU.BA	Barrigada	
+GU.CP	Chalan Pago-Ordot	
+GU.DD	Dededo	
+GU.IN	Inarajan	
+GU.MA	Mangilao	
+GU.ME	Merizo	
+GU.MT	Mongmong-Toto-Maite	
+GU.PI	Piti	
+GU.SJ	Sinajana	
+GU.SR	Santa Rita	
+GU.TF	Talofofo	
+GU.TM	Tamuning	
+GU.UM	Umatac	
+GU.YG	Yigo	
+GU.YN	Yona	
+GW.01	Bafatá	land:GW-BA
+GW.02	Quinara	land:GW-QU
+GW.04	Oio	land:GW-OI
+GW.05	Bolama	land:GW-BL
+GW.06	Cacheu	land:GW-CA
+GW.07	Tombali	land:GW-TO
+GW.10	Gabú	land:GW-GA
+GW.11	Bissau	land:GW-BS
+GW.12	Biombo	land:GW-BM
+GY.10	Barima-Waini	land:GY-BA
+GY.11	Cuyuni-Mazaruni	land:GY-PM
+GY.12	Demerara-Mahaica	land:GY-EB
+GY.13	East Berbice-Corentyne	land:GY-MA
+GY.14	Essequibo Islands-West Demerara	land:GY-DE
+GY.15	Mahaica-Berbice	land:GY-ES
+GY.16	Pomeroon-Supenaam	land:GY-CU
+GY.17	Potaro-Siparuni	land:GY-PT
+GY.18	Upper Demerara-Berbice	land:GY-UT
+GY.19	Upper Takutu-Upper Essequibo	land:GY-UD
+HK.HCW	Central and Western	land:HK-X01
+HK.HEA	Eastern District	land:HK-X03
+HK.HSO	Southern District	land:HK-X04
+HK.HWC	Wan Chai	land:HK-X02
+HK.KKC	Kowloon City	land:HK-X06
+HK.KKT	Kwun Tong District	land:HK-X09
+HK.KSS	Sham Shui Po District	land:HK-X07
+HK.KWT	Wong Tai Sin District	land:HK-X08
+HK.KYT	Yau Tsim Mong District	land:HK-X05
+HK.NIS	Islands	land:HK-X18
+HK.NKT	Kwai Tsing District	land:HK-X12
+HK.NNO	North District	land:HK-X16
+HK.NSK	Sai Kung District	land:HK-X10
+HK.NST	Sha Tin	land:HK-X11
+HK.NTM	Tuen Mun	land:HK-X14
+HK.NTP	Tai Po	land:HK-X17
+HK.NTW	Tsuen Wan	land:HK-X13
+HK.NYL	Yuen Long	land:HK-X15
+HN.01	Atlántida Department	land:HN-AT
+HN.02	Choluteca Department	land:HN-CH
+HN.03	Colón Department	land:HN-CL
+HN.04	Comayagua Department	land:HN-CM
+HN.05	Copán Department	land:HN-CP
+HN.06	Cortés Department	land:HN-CR
+HN.07	El Paraíso Department	land:HN-EP
+HN.08	Francisco Morazán Department	land:HN-FM
+HN.09	Gracias a Dios Department	land:HN-GD
+HN.10	Intibucá Department	land:HN-IN
+HN.11	Bay Islands	land:HN-IB
+HN.12	La Paz Department	land:HN-LP
+HN.13	Lempira Department	land:HN-LE
+HN.14	Ocotepeque Department	land:HN-OC
+HN.15	Olancho Department	land:HN-OL
+HN.16	Santa Bárbara Department	land:HN-SB
+HN.17	Valle Department	land:HN-VA
+HN.18	Yoro Department	land:HN-YO
+HR.01	Bjelovar-Bilogora	land:HR-07
+HR.02	Brod-Posavina	
+HR.03	Dubrovnik-Neretva	land:HR-19
+HR.04	Istria	land:HR-18
+HR.05	Karlovac	land:HR-04
+HR.06	Koprivnica-Križevci	land:HR-06
+HR.07	Krapina-Zagorje	land:HR-02
+HR.08	Lika-Senj	land:HR-09
+HR.09	Međimurje	land:HR-20
+HR.10	County of Osijek-Baranja	land:HR-14
+HR.11	Požega-Slavonia	
+HR.12	Primorje-Gorski Kotar	land:HR-08
+HR.13	Šibenik-Knin	land:HR-15
+HR.14	Sisak-Moslavina	land:HR-03
+HR.15	Split-Dalmatia	land:HR-17
+HR.16	Varaždin	land:HR-05
+HR.17	Virovitica-Podravina	land:HR-10
+HR.18	Vukovar-Srijem	land:HR-16
+HR.19	Zadar	land:HR-13
+HR.20	Zagreb County	land:HR-01
+HR.21	Zagreb	land:HR-21
+HT.03	Nord-Ouest	land:HT-NO
+HT.06	Artibonite	land:HT-AR
+HT.07	Centre	land:HT-CE
+HT.09	Nord	land:HT-ND
+HT.10	Nord-Est	land:HT-NE
+HT.11	Ouest	land:HT-OU
+HT.12	Sud	land:HT-SD
+HT.13	Sud-Est	land:HT-SE
+HT.14	Grand'Anse	land:HT-GA
+HT.15	Nippes	land:HT-NI
+HU.01	Bács-Kiskun	land:HU-BK
+HU.02	Baranya	
+HU.03	Bekes County	
+HU.04	Borsod-Abaúj-Zemplén	land:HU-BZ
+HU.05	Budapest	land:HU-BU
+HU.06	Csongrád	
+HU.08	Fejér	land:HU-FE
+HU.09	Győr-Moson-Sopron	land:HU-GS
+HU.10	Hajdú-Bihar	
+HU.11	Heves County	land:HU-HE
+HU.12	Komárom-Esztergom	land:HU-KE
+HU.14	Nógrád	land:HU-NO
+HU.16	Pest County	land:HU-PE
+HU.17	Somogy County	land:HU-SO
+HU.18	Szabolcs-Szatmár-Bereg	land:HU-SZ
+HU.20	Jász-Nagykun-Szolnok	land:HU-JN
+HU.21	Tolna County	land:HU-TO
+HU.22	Vas County	land:HU-VA
+HU.23	Veszprém	land:HU-VE
+HU.24	Zala County	land:HU-ZA
+ID.01	Aceh	land:ID-AC
+ID.02	Bali	land:ID-BA
+ID.03	Bengkulu	land:ID-BE
+ID.04	Jakarta	land:ID-JK
+ID.05	Jambi	land:ID-JA
+ID.07	Central Java	land:ID-JT
+ID.08	East Java	land:ID-JI
+ID.10	Yogyakarta	land:ID-YO
+ID.11	West Kalimantan	land:ID-KB
+ID.12	South Kalimantan	land:ID-KS
+ID.13	Central Kalimantan	land:ID-KT
+ID.14	East Kalimantan	land:ID-KI
+ID.15	Lampung	land:ID-LA
+ID.17	West Nusa Tenggara	land:ID-NB
+ID.18	East Nusa Tenggara	land:ID-NT
+ID.21	Central Sulawesi	land:ID-ST
+ID.22	Southeast Sulawesi	land:ID-SG
+ID.24	West Sumatra	land:ID-SB
+ID.26	North Sumatra	land:ID-SU
+ID.28	Maluku	land:ID-MA
+ID.29	North Maluku	land:ID-MU
+ID.30	West Java	land:ID-JB
+ID.31	North Sulawesi	land:ID-SA
+ID.32	South Sumatra	land:ID-SS
+ID.33	Banten	land:ID-BT
+ID.34	Gorontalo	land:ID-GO
+ID.35	Bangka–Belitung Islands	land:ID-BB
+ID.36	Papua	land:ID-PA
+ID.37	Riau	land:ID-RI
+ID.38	South Sulawesi	land:ID-SN
+ID.39	West Papua	land:ID-PB
+ID.40	Riau Islands	land:ID-KR
+ID.41	West Sulawesi	land:ID-SR
+ID.42	North Kalimantan	
+ID.PD	Southwest Papua	
+ID.PE	Highland Papua	
+ID.PS	South Papua	
+ID.PT	Central Papua	
+IE.C	Connacht	
+IE.L	Leinster	
+IE.M	Munster	
+IE.U	Ulster	
+IL.01	Southern District	land:IL-D
+IL.02	Central District	land:IL-M
+IL.03	Northern District	land:IL-Z
+IL.04	Haifa	land:IL-HA
+IL.05	Tel Aviv	land:IL-TA
+IL.06	Jerusalem	land:IL-JM
+IL.WE	Judea and Samaria Area	
+IM.9782164	Andreas	
+IM.9782165	Arbory	
+IM.9782166	Ballaugh	
+IM.9782167	Braddan	
+IM.9782168	Bride	
+IM.9782169	Castletown	
+IM.9782170	Douglas	
+IM.9782171	German	
+IM.9782172	Jurby	
+IM.9782173	Laxey	
+IM.9782176	Lezayre	
+IM.9782180	Lonan	
+IM.9782182	Malew	
+IM.9782183	Marown	
+IM.9782184	Maughold	
+IM.9782185	Michael	
+IM.9782186	Onchan	
+IM.9782187	Patrick	
+IM.9782188	Peel	
+IM.9782189	Port Erin	
+IM.9782190	Port St Mary	
+IM.9782191	Ramsey	
+IM.9782192	Rushen	
+IM.9782193	Santon	
+IN.01	Andaman and Nicobar	land:IN-AN
+IN.02	Andhra Pradesh	land:IN-AP
+IN.03	Assam	land:IN-AS
+IN.05	Chandigarh	land:IN-CH
+IN.07	Delhi	land:IN-DL
+IN.09	Gujarat	land:IN-GJ
+IN.10	Haryana	land:IN-HR
+IN.11	Himachal Pradesh	land:IN-HP
+IN.12	Jammu and Kashmir	land:IN-JK
+IN.13	Kerala	land:IN-KL
+IN.14	Lakshadweep	land:IN-LD
+IN.16	Maharashtra	land:IN-MH
+IN.17	Manipur	land:IN-MN
+IN.18	Meghalaya	land:IN-ML
+IN.19	Karnataka	land:IN-KA
+IN.20	Nagaland	land:IN-NL
+IN.21	Odisha	land:IN-OR
+IN.22	Puducherry	land:IN-PY
+IN.23	Punjab	land:IN-PB
+IN.24	Rajasthan	land:IN-RJ
+IN.25	Tamil Nadu	land:IN-TN
+IN.26	Tripura	land:IN-TR
+IN.28	West Bengal	land:IN-WB
+IN.29	Sikkim	land:IN-SK
+IN.30	Arunachal Pradesh	land:IN-AR
+IN.31	Mizoram	land:IN-MZ
+IN.33	Goa	land:IN-GA
+IN.34	Bihar	land:IN-BR
+IN.35	Madhya Pradesh	land:IN-MP
+IN.36	Uttar Pradesh	land:IN-UP
+IN.37	Chhattisgarh	land:IN-CT
+IN.38	Jharkhand	land:IN-JH
+IN.39	Uttarakhand	land:IN-UT
+IN.40	Telangana	
+IN.41	Ladakh	
+IN.52	Dadra and Nagar Haveli and Daman and Diu	
+IQ.01	Anbar	land:IQ-AN
+IQ.02	Basra	land:IQ-BA
+IQ.03	Muthanna	land:IQ-MU
+IQ.04	Al-Qadisiyah	land:IQ-QA
+IQ.05	Sulaymaniyah	land:IQ-SU
+IQ.06	Babil	land:IQ-BB
+IQ.07	Baghdad	land:IQ-BG
+IQ.08	Duhok	land:IQ-DA
+IQ.09	Dhi Qar	land:IQ-DQ
+IQ.10	Diyala	land:IQ-DI
+IQ.11	Erbil	land:IQ-AR
+IQ.12	Karbala	land:IQ-KA
+IQ.13	Kirkuk	land:IQ-TS
+IQ.14	Maysan	land:IQ-MA
+IQ.15	Nineveh	land:IQ-NI
+IQ.16	Wasit	land:IQ-WA
+IQ.17	Najaf	land:IQ-NA
+IQ.18	Salah ad Din	land:IQ-SD
+IQ.19	Halabja	
+IR.01	West Azerbaijan	land:IR-02
+IR.03	Chaharmahal and Bakhtiari	land:IR-08
+IR.04	Sistan and Baluchestan	land:IR-13
+IR.05	Kohgiluyeh and Boyer-Ahmad	land:IR-18
+IR.07	Fars	land:IR-14
+IR.08	Gilan Province	land:IR-19
+IR.09	Hamadan Province	land:IR-24
+IR.10	Ilam Province	land:IR-05
+IR.11	Hormozgan	land:IR-23
+IR.13	Kermanshah Province	land:IR-17
+IR.15	Khuzestan	land:IR-10
+IR.16	Kurdistan Province	land:IR-16
+IR.22	Bushehr	land:IR-06
+IR.23	Lorestan Province	land:IR-20
+IR.25	Semnan	land:IR-12
+IR.26	Tehran	land:IR-07
+IR.28	Isfahan	land:IR-04
+IR.29	Kerman	land:IR-15
+IR.32	Ardabil Province	land:IR-03
+IR.33	East Azerbaijan	land:IR-01
+IR.34	Markazi	land:IR-22
+IR.35	Māzandarān	land:IR-21
+IR.36	Zanjan	land:IR-11
+IR.37	Golestan	land:IR-27
+IR.38	Qazvin Province	land:IR-28
+IR.39	Qom Province	land:IR-26
+IR.40	Yazd Province	land:IR-25
+IR.41	South Khorasan Province	land:IR-29
+IR.42	Razavi Khorasan	land:IR-30
+IR.43	North Khorasan	land:IR-31
+IR.44	Alborz Province	land:IR-07-alborz-province
+IS.38	East	land:IS-7
+IS.39	Capital Region	
+IS.40	Northeast	land:IS-6
+IS.41	Northwest	land:IS-5
+IS.42	South	land:IS-8
+IS.43	Southern Peninsula	land:IS-2
+IS.44	Westfjords	land:IS-4
+IS.45	West	land:IS-3
+IT.01	Abruzzo	
+IT.02	Basilicate	
+IT.03	Calabria	
+IT.04	Campania	
+IT.05	Emilia-Romagna	
+IT.06	Friuli Venezia Giulia	
+IT.07	Lazio	
+IT.08	Liguria	
+IT.09	Lombardy	
+IT.10	The Marches	
+IT.11	Molise	
+IT.12	Piedmont	
+IT.13	Apulia	
+IT.14	Sardinia	
+IT.15	Sicily	
+IT.16	Tuscany	
+IT.17	Trentino-Alto Adige	
+IT.18	Umbria	
+IT.19	Aosta Valley	
+IT.20	Veneto	
+JE.3237072	St Clement	
+JE.3237073	St Saviour	
+JE.3237200	St. Brelade	
+JE.3237203	Grouville	
+JE.3237212	St Mary	
+JE.3237214	St Lawrence	
+JE.3237221	St Peter	
+JE.3237229	St Ouen	
+JE.3237497	St John	
+JE.3237530	Trinity	
+JE.3237716	St Martîn	
+JE.3237864	St Helier	
+JM.01	Clarendon	land:JM-13
+JM.02	Hanover	land:JM-09
+JM.04	Manchester	land:JM-12
+JM.07	Portland Parish	land:JM-04
+JM.08	Saint Andrew Parish	land:JM-02
+JM.09	Saint Ann Parish	land:JM-06
+JM.10	Saint Catherine Parish	land:JM-14
+JM.11	St. Elizabeth	land:JM-11
+JM.12	Saint James Parish	land:JM-08
+JM.13	Saint Mary Parish	land:JM-05
+JM.14	Saint Thomas Parish	land:JM-03
+JM.15	Trelawny Parish	land:JM-07
+JM.16	Westmoreland	land:JM-10
+JM.17	Kingston	land:JM-01
+JO.02	Balqa	land:JO-BA
+JO.09	Karak	land:JO-KA
+JO.12	Tafielah	land:JO-AT
+JO.15	Mafraq	land:JO-MA
+JO.16	Amman	land:JO-AM
+JO.17	Zarqa	land:JO-AZ
+JO.18	Irbid	land:JO-IR
+JO.19	Ma’an	land:JO-MN
+JO.20	Ajloun	land:JO-AJ
+JO.21	Aqaba	land:JO-AQ
+JO.22	Jerash	land:JO-JA
+JO.23	Madaba	land:JO-MD
+JP.01	Aichi	land:JP-23
+JP.02	Akita	land:JP-05
+JP.03	Aomori	land:JP-02
+JP.04	Chiba	land:JP-12
+JP.05	Ehime	land:JP-38
+JP.06	Fukui	land:JP-18
+JP.07	Fukuoka	land:JP-40
+JP.08	Fukushima	land:JP-07
+JP.09	Gifu	land:JP-21
+JP.10	Gunma	land:JP-10
+JP.11	Hiroshima	land:JP-34
+JP.12	Hokkaido	land:JP-01
+JP.13	Hyōgo	land:JP-28
+JP.14	Ibaraki	land:JP-08
+JP.15	Ishikawa	land:JP-17
+JP.16	Iwate	land:JP-03
+JP.17	Kagawa	land:JP-37
+JP.18	Kagoshima	land:JP-46
+JP.19	Kanagawa	land:JP-14
+JP.20	Kochi	land:JP-39
+JP.21	Kumamoto	land:JP-43
+JP.22	Kyoto	land:JP-26
+JP.23	Mie	land:JP-24
+JP.24	Miyagi	land:JP-04
+JP.25	Miyazaki	land:JP-45
+JP.26	Nagano	land:JP-20
+JP.27	Nagasaki	land:JP-42
+JP.28	Nara	land:JP-29
+JP.29	Niigata	land:JP-15
+JP.30	Oita	land:JP-44
+JP.31	Okayama	land:JP-33
+JP.32	Osaka	land:JP-27
+JP.33	Saga	land:JP-41
+JP.34	Saitama	land:JP-11
+JP.35	Shiga	land:JP-25
+JP.36	Shimane	land:JP-32
+JP.37	Shizuoka	land:JP-22
+JP.38	Tochigi	land:JP-09
+JP.39	Tokushima	land:JP-36
+JP.40	Tokyo	land:JP-13
+JP.41	Tottori	land:JP-31
+JP.42	Toyama	land:JP-16
+JP.43	Wakayama	land:JP-30
+JP.44	Yamagata	land:JP-06
+JP.45	Yamaguchi	land:JP-35
+JP.46	Yamanashi	land:JP-19
+JP.47	Okinawa	land:JP-47
+KE.05	Nairobi County	land:KE-110
+KE.10	Baringo	
+KE.11	Bomet County	
+KE.12	Bungoma County	
+KE.13	Busia County	
+KE.14	Elegeyo-Marakwet	
+KE.15	Embu County	
+KE.16	Garissa County	
+KE.17	Homa Bay County	
+KE.18	Isiolo County	
+KE.19	Kajiado County	
+KE.20	Kakamega County	
+KE.21	Kericho County	
+KE.22	Kiambu County	
+KE.23	Kilifi County	
+KE.24	Kirinyaga County	
+KE.25	Kisii County	
+KE.26	Kisumu County	
+KE.27	Kitui County	
+KE.28	Kwale County	
+KE.29	Laikipia	
+KE.30	Lamu	
+KE.31	Machakos County	
+KE.32	Makueni County	
+KE.33	Mandera County	
+KE.34	Marsabit County	
+KE.35	Meru County	
+KE.36	Migori County	
+KE.37	Mombasa County	
+KE.38	Murang'A	
+KE.39	Nakuru County	
+KE.40	Nandi	
+KE.41	Narok County	
+KE.42	Nyamira county	
+KE.43	Nyandarua County	
+KE.44	Nyeri County	
+KE.45	Samburu County	
+KE.46	Siaya County	
+KE.47	Taita Taveta	
+KE.48	Tana River County	
+KE.49	Tharaka - Nithi	
+KE.50	Trans Nzoia	
+KE.51	Turkana County	
+KE.52	Uasin Gishu County	
+KE.53	Vihiga County	
+KE.54	Wajir County	
+KE.55	West Pokot County	
+KG.01	Bishkek	land:KG-GB
+KG.02	Chuy Region	land:KG-C
+KG.03	Jalal-Abad Region	land:KG-J
+KG.04	Naryn Region	land:KG-N
+KG.06	Talas Region	land:KG-T
+KG.07	Issyk-Kul	land:KG-Y
+KG.08	Osh Region	land:KG-O
+KG.09	Batken	land:KG-B
+KG.10	Osh City	
+KH.02	Kampong Cham	land:KH-3
+KH.03	Kampong Chhnang	land:KH-4
+KH.04	Kampong Speu Province	land:KH-5
+KH.05	Kampong Thom	land:KH-6
+KH.07	Kandal	land:KH-8
+KH.08	Koh Kong	land:KH-9
+KH.09	Kratie	land:KH-10
+KH.10	Mondolkiri	land:KH-11
+KH.12	Pursat	land:KH-15
+KH.13	Preah Vihear	land:KH-13
+KH.14	Prey Veng	land:KH-14
+KH.17	Stung Treng	land:KH-19
+KH.18	Svay Rieng	land:KH-20
+KH.19	Takeo	land:KH-21
+KH.21	Kampot	land:KH-7
+KH.22	Phnom Penh	land:KH-12
+KH.23	Ratanakiri	land:KH-16
+KH.24	Siem Reap	land:KH-17
+KH.25	Banteay Meanchey	land:KH-1
+KH.26	Kep	land:KH-23
+KH.27	Ŏtâr Méanchey	land:KH-22
+KH.28	Preah Sihanouk	land:KH-18
+KH.29	Battambang	land:KH-2
+KH.30	Pailin	land:KH-24
+KH.31	Tboung Khmum	
+KI.01	Gilbert Islands	
+KI.02	Line Islands	
+KI.03	Phoenix Islands	
+KM.01	Anjouan	land:KM-A
+KM.02	Grande Comore	land:KM-G
+KM.03	Mohéli	land:KM-M
+KN.01	Christ Church Nichola Town	land:KN-01
+KN.02	Saint Anne Sandy Point	land:KN-02
+KN.03	Saint George Basseterre	land:KN-03
+KN.04	Saint George Gingerland	land:KN-04
+KN.05	Saint James Windwa	land:KN-05
+KN.06	Saint John Capesterre	land:KN-06
+KN.07	Saint John Figtree	land:KN-07
+KN.08	Saint Mary Cayon	land:KN-08
+KN.09	Saint Paul Capesterre	land:KN-09
+KN.10	Saint Paul Charlestown	land:KN-10
+KN.11	Saint Peter Basseterre	land:KN-11
+KN.12	Saint Thomas Lowland	land:KN-12
+KN.13	Middle Island	land:KN-13
+KN.15	Trinity Palmetto Point	land:KN-14
+KP.01	Chagang	land:KP-04
+KP.03	South Hamgyong	land:KP-08
+KP.06	South Hwanghae	land:KP-05
+KP.07	North Hwanghae	land:KP-06
+KP.09	Kangwŏn-do	land:KP-07
+KP.11	P'yŏngan-bukto	land:KP-03
+KP.12	Pyongyang	land:KP-01
+KP.13	Yanggang-do	land:KP-10
+KP.14	Nampo	
+KP.15	South Pyongan	land:KP-02
+KP.17	North Hamgyong	land:KP-09
+KP.18	Rason	land:KP-13
+KP.19	Kaesong	
+KR.01	Jeju-do	land:KR-49
+KR.03	Jeollabuk-do	land:KR-45
+KR.05	North Chungcheong	land:KR-43
+KR.06	Gangwon-do	land:KR-42
+KR.10	Busan	land:KR-26
+KR.11	Seoul	land:KR-11
+KR.12	Incheon	land:KR-28
+KR.13	Gyeonggi-do	land:KR-41
+KR.14	Gyeongsangbuk-do	land:KR-47
+KR.15	Daegu	land:KR-27
+KR.16	Jeollanam-do	land:KR-46
+KR.17	Chungcheongnam-do	land:KR-44
+KR.18	Gwangju	land:KR-29
+KR.19	Daejeon	land:KR-30
+KR.20	Gyeongsangnam-do	land:KR-48
+KR.21	Ulsan	land:KR-31
+KR.22	Sejong-si	land:KR-50
+KW.02	Al Asimah	land:KW-KU
+KW.04	Al Aḩmadī	land:KW-AH
+KW.05	Al Jahra Governorate	land:KW-JA
+KW.07	Al Farwaniyah	land:KW-FA
+KW.08	Hawalli	land:KW-HA
+KW.09	Mubārak al Kabīr	land:KW-MU
+KY.10346796	George Town	
+KY.10375968	West Bay	
+KY.10375969	Bodden Town	
+KY.10375970	North Side	
+KY.10375971	East End	
+KY.10375972	Sister Island	
+KZ.01	Almaty Region	land:KZ-ALA
+KZ.02	Almaty	land:KZ-ALA-almaty
+KZ.03	Aqmola	land:KZ-AKM
+KZ.04	Aktobe	land:KZ-AKT
+KZ.05	Astana	land:KZ-AST
+KZ.06	Atyrau Oblisi	land:KZ-ATY
+KZ.07	West Kazakhstan	land:KZ-ZAP
+KZ.08	Baikonur	
+KZ.09	Mangystau	land:KZ-MAN
+KZ.10	Turkistan	land:KZ-YUZ
+KZ.11	Pavlodar Region	land:KZ-PAV
+KZ.12	Karaganda	land:KZ-KAR
+KZ.12510143	Abai Region	
+KZ.12510144	Zhetysu Region	
+KZ.12510145	Ulytau Region	
+KZ.13	Kostanay	land:KZ-KUS
+KZ.14	Kyzylorda	land:KZ-KZY
+KZ.15	East Kazakhstan	land:KZ-VOS
+KZ.1537272	Shymkent	
+KZ.16	North Kazakhstan	land:KZ-SEV
+KZ.17	Zhambyl	land:KZ-ZHA
+LA.01	Attapu	land:LA-AT
+LA.02	Champasak Province	land:LA-CH
+LA.03	Houaphan	land:LA-HO
+LA.07	Oudômxai	land:LA-OU
+LA.13	Xiagnabouli	land:LA-XA
+LA.14	Xiangkhoang	land:LA-XI
+LA.15	Khammouane Province	land:LA-KH
+LA.16	Loungnamtha	land:LA-LM
+LA.17	Luang Prabang Province	land:LA-LP
+LA.18	Phôngsali	land:LA-PH
+LA.19	Salavan Province	land:LA-SL
+LA.20	Savannakhet Province	land:LA-SV
+LA.22	Bokeo	land:LA-BK
+LA.23	Bolikhamsai	land:LA-BL
+LA.24	Vientiane Prefecture	land:LA-VI-vientiane-prefecture
+LA.26	Xékong	land:LA-XE
+LA.27	Vientiane	land:LA-VI
+LA.28	Xaisomboun	
+LB.04	Beirut	land:LB-BA
+LB.05	Mount Lebanon	land:LB-JL
+LB.06	South Governorate	land:LB-JA
+LB.07	Nabatieh	land:LB-NA
+LB.08	Bekaa	land:LB-BI
+LB.09	North Lebanon	land:LB-AS
+LB.10	Akkar	
+LB.11	Baalbek-Hermel Governorate	
+LC.01	Anse-la-Raye	land:LC-01
+LC.03	Castries	land:LC-02
+LC.04	Choiseul	land:LC-03
+LC.05	Dennery	land:LC-05
+LC.06	Gros-Islet	land:LC-06
+LC.07	Laborie	land:LC-07
+LC.08	Micoud	land:LC-08
+LC.09	Soufrière	land:LC-10
+LC.10	Vieux-Fort	land:LC-11
+LC.12	Canaries	
+LI.01	Balzers	land:LI-01
+LI.02	Eschen	land:LI-02
+LI.03	Gamprin	land:LI-03
+LI.04	Mauren	land:LI-04
+LI.05	Planken	land:LI-05
+LI.06	Ruggell	land:LI-06
+LI.07	Schaan	land:LI-07
+LI.08	Schellenberg	land:LI-08
+LI.09	Triesen	land:LI-09
+LI.10	Triesenberg	land:LI-10
+LI.11	Vaduz	land:LI-11
+LK.29	Central Province	
+LK.30	North Central Province	
+LK.32	North Western Province	
+LK.33	Sabaragamuwa Province	
+LK.34	Southern Province	
+LK.35	Uva Province	
+LK.36	Western Province	
+LK.37	Eastern Province	
+LK.38	Northern Province	
+LR.01	Bong County	land:LR-BG
+LR.09	Nimba	land:LR-NI
+LR.10	Sinoe County	land:LR-SI
+LR.11	Grand Bassa County	land:LR-GB
+LR.12	Grand Cape Mount County	land:LR-CM
+LR.13	Maryland County	land:LR-MY
+LR.14	Montserrado County	land:LR-MO
+LR.15	Bomi County	land:LR-BM
+LR.16	Grand Kru County	land:LR-GK
+LR.17	Margibi County	land:LR-MG
+LR.18	River Cess County	land:LR-RI
+LR.19	Grand Gedeh County	land:LR-GG
+LR.20	Lofa County	land:LR-LO
+LR.21	Gbarpolu County	land:LR-X1
+LR.22	River Gee County	land:LR-X2
+LS.10	Berea	land:LS-D
+LS.11	Butha-Buthe	land:LS-B
+LS.12	Leribe	land:LS-C
+LS.13	Mafeteng District	land:LS-E
+LS.14	Maseru District	land:LS-A
+LS.15	Mohale's Hoek District	land:LS-F
+LS.16	Mokhotlong District	land:LS-J
+LS.17	Qacha's Nek District	land:LS-H
+LS.18	Quthing	land:LS-G
+LS.19	Thaba-Tseka	land:LS-K
+LT.56	Alytus	land:LT-AL
+LT.57	Kaunas	land:LT-KU
+LT.58	Klaipėda County	land:LT-KL
+LT.59	Marijampolė County	land:LT-MR
+LT.60	Panevėžys	land:LT-PN
+LT.61	Siauliai	land:LT-SA
+LT.62	Tauragė County	land:LT-TA
+LT.63	Telsiai	land:LT-TE
+LT.64	Utena	land:LT-UT
+LT.65	Vilnius	land:LT-VL
+LU.CA	Capellen	
+LU.CL	Clervaux	
+LU.DI	Diekirch	
+LU.EC	Echternach	
+LU.ES	Esch-sur-Alzette	
+LU.GR	Grevenmacher	
+LU.LU	Luxembourg	
+LU.ME	Mersch	
+LU.RD	Redange	
+LU.RM	Remich	
+LU.VD	Vianden	
+LU.WI	Wiltz	
+LV.01	Aizkraukle Municipality	land:LV-002
+LV.02	Alūksne Municipality	land:LV-007
+LV.03	Balvi Municipality	land:LV-015
+LV.04	Bauska Municipality	land:LV-016
+LV.05	Cēsis Municipality	land:LV-022
+LV.06	Daugavpils	land:LV-DGV
+LV.08	Dobele Municipality	land:LV-026
+LV.09	Gulbene Municipality	land:LV-033
+LV.10	Jēkabpils Municipality	land:LV-JKB
+LV.11	Jelgava	land:LV-JEL-jelgava
+LV.12	Jelgava Municipality	land:LV-JEL
+LV.13	Jūrmala	land:LV-JUR
+LV.14	Krāslava Municipality	land:LV-047
+LV.15	Kuldīga Municipality	land:LV-050
+LV.16	Liepaja	land:LV-LPX
+LV.18	Limbaži Municipality	land:LV-054
+LV.19	Ludza Municipality	land:LV-058
+LV.20	Madonas novads	land:LV-059
+LV.21	Ogre	land:LV-067
+LV.22	Preiļu novads	land:LV-073
+LV.23	Rēzekne	land:LV-REZ-rezekne
+LV.24	Rēzekne Municipality	land:LV-REZ
+LV.25	Riga	land:LV-RIX
+LV.27	Saldus Rajons	land:LV-088
+LV.28	Talsu novads	land:LV-097
+LV.29	Tukums Municipality	land:LV-099
+LV.30	Valka	land:LV-101
+LV.31	Valmiera	land:LV-VMR
+LV.32	Ventspils	land:LV-VEN-ventspils
+LV.33	Ventspils Municipality	land:LV-VEN
+LV.34	Ādaži	land:LV-011
+LV.80	Ķekava	land:LV-052
+LV.90	Līvāni	land:LV-056
+LV.95	Mārupe	land:LV-062
+LV.A2	Olaine	land:LV-068
+LV.AN	Augšdaugava Municipality	
+LV.B5	Ropaži Municipality	land:LV-080
+LV.C3	Salaspils Municipality	land:LV-087
+LV.C5	Saulkrasti Municipality	land:LV-089
+LV.C7	Sigulda Municipality	land:LV-091
+LV.D1	Smiltene Municipality	land:LV-094
+LV.DN	South Kurzeme Municipality	
+LV.E1	Varakļāni Municipality	land:LV-102
+LY.63	Al Jabal al Akhdar	land:LY-JA
+LY.64	Al Jufrah	land:LY-JU
+LY.65	Al Kufrah	land:LY-KF
+LY.66	Al Marj	land:LY-MJ
+LY.67	An Nuqat al Khams	land:LY-NQ
+LY.68	Az Zawiyah	land:LY-ZA
+LY.69	Banghazi	land:LY-BA
+LY.70	Darnah	land:LY-QB
+LY.71	Ghat	land:LY-GT
+LY.72	Misratah	land:LY-MI
+LY.73	Murzuq District	land:LY-MQ
+LY.74	Nalut	land:LY-GD
+LY.75	Sabha District	land:LY-SB
+LY.76	Surt	land:LY-SR
+LY.77	Tripoli	land:LY-TN
+LY.78	Wadi ash Shati'	land:LY-WS
+LY.79	Al Butnan	land:LY-BU
+LY.80	Jabal al Gharbi	land:LY-MZ
+LY.81	Al Jafarah	land:LY-JI
+LY.82	Al Marqab	land:LY-MB
+LY.83	Al Wahat	land:LY-AJ
+LY.84	Wadi al Hayat	land:LY-WD
+MA.01	Tanger-Tetouan-Al Hoceima	
+MA.02	Oriental	
+MA.03	Fes-Meknes	
+MA.04	Rabat-Salé-Kénitra	
+MA.05	Beni Mellal-Khenifra	
+MA.06	Casablanca-Settat	
+MA.07	Marrakesh-Safi	
+MA.08	Drâa-Tafilalet	
+MA.09	Souss-Massa	
+MA.10	Guelmim-Oued Noun	
+MA.11	Laayoune-Sakia El Hamra	
+MA.12	Dakhla-Oued Ed-Dahab	
+MC.00	Municipality of Monaco	land:MC-X01
+MD.51	Gagauzia	land:MD-GA
+MD.57	Chișinău Municipality	land:MD-CU
+MD.58	Transnistria	
+MD.59	Anenii Noi	land:MD-AN
+MD.60	Bălţi	land:MD-BA
+MD.61	Basarabeasca	land:MD-BS
+MD.62	Bender Municipality	land:MD-BD
+MD.63	Briceni	land:MD-BR
+MD.64	Cahul	land:MD-CA
+MD.65	Cantemir	land:MD-CT
+MD.66	Călăraşi	land:MD-CL
+MD.67	Căuşeni	land:MD-CS
+MD.68	Cimişlia	land:MD-CM
+MD.69	Criuleni	land:MD-CR
+MD.70	Donduşeni	land:MD-DO
+MD.71	Drochia	land:MD-DR
+MD.72	Dubăsari District	
+MD.73	Raionul Edineţ	land:MD-ED
+MD.74	Fălești	land:MD-FA
+MD.75	Floreşti	land:MD-FL
+MD.76	Glodeni	land:MD-GL
+MD.77	Hînceşti	land:MD-HI
+MD.78	Ialoveni	land:MD-IA
+MD.79	Leova	land:MD-LE
+MD.80	Nisporeni	land:MD-NI
+MD.81	Raionul Ocniţa	land:MD-OC
+MD.82	Orhei	land:MD-OR
+MD.83	Rezina	land:MD-RE
+MD.84	Rîşcani	land:MD-RI
+MD.85	Sîngerei	land:MD-SI
+MD.86	Şoldăneşti	land:MD-SD
+MD.87	Soroca District	land:MD-SO
+MD.88	Stefan-Voda	land:MD-SV
+MD.89	Strășeni	land:MD-ST
+MD.90	Taraclia	land:MD-TA
+MD.91	Teleneşti	land:MD-TE
+MD.92	Ungheni	land:MD-UN
+ME.01	Andrijevica	land:ME-01
+ME.02	Bar	land:ME-02
+ME.03	Berane	land:ME-03
+ME.04	Bijelo Polje	land:ME-04
+ME.05	Budva	land:ME-05
+ME.06	Cetinje	land:ME-06
+ME.07	Danilovgrad	land:ME-07
+ME.08	Herceg Novi	land:ME-08
+ME.09	Opština Kolašin	land:ME-09
+ME.10	Kotor	land:ME-10
+ME.11	Mojkovac	land:ME-11
+ME.12	Opština Nikšić	land:ME-12
+ME.13	Opština Plav	land:ME-13
+ME.14	Pljevlja	land:ME-14
+ME.15	Opština Plužine	land:ME-15
+ME.16	Podgorica	land:ME-16
+ME.17	Rožaje Municipality	land:ME-17
+ME.18	Opština Šavnik	land:ME-18
+ME.19	Tivat	land:ME-19
+ME.20	Ulcinj	land:ME-20
+ME.21	Opština Žabljak	land:ME-21
+ME.22	Gusinje Municipality	
+ME.23	Petnjica Municipality	
+ME.24	Tuzi Municipality	
+ME.25	Zeta	
+MG.11	Analamanga	
+MG.12	Vakinankaratra	
+MG.13	Itasy	
+MG.14	Bongolava	
+MG.21	Upper Matsiatra	
+MG.22	Amoron'i Mania	
+MG.24	Ihorombe	
+MG.25	Atsimo-Atsinanana	
+MG.26	Fitovinany Region	
+MG.27	Vatovavy Region	
+MG.31	Atsinanana	
+MG.32	Analanjirofo	
+MG.33	Alaotra Mangoro	
+MG.41	Boeny	
+MG.42	Sofia	
+MG.43	Betsiboka	
+MG.44	Melaky	
+MG.51	Atsimo-Andrefana	
+MG.52	Androy	
+MG.53	Anosy	
+MG.54	Menabe	
+MG.71	Diana	
+MG.72	Sava	
+MH.007	Ailinginae Atoll	
+MH.010	Ailinglaplap Atoll	
+MH.030	Ailuk Atoll	
+MH.040	Arno Atoll	
+MH.050	Aur Atoll	
+MH.060	Bikar Atoll	
+MH.070	Bikini Atoll	
+MH.073	Bokak Atoll	
+MH.080	Ebon Atoll	
+MH.090	Enewetak Atoll	
+MH.100	Erikub Atoll	
+MH.110	Jabat Island	
+MH.120	Jaluit Atoll	
+MH.130	Jemo Island	
+MH.140	Kili Island	
+MH.150	Kwajalein Atoll	
+MH.160	Lae Atoll	
+MH.170	Lib Island	
+MH.180	Likiep Atoll	
+MH.190	Majuro Atoll	
+MH.300	Maloelap Atoll	
+MH.310	Mejit Island	
+MH.320	Mili Atoll	
+MH.330	Namdrik Atoll	
+MH.340	Namu Atoll	
+MH.350	Rongelap Atoll	
+MH.360	Rongrik Atoll	
+MH.385	Taka Atoll	
+MH.390	Ujae Atoll	
+MH.400	Ujelang	
+MH.410	Utrik Atoll	
+MH.420	Wotho Atoll	
+MH.430	Wotje Atoll	
+MK.01	Arachinovo	land:MK-02
+MK.04	Berovo	land:MK-03
+MK.06	Bitola	land:MK-04
+MK.08	Bogdanci	land:MK-05
+MK.11	Bosilovo	land:MK-07
+MK.12	Brvenica	land:MK-08
+MK.18	Centar Zhupa	land:MK-78
+MK.19	Češinovo-Obleševo	land:MK-81
+MK.20	Chucher Sandevo	land:MK-82
+MK.22	Delchevo	land:MK-23
+MK.25	Demir Kapija	land:MK-24
+MK.28	Dolneni	land:MK-27
+MK.33	Gevgelija	land:MK-18
+MK.35	Gradsko	land:MK-20
+MK.36	Ilinden	land:MK-34
+MK.40	Karbinci	land:MK-37
+MK.43	Kichevo	land:MK-40
+MK.46	Kochani	land:MK-42
+MK.47	Konche	land:MK-41
+MK.51	Kratovo	land:MK-43
+MK.52	Kriva Palanka	land:MK-44
+MK.53	Krivogashtani	land:MK-45
+MK.54	Krushevo	land:MK-46
+MK.59	Lipkovo	land:MK-48
+MK.60	Lozovo	land:MK-49
+MK.62	Makedonska Kamenica	land:MK-51
+MK.69	Negotino	land:MK-54
+MK.72	Novo Selo	land:MK-56
+MK.78	Pehchevo	land:MK-60
+MK.79	Petrovec	land:MK-85
+MK.80	Plasnica	land:MK-61
+MK.83	Probishtip	land:MK-63
+MK.84	Radovish	land:MK-64
+MK.85	Rankovce	land:MK-65
+MK.86	Resen	land:MK-66
+MK.87	Rosoman	land:MK-67
+MK.92	Sopište	land:MK-70
+MK.97	Staro Nagorichane	land:MK-71
+MK.98	Shtip	land:MK-83
+MK.A2	Studenichani	land:MK-74
+MK.A4	Sveti Nikole	land:MK-69
+MK.A5	Tearce	land:MK-75
+MK.A9	Vasilevo	land:MK-11
+MK.B3	Vevchani	land:MK-12
+MK.B4	Vinica	land:MK-14
+MK.B7	Vrapchishte	land:MK-16
+MK.C2	Zelenikovo	land:MK-32
+MK.C3	Zhelino	land:MK-30
+MK.C6	Zrnovci	land:MK-33
+MK.C7	Bogovinje	land:MK-06
+MK.C9	Chashka	land:MK-80
+MK.D2	Debar	land:MK-21
+MK.D3	Demir Hisar	land:MK-25
+MK.D4	Gostivar	land:MK-19
+MK.D5	Jegunovce	land:MK-35
+MK.D6	Kavadarci	land:MK-36
+MK.D7	Kumanovo	land:MK-47
+MK.D8	Makedonski Brod	land:MK-52
+MK.D9	Mogila	land:MK-53
+MK.E1	Novaci	land:MK-55
+MK.E2	Ohrid	land:MK-58
+MK.E3	Prilep	land:MK-62
+MK.E4	Mavrovo and Rostuša	land:MK-50
+MK.E5	Dojran	land:MK-26
+MK.E6	Struga	land:MK-72
+MK.E7	Strumica	land:MK-73
+MK.E8	Tetovo	land:MK-76
+MK.E9	Valandovo	land:MK-10
+MK.F1	Veles	land:MK-13
+MK.F5	Debarca	land:MK-22
+MK.F6	Grad Skopje	
+ML.01	Bamako	land:ML-BKO
+ML.03	Kayes	land:ML-1
+ML.04	Mopti	land:ML-5
+ML.05	Ségou	land:ML-4
+ML.06	Sikasso	land:ML-3
+ML.07	Koulikoro	land:ML-2
+ML.08	Tombouctou	land:ML-6
+ML.09	Gao	land:ML-7
+ML.10	Kidal	land:ML-8
+ML.12070575	Taoudénit	
+ML.12070577	Ménaka	
+MM.01	Rakhine	land:MM-16
+MM.02	Chin State	land:MM-14
+MM.03	Ayeyarwady	land:MM-07
+MM.04	Kachin State	land:MM-11
+MM.05	Kayin State	land:MM-13
+MM.06	Kayah State	land:MM-12
+MM.08	Mandalay Region	land:MM-04
+MM.10	Sagaing Region	land:MM-01
+MM.11	Shan State	land:MM-17
+MM.12	Tanintharyi Region	land:MM-05
+MM.13	Mon	land:MM-15
+MM.15	Magway	land:MM-03
+MM.16	Bago Region	land:MM-02
+MM.17	Yangon	land:MM-06
+MM.18	Nay Pyi Taw	
+MN.01	Arkhangai Province	land:MN-073
+MN.02	Bayankhongor	land:MN-069
+MN.03	Bayan-Ölgii Province	land:MN-071
+MN.06	East Aimak	land:MN-061
+MN.07	East Gobi Aymag	land:MN-063
+MN.08	Middle Govĭ	land:MN-059
+MN.09	Dzabkhan	land:MN-057
+MN.10	Govi-Altai Province	land:MN-065
+MN.11	Hentiy	land:MN-039
+MN.12	Hovd	land:MN-043
+MN.13	Khövsgöl Province	land:MN-041
+MN.14	Ömnögovĭ	land:MN-053
+MN.15	Övörhangay	land:MN-055
+MN.16	Selenge Province	land:MN-049
+MN.17	Sühbaatar	land:MN-051
+MN.18	Central Aimak	land:MN-047
+MN.19	Uvs Province	land:MN-046
+MN.20	Ulaanbaatar	land:MN-1
+MN.21	Bulgan	land:MN-067
+MN.23	Darhan Uul	land:MN-037
+MN.24	Govĭ-Sumber	land:MN-064
+MN.25	Orhon	land:MN-035
+MO.11875154	Nossa Senhora de Fátima	
+MO.11875155	Santo António	
+MO.11875156	São Lázaro	
+MO.11875157	Sé	
+MO.11875158	São Lourenço	
+MO.11875159	Our Lady of Carmo	
+MO.11875160	Cotai	
+MO.11875161	Saint Francis Xavier	
+MP.085	Northern Islands	land:MP-X04
+MP.100	Rota	land:MP-X01
+MP.110	Saipan	land:MP-X03
+MP.120	Tinian	land:MP-X02
+MQ.MQ	Martinique	
+MR.01	Hodh Ech Chargi	land:MR-01
+MR.02	Hodh El Gharbi	land:MR-02
+MR.03	Assaba	land:MR-03
+MR.04	Gorgol	land:MR-04
+MR.05	Brakna	land:MR-05
+MR.06	Trarza	land:MR-06
+MR.07	Adrar	land:MR-07
+MR.08	Dakhlet Nouadhibou	land:MR-08
+MR.09	Tagant	land:MR-09
+MR.10	Guidimaka	land:MR-10
+MR.11	Tiris Zemmour	land:MR-11
+MR.12	Inchiri	land:MR-12
+MR.13	Nouakchott West	
+MR.14	Nouakchott North	
+MR.15	Nouakchott South	
+MS.01	Saint Anthony	land:MS-A
+MS.02	Saint Georges	land:MS-G
+MS.03	Saint Peter	land:MS-P
+MT.EST	Eastern	
+MT.GOZ	Gozo	
+MT.NOR	Northern	
+MT.PRT	Port	
+MT.STH	Southern	
+MT.WST	Western	
+MU.12	Black River	land:MU-BL
+MU.13	Flacq	land:MU-FL
+MU.14	Grand Port	land:MU-GP
+MU.15	Moka	land:MU-MO
+MU.16	Pamplemousses	land:MU-PA
+MU.17	Plaines Wilhems	
+MU.18	Port Louis	land:MU-PL
+MU.19	Rivière du Rempart	land:MU-RR
+MU.20	Savanne	land:MU-SA
+MU.21	Agalega Islands	land:MU-AG
+MU.22	Cargados Carajos	
+MU.23	Rodrigues	land:MU-RO
+MV.01	Seenu	land:MV-01
+MV.05	Laamu	land:MV-05
+MV.10346475	Southern Ari Atoll	
+MV.30	Northern Ari Atoll	land:MV-02
+MV.31	Baa Atholhu	land:MV-20
+MV.32	Dhaalu Atholhu	land:MV-17
+MV.33	Faafu Atholhu	land:MV-14
+MV.34	Gaafu Alif Atoll	land:MV-27
+MV.35	Gaafu Dhaalu Atoll	land:MV-28
+MV.36	Haa Alifu Atholhu	land:MV-07
+MV.37	Haa Dhaalu Atholhu	land:MV-23
+MV.38	Kaafu Atoll	land:MV-26
+MV.39	Faadhippolhu Atoll	land:MV-03
+MV.40	Male	land:MV-12
+MV.41	Meemu Atholhu	land:MV-12-meemu-atholhu
+MV.42	Gnyaviyani Atoll	land:MV-29
+MV.43	Noonu Atoll	land:MV-25
+MV.44	Raa Atoll	land:MV-13
+MV.45	Shaviyani Atholhu	land:MV-24
+MV.46	Thaa Atholhu	land:MV-08
+MV.47	Vaavu Atholhu	land:MV-04
+MW.C	Central Region	
+MW.N	Northern Region	
+MW.S	Southern Region	
+MX.01	Aguascalientes	land:MX-AGU
+MX.02	Baja California	land:MX-BCN
+MX.03	Baja California Sur	land:MX-BCS
+MX.04	Campeche	land:MX-CAM
+MX.05	Chiapas	land:MX-CHP
+MX.06	Chihuahua	land:MX-CHH
+MX.07	Coahuila	land:MX-COA
+MX.08	Colima	land:MX-COL
+MX.09	Mexico City	land:MX-DIF
+MX.10	Durango	land:MX-DUR
+MX.11	Guanajuato	land:MX-GUA
+MX.12	Guerrero	land:MX-GRO
+MX.13	Hidalgo	land:MX-HID
+MX.14	Jalisco	land:MX-JAL
+MX.15	México	land:MX-MEX
+MX.16	Michoacán	land:MX-MIC
+MX.17	Morelos	land:MX-MOR
+MX.18	Nayarit	land:MX-NAY
+MX.19	Nuevo León	land:MX-NLE
+MX.20	Oaxaca	land:MX-OAX
+MX.21	Puebla	land:MX-PUE
+MX.22	Querétaro	land:MX-QUE
+MX.23	Quintana Roo	land:MX-ROO
+MX.24	San Luis Potosí	land:MX-SLP
+MX.25	Sinaloa	land:MX-SIN
+MX.26	Sonora	land:MX-SON
+MX.27	Tabasco	land:MX-TAB
+MX.28	Tamaulipas	land:MX-TAM
+MX.29	Tlaxcala	land:MX-TLA
+MX.30	Veracruz	land:MX-VER
+MX.31	Yucatán	land:MX-YUC
+MX.32	Zacatecas	land:MX-ZAC
+MY.01	Johor	land:MY-01
+MY.02	Kedah	land:MY-02
+MY.03	Kelantan	land:MY-03
+MY.04	Melaka	land:MY-04
+MY.05	Negeri Sembilan	land:MY-05
+MY.06	Pahang	land:MY-06
+MY.07	Perak	land:MY-08
+MY.08	Perlis	land:MY-09
+MY.09	Penang	land:MY-07
+MY.11	Sarawak	land:MY-13
+MY.12	Selangor	land:MY-10
+MY.13	Terengganu	land:MY-11
+MY.14	Kuala Lumpur	land:MY-14
+MY.15	Labuan	land:MY-15
+MY.16	Sabah	land:MY-12
+MY.17	Putrajaya	land:MY-16
+MZ.01	Cabo Delgado Province	land:MZ-P
+MZ.02	Gaza Province	land:MZ-G
+MZ.03	Inhambane Province	land:MZ-I
+MZ.04	Maputo Province	land:MZ-L
+MZ.05	Sofala	land:MZ-S
+MZ.06	Nampula	land:MZ-N
+MZ.07	Niassa Province	land:MZ-A
+MZ.08	Tete	land:MZ-T
+MZ.09	Zambezia Province	land:MZ-Q
+MZ.10	Manica	land:MZ-B
+MZ.11	Maputo City	land:MZ-L-maputo-city
+NA.21	Khomas Region	land:NA-KH
+NA.28	Zambezi Region	land:NA-CA
+NA.29	Erongo Region	land:NA-ER
+NA.30	Hardap Region	land:NA-HA
+NA.31	Karas Region	land:NA-KA
+NA.32	Kunene Region	land:NA-KU
+NA.33	Ohangwena Region	land:NA-OW
+NA.35	Omaheke Region	land:NA-OH
+NA.36	Omusati Region	land:NA-OS
+NA.37	Oshana Region	land:NA-ON
+NA.38	Oshikoto Region	land:NA-OT
+NA.39	Otjozondjupa Region	land:NA-OD
+NA.40	Kavango East	
+NA.41	Kavango West	
+NC.01	North Province	land:NC-X03
+NC.02	South Province	land:NC-X02
+NC.03	Loyalty Islands	land:NC-X01
+NE.01	Agadez	land:NE-1
+NE.02	Diffa	land:NE-2
+NE.03	Dosso Region	land:NE-3
+NE.04	Maradi Region	land:NE-4
+NE.06	Tahoua Region	land:NE-5
+NE.07	Zinder Region	land:NE-7
+NE.08	Niamey	land:NE-8
+NE.09	Tillabéri Region	land:NE-6
+NG.05	Lagos	land:NG-LA
+NG.11	FCT	land:NG-FC
+NG.16	Ogun State	land:NG-OG
+NG.21	Akwa Ibom State	land:NG-AK
+NG.22	Cross River State	land:NG-CR
+NG.23	Kaduna State	land:NG-KD
+NG.24	Katsina State	land:NG-KT
+NG.25	Anambra	land:NG-AN
+NG.26	Benue State	land:NG-BE
+NG.27	Borno State	land:NG-BO
+NG.28	Imo State	land:NG-IM
+NG.29	Kano State	land:NG-KN
+NG.30	Kwara State	land:NG-KW
+NG.31	Niger State	land:NG-NI
+NG.32	Oyo State	land:NG-OY
+NG.35	Adamawa	land:NG-AD
+NG.36	Delta	land:NG-DE
+NG.37	Edo State	land:NG-ED
+NG.39	Jigawa State	land:NG-JI
+NG.40	Kebbi	land:NG-KE
+NG.41	Kogi State	land:NG-KO
+NG.42	Osun State	land:NG-OS
+NG.43	Taraba State	land:NG-TA
+NG.44	Yobe State	land:NG-YO
+NG.45	Abia State	land:NG-AB
+NG.46	Bauchi	land:NG-BA
+NG.47	Enugu State	land:NG-EN
+NG.48	Ondo State	land:NG-ON
+NG.49	Plateau State	land:NG-PL
+NG.50	Rivers State	land:NG-RI
+NG.51	Sokoto	land:NG-SO
+NG.52	Bayelsa State	land:NG-BY
+NG.53	Ebonyi State	land:NG-EB
+NG.54	Ekiti State	land:NG-EK
+NG.55	Gombe State	land:NG-GO
+NG.56	Nasarawa State	land:NG-NA
+NG.57	Zamfara State	land:NG-ZA
+NI.01	Boaco Department	land:NI-BO
+NI.02	Carazo Department	land:NI-CA
+NI.03	Chinandega Department	land:NI-CI
+NI.04	Chontales Department	land:NI-CO
+NI.05	Estelí Department	land:NI-ES
+NI.06	Granada Department	land:NI-GR
+NI.07	Jinotega Department	land:NI-JI
+NI.08	León Department	land:NI-LE
+NI.09	Madriz Department	land:NI-MD
+NI.10	Managua Department	land:NI-MN
+NI.11	Masaya Department	land:NI-MS
+NI.12	Matagalpa Department	land:NI-MT
+NI.13	Nueva Segovia Department	land:NI-NS
+NI.14	Río San Juan Department	land:NI-SJ
+NI.15	Rivas Department	land:NI-RI
+NI.17	North Caribbean Coast	land:NI-AN
+NI.18	South Caribbean Coast	land:NI-AS
+NL.01	Drenthe	land:NL-DR
+NL.02	Friesland	land:NL-FR
+NL.03	Gelderland	land:NL-GE
+NL.04	Groningen	land:NL-GR
+NL.05	Limburg	land:NL-LI
+NL.06	North Brabant	land:NL-NB
+NL.07	North Holland	land:NL-NH
+NL.09	Utrecht	land:NL-UT
+NL.10	Zeeland	land:NL-ZE
+NL.11	South Holland	land:NL-ZH
+NL.15	Overijssel	land:NL-OV
+NL.16	Flevoland	land:NL-FL
+NO.01	Akershus	land:NO-02
+NO.04	Buskerud	land:NO-06
+NO.05	Finnmark	land:NO-20
+NO.08	Møre og Romsdal	land:NO-15
+NO.09	Nordland	land:NO-18
+NO.12	Oslo	land:NO-03
+NO.13	Østfold	land:NO-01
+NO.14	Rogaland	land:NO-11
+NO.17	Telemark	land:NO-08
+NO.18	Troms	land:NO-19
+NO.20	Vestfold	land:NO-07
+NO.21	Trøndelag	land:NO-21
+NO.34	Innlandet	
+NO.42	Agder	
+NO.46	Vestland	
+NP.1	Koshi	
+NP.2	Madhesh	
+NP.3	Bagmati Province	
+NP.4	Gandaki Pradesh	
+NP.5	Lumbini Province	
+NP.6	Karnali Pradesh	
+NP.7	Sudurpashchim Pradesh	
+NR.01	Aiwo District	land:NR-01
+NR.02	Anabar District	land:NR-02
+NR.03	Anetan District	land:NR-03
+NR.04	Anibare District	
+NR.05	Baiti District	land:NR-05
+NR.06	Boe District	land:NR-06
+NR.07	Buada District	land:NR-07
+NR.08	Denigomodu District	land:NR-08
+NR.09	Ewa District	land:NR-09
+NR.10	Ijuw District	land:NR-10
+NR.11	Meneng District	
+NR.12	Nibok District	
+NR.13	Uaboe District	
+NR.14	Yaren District	land:NR-14
+NZ.10	Chatham Islands	land:NZ-CIT
+NZ.E7	Auckland	land:NZ-AUK
+NZ.E8	Bay of Plenty	land:NZ-BOP
+NZ.E9	Canterbury	land:NZ-CAN
+NZ.F1	Gisborne	land:NZ-GIS
+NZ.F2	Hawke's Bay Region	land:NZ-HKB
+NZ.F3	Manawatu-Wanganui	land:NZ-MWT
+NZ.F4	Marlborough	land:NZ-MBH
+NZ.F5	Nelson Region	land:NZ-NSN
+NZ.F6	Northland	land:NZ-NTL
+NZ.F7	Otago	land:NZ-OTA
+NZ.F8	Southland	land:NZ-STL
+NZ.F9	Taranaki Region	land:NZ-TKI
+NZ.G1	Waikato Region	land:NZ-WKO
+NZ.G2	Wellington Region	land:NZ-WGN
+NZ.G3	West Coast	land:NZ-WTC
+NZ.TAS	Tasman District	land:NZ-TAS
+OM.01	Ad Dakhiliyah	land:OM-DA
+OM.02	Al Batinah South	land:OM-BJ
+OM.03	Al Wusta Governorate	land:OM-WU
+OM.04	Southeastern Governorate	land:OM-SH
+OM.06	Muscat	land:OM-MA
+OM.07	Musandam Governorate	land:OM-MU
+OM.08	Dhofar	land:OM-ZU
+OM.09	Ad Dhahirah	land:OM-ZA
+OM.10	Al Buraimi	land:OM-BU
+OM.11	Al Batinah North	land:OM-BA
+OM.12	Northeastern Governorate	land:OM-SS
+PA.01	Bocas del Toro Province	land:PA-1
+PA.02	Chiriquí Province	land:PA-4
+PA.03	Coclé	land:PA-2
+PA.04	Colón	land:PA-3
+PA.05	Darién	land:PA-5
+PA.06	Herrera Province	land:PA-6
+PA.07	Los Santos Province	land:PA-7
+PA.08	Panamá	land:PA-8
+PA.09	Guna Yala	land:PA-KY
+PA.10	Veraguas Province	land:PA-9
+PA.11	Embera	land:PA-EM
+PA.12	Ngöbe-Buglé Comarca	land:PA-NB
+PA.13	Panamá Oeste Province	
+PA.NT	Naso Tjër Di	
+PE.01	Amazonas	land:PE-AMA
+PE.02	Ancash	land:PE-ANC
+PE.03	Apurímac Department	land:PE-APU
+PE.04	Arequipa	land:PE-ARE
+PE.05	Ayacucho	land:PE-AYA
+PE.06	Cajamarca Department	land:PE-CAJ
+PE.07	Callao	land:PE-CAL
+PE.08	Cuzco Department	land:PE-CUS
+PE.09	Huancavelica	land:PE-HUV
+PE.10	Huánuco Department	land:PE-HUC
+PE.11	Ica	land:PE-ICA
+PE.12	Junin	land:PE-JUN
+PE.13	La Libertad	land:PE-LAL
+PE.14	Lambayeque	land:PE-LAM
+PE.15	Lima region	land:PE-LIM
+PE.16	Loreto	land:PE-LOR
+PE.17	Madre de Dios	land:PE-MDD
+PE.18	Moquegua Department	land:PE-MOQ
+PE.19	Pasco	land:PE-PAS
+PE.20	Piura	land:PE-PIU
+PE.21	Puno	land:PE-PUN
+PE.22	San Martín Department	land:PE-SAM
+PE.23	Tacna	land:PE-TAC
+PE.24	Tumbes	land:PE-TUM
+PE.25	Ucayali	land:PE-UCA
+PE.LMA	Lima Province	land:PE-LIM-lima-province
+PF.01	Îles du Vent	
+PF.02	Leeward Islands	
+PF.03	Tuamotu-Gambier Islands	land:PF-X03
+PF.04	Marquesas Islands	land:PF-X05
+PF.05	Austral Islands	land:PF-X04
+PG.01	Central Province	land:PG-CPM
+PG.02	Gulf Province	land:PG-GPK
+PG.03	Milne Bay Province	land:PG-MBA
+PG.04	Oro Province	land:PG-NPP
+PG.05	Southern Highlands Province	land:PG-SHM
+PG.06	Western Province	land:PG-WPD
+PG.07	Bougainville	land:PG-NSB
+PG.08	Chimbu Province	land:PG-CPK
+PG.09	Eastern Highlands Province	land:PG-EHG
+PG.10	East New Britain Province	land:PG-EBR
+PG.11	East Sepik Province	land:PG-ESW
+PG.12	Madang Province	land:PG-MPM
+PG.13	Manus Province	land:PG-MRL
+PG.14	Morobe Province	land:PG-MPL
+PG.15	New Ireland	land:PG-NIK
+PG.16	Western Highlands Province	land:PG-WHM
+PG.17	West New Britain Province	land:PG-WBK
+PG.18	Sandaun Province	land:PG-SAN
+PG.19	Enga Province	land:PG-EPW
+PG.20	National Capital	land:PG-NCD
+PG.21	Hela Province	
+PG.22	Jiwaka Province	
+PH.01	Ilocos	land:PH-ABR
+PH.02	Cagayan Valley	land:PH-AGN
+PH.03	Central Luzon	land:PH-AGS
+PH.05	Bicol Region	land:PH-ALB
+PH.06	Western Visayas	land:PH-ANT
+PH.07	Central Visayas	land:PH-BAN
+PH.08	Eastern Visayas	land:PH-BTN
+PH.09	Zamboanga Peninsula	land:PH-BTG
+PH.10	Northern Mindanao	land:PH-BEN
+PH.11	Davao Region	land:PH-BOH
+PH.12	Soccsksargen	land:PH-BUK
+PH.13	Caraga	land:PH-BUL
+PH.14	Autonomous Region in Muslim Mindanao	land:PH-CAG
+PH.15	Cordillera	land:PH-CAN
+PH.40	Calabarzon	
+PH.41	Mimaropa	
+PH.NCR	National Capital Region	
+PK.02	Balochistan	land:PK-BA
+PK.03	Khyber Pakhtunkhwa	land:PK-KP
+PK.04	Punjab	land:PK-PB
+PK.05	Sindh	land:PK-SD
+PK.06	Azad Kashmir	land:PK-JK
+PK.07	Gilgit-Baltistan	land:PK-GB
+PK.08	Islamabad	land:PK-IS
+PL.72	Lower Silesia	land:PL-DS
+PL.73	Kujawsko-Pomorskie	land:PL-KP
+PL.74	Łódź Voivodeship	land:PL-LD
+PL.75	Lublin	land:PL-LU
+PL.76	Lubusz	land:PL-LB
+PL.77	Lesser Poland	land:PL-MA
+PL.78	Mazovia	land:PL-MZ
+PL.79	Opole Voivodeship	land:PL-OP
+PL.80	Subcarpathia	land:PL-PK
+PL.81	Podlasie	land:PL-PD
+PL.82	Pomerania	land:PL-PM
+PL.83	Silesia	land:PL-SL
+PL.84	Świętokrzyskie	land:PL-SK
+PL.85	Warmia-Masuria	land:PL-WN
+PL.86	Greater Poland	land:PL-WP
+PL.87	West Pomerania	land:PL-ZP
+PM.97501	Miquelon-Langlade	land:PM-X02
+PM.97502	Saint-Pierre	land:PM-X01
+PR.001	Adjuntas	
+PR.003	Aguada	
+PR.005	Aguadilla	
+PR.007	Aguas Buenas	
+PR.009	Aibonito	
+PR.011	Añasco	
+PR.013	Arecibo	
+PR.015	Arroyo	
+PR.017	Barceloneta	
+PR.019	Barranquitas	
+PR.021	Bayamón	
+PR.023	Cabo Rojo	
+PR.025	Caguas	
+PR.027	Camuy	
+PR.029	Canóvanas	
+PR.031	Carolina	
+PR.033	Cataño	
+PR.035	Cayey	
+PR.037	Ceiba	
+PR.039	Ciales	
+PR.041	Cidra	
+PR.043	Coamo	
+PR.045	Comerío	
+PR.047	Corozal	
+PR.049	Culebra	
+PR.051	Dorado	
+PR.053	Fajardo	
+PR.054	Florida	
+PR.055	Guánica	
+PR.057	Guayama	
+PR.059	Guayanilla	
+PR.061	Guaynabo	
+PR.063	Gurabo	
+PR.065	Hatillo	
+PR.067	Hormigueros	
+PR.069	Humacao	
+PR.071	Isabela	
+PR.073	Jayuya	
+PR.075	Juana Díaz	
+PR.077	Juncos	
+PR.079	Lajas	
+PR.081	Lares	
+PR.083	Las Marías	
+PR.085	Las Piedras	
+PR.087	Loíza	
+PR.089	Luquillo	
+PR.091	Manatí	
+PR.093	Maricao	
+PR.095	Maunabo	
+PR.097	Mayagüez	
+PR.099	Moca	
+PR.101	Morovis	
+PR.103	Naguabo	
+PR.105	Naranjito	
+PR.107	Orocovis	
+PR.109	Patillas	
+PR.111	Peñuelas	
+PR.113	Ponce	
+PR.115	Quebradillas	
+PR.117	Rincón	
+PR.119	Río Grande	
+PR.121	Sabana Grande	
+PR.123	Salinas	
+PR.125	San Germán	
+PR.127	San Juan	
+PR.129	San Lorenzo	
+PR.131	San Sebastián	
+PR.133	Santa Isabel	
+PR.135	Toa Alta	
+PR.137	Toa Baja	
+PR.139	Trujillo Alto	
+PR.141	Utuado	
+PR.143	Vega Alta	
+PR.145	Vega Baja	
+PR.147	Vieques	
+PR.149	Villalba	
+PR.151	Yabucoa	
+PR.153	Yauco	
+PS.GZ	Gaza Strip	land:PS-GZZ
+PS.WE	West Bank	land:PS-WBK
+PT.02	Aveiro	land:PT-01
+PT.03	Beja	land:PT-02
+PT.04	Braga	land:PT-03
+PT.05	Bragança	land:PT-04
+PT.06	Castelo Branco	land:PT-05
+PT.07	Coimbra	land:PT-06
+PT.08	Évora	land:PT-07
+PT.09	Faro	land:PT-08
+PT.10	Madeira	land:PT-30
+PT.11	Guarda	land:PT-09
+PT.13	Leiria	land:PT-10
+PT.14	Lisbon	land:PT-11
+PT.16	Portalegre	land:PT-12
+PT.17	Porto	land:PT-13
+PT.18	Santarém	land:PT-14
+PT.19	Setúbal	land:PT-15
+PT.20	Viana do Castelo	land:PT-16
+PT.21	Vila Real	land:PT-17
+PT.22	Viseu	land:PT-18
+PT.23	Azores	land:PT-20
+PW.01	Aimeliik	land:PW-002
+PW.02	Airai	land:PW-004
+PW.03	Angaur	land:PW-010
+PW.04	Hatohobei	land:PW-050
+PW.05	Kayangel	land:PW-100
+PW.06	Koror	land:PW-150
+PW.07	Melekeok	land:PW-212
+PW.08	Ngaraard	land:PW-214
+PW.09	Ngarchelong	land:PW-218
+PW.10	Ngardmau	land:PW-222
+PW.11	Ngatpang	land:PW-224
+PW.12	Ngchesar	land:PW-226
+PW.13	Ngeremlengui	land:PW-227
+PW.14	Ngiwal	land:PW-228
+PW.15	Peleliu	land:PW-350
+PW.16	Sonsorol	land:PW-370
+PY.01	Alto Paraná Department	land:PY-10
+PY.02	Amambay Department	land:PY-13
+PY.04	Caaguazú Department	land:PY-5
+PY.05	Caazapá	land:PY-6
+PY.06	Central Department	land:PY-11
+PY.07	Concepción	land:PY-1
+PY.08	Cordillera Department	land:PY-3
+PY.10	Guairá	land:PY-4
+PY.11	Itapúa	land:PY-7
+PY.12	Misiones Department	land:PY-8
+PY.13	Ñeembucú Department	land:PY-12
+PY.15	Paraguarí	land:PY-9
+PY.16	Presidente Hayes	land:PY-15
+PY.17	San Pedro Department	land:PY-2
+PY.19	Canindeyú	land:PY-14
+PY.22	Asuncion	land:PY-ASU
+PY.23	Alto Paraguay	land:PY-16
+PY.24	Boquerón Department	land:PY-19
+QA.01	Baladiyat ad Dawhah	land:QA-DA
+QA.04	Al Khor	land:QA-KH
+QA.06	Baladiyat ar Rayyan	land:QA-RA
+QA.08	Madinat ash Shamal	land:QA-MS
+QA.09	Umm Salal	land:QA-US
+QA.10	Al Wakrah	land:QA-WA
+QA.13	Al Daayen	land:QA-ZA
+QA.14	Al-Shahaniya	
+RE.RE	Reunion	
+RO.01	Alba County	land:RO-AB
+RO.02	Arad County	land:RO-AR
+RO.03	Arges	land:RO-AG
+RO.04	Bacău County	land:RO-BC
+RO.05	Bihor County	land:RO-BH
+RO.06	Bistrița-Năsăud County	land:RO-BN
+RO.07	Botoșani County	land:RO-BT
+RO.08	Brăila County	land:RO-BR
+RO.09	Brașov County	land:RO-BV
+RO.10	Bucharest	land:RO-B
+RO.11	Buzău County	land:RO-BZ
+RO.12	Caraș-Severin County	land:RO-CS
+RO.13	Cluj County	land:RO-CJ
+RO.14	Constanța County	land:RO-CT
+RO.15	Covasna County	land:RO-CV
+RO.16	Dâmbovița County	land:RO-DB
+RO.17	Dolj	land:RO-DJ
+RO.18	Galați County	land:RO-GL
+RO.19	Gorj County	land:RO-GJ
+RO.20	Harghita County	land:RO-HR
+RO.21	Hunedoara County	land:RO-HD
+RO.22	Ialomița County	land:RO-IL
+RO.23	Iași County	land:RO-IS
+RO.25	Maramureş	land:RO-MM
+RO.26	Mehedinți County	land:RO-MH
+RO.27	Mureș County	land:RO-MS
+RO.28	Neamț County	land:RO-NT
+RO.29	Olt	land:RO-OT
+RO.30	Prahova	land:RO-PH
+RO.31	Sălaj County	land:RO-SJ
+RO.32	Satu Mare County	land:RO-SM
+RO.33	Sibiu County	land:RO-SB
+RO.34	Suceava	land:RO-SV
+RO.35	Teleorman County	land:RO-TR
+RO.36	Timiș County	land:RO-TM
+RO.37	Tulcea County	land:RO-TL
+RO.38	Vaslui County	land:RO-VS
+RO.39	Vâlcea County	land:RO-VL
+RO.40	Vrancea	land:RO-VN
+RO.41	Călărași County	land:RO-CL
+RO.42	Giurgiu County	land:RO-GR
+RO.43	Ilfov	land:RO-IF
+RS.SE	Central Serbia	
+RS.VO	Vojvodina	
+RU.01	Adygeya Republic	land:RU-AD
+RU.03	Altai	land:RU-AL
+RU.04	Altai Krai	land:RU-ALT
+RU.05	Amur Oblast	land:RU-AMU
+RU.06	Arkhangelskaya	land:RU-ARK
+RU.07	Astrakhan Oblast	land:RU-AST
+RU.08	Bashkortostan Republic	land:RU-BA
+RU.09	Belgorod Oblast	land:RU-BEL
+RU.10	Bryansk Oblast	land:RU-BRY
+RU.11	Buryatiya Republic	land:RU-BU
+RU.12	Chechnya	land:RU-CE
+RU.13	Chelyabinsk	land:RU-CHE
+RU.15	Chukotka	land:RU-CHU
+RU.16	Chuvash Republic	land:RU-CU
+RU.17	Dagestan	land:RU-DA
+RU.19	Ingushetiya Republic	land:RU-IN
+RU.20	Irkutsk Oblast	land:RU-IRK
+RU.21	Ivanovo Oblast	land:RU-IVA
+RU.22	Kabardino-Balkariya Republic	land:RU-KB
+RU.23	Kaliningrad Oblast	land:RU-KGD
+RU.24	Kalmykiya Republic	land:RU-KL
+RU.25	Kaluga Oblast	land:RU-KLU
+RU.27	Karachayevo-Cherkesiya Republic	land:RU-KC
+RU.28	Karelia	land:RU-KR
+RU.29	Kuzbass	land:RU-KEM
+RU.30	Khabarovsk	land:RU-KHA
+RU.31	Khakasiya Republic	land:RU-KK
+RU.32	Khanty-Mansia	land:RU-KHM
+RU.33	Kirov Oblast	land:RU-KIR
+RU.34	Komi	land:RU-KO
+RU.37	Kostroma Oblast	land:RU-KOS
+RU.38	Krasnodar Krai	land:RU-KDA
+RU.40	Kurgan Oblast	land:RU-KGN
+RU.41	Kursk Oblast	land:RU-KRS
+RU.42	Leningradskaya Oblast'	land:RU-LEN
+RU.43	Lipetsk Oblast	land:RU-LIP
+RU.44	Magadan Oblast	land:RU-MAG
+RU.45	Mariy-El Republic	land:RU-ME
+RU.46	Mordoviya Republic	land:RU-MO
+RU.47	Moscow Oblast	land:RU-MOW
+RU.48	Moscow	land:RU-MOS
+RU.49	Murmansk	land:RU-MUR
+RU.50	Nenets	land:RU-NEN
+RU.51	Nizhny Novgorod Oblast	land:RU-NIZ
+RU.52	Novgorod Oblast	land:RU-NGR
+RU.53	Novosibirsk Oblast	land:RU-NVS
+RU.54	Omsk Oblast	land:RU-OMS
+RU.55	Orenburg Oblast	land:RU-ORE
+RU.56	Oryol oblast	land:RU-ORL
+RU.57	Penza Oblast	land:RU-PNZ
+RU.59	Primorye	land:RU-PRI
+RU.60	Pskov Oblast	land:RU-PSK
+RU.61	Rostov	land:RU-ROS
+RU.62	Ryazan Oblast	land:RU-RYA
+RU.63	Sakha	land:RU-SA
+RU.64	Sakhalin Oblast	land:RU-SAK
+RU.65	Samara Oblast	land:RU-SAM
+RU.66	St. Petersburg	land:RU-SPE
+RU.67	Saratov Oblast	land:RU-SAR
+RU.68	North Ossetia–Alania	land:RU-SE
+RU.69	Smolensk Oblast	land:RU-SMO
+RU.70	Stavropol Kray	land:RU-STA
+RU.71	Sverdlovsk Oblast	land:RU-SVE
+RU.72	Tambov Oblast	land:RU-TAM
+RU.73	Tatarstan Republic	land:RU-TA
+RU.75	Tomsk Oblast	land:RU-TOM
+RU.76	Tula Oblast	land:RU-TUL
+RU.77	Tver Oblast	land:RU-TVE
+RU.78	Tyumen Oblast	land:RU-TYU
+RU.79	Republic of Tyva	land:RU-TY
+RU.80	Udmurtiya Republic	land:RU-UD
+RU.81	Ulyanovsk	land:RU-ULY
+RU.83	Vladimir Oblast	land:RU-VLA
+RU.84	Volgograd Oblast	land:RU-VGG
+RU.85	Vologda Oblast	land:RU-VLG
+RU.86	Voronezh Oblast	land:RU-VOR
+RU.87	Yamalo-Nenets	land:RU-YAN
+RU.88	Yaroslavl Oblast	land:RU-YAR
+RU.89	Jewish Autonomous Oblast	land:RU-YEV
+RU.90	Perm Krai	land:RU-PER
+RU.91	Krasnoyarsk Krai	land:RU-KYA
+RU.92	Kamchatka	land:RU-KAM
+RU.93	Zabaykalskiy (Transbaikal) Kray	land:RU-ZAB
+RW.11	Eastern Province	land:RW-02
+RW.12	Kigali	land:RW-01
+RW.13	Northern Province	land:RW-03
+RW.14	Western Province	land:RW-04
+RW.15	Southern Province	land:RW-05
+SA.02	Al Bahah Region	land:SA-11
+SA.05	Medina Region	land:SA-03
+SA.06	Eastern Province	land:SA-04
+SA.08	Al-Qassim Region	land:SA-05
+SA.10	Riyadh Region	land:SA-01
+SA.11	'Asir Region	land:SA-14
+SA.13	Ha'il Region	land:SA-06
+SA.14	Mecca Region	land:SA-02
+SA.15	Northern Borders Region	land:SA-08
+SA.16	Najran Region	land:SA-10
+SA.17	Jazan Region	land:SA-09
+SA.19	Tabuk Region	land:SA-07
+SA.20	Al Jawf Region	land:SA-12
+SB.03	Malaita Province	land:SB-ML
+SB.06	Guadalcanal Province	land:SB-GU
+SB.07	Isabel Province	land:SB-IS
+SB.08	Makira-Ulawa Province	land:SB-MK
+SB.09	Temotu Province	land:SB-TE
+SB.10	Central Province	land:SB-CE
+SB.11	Western Province	land:SB-CH
+SB.12	Choiseul Province	land:SB-CH-choiseul-province
+SB.13	Rennell and Bellona Province	land:SB-RB
+SB.14	Honiara	
+SC.01	Anse-aux-Pins	land:SC-01
+SC.02	Anse Boileau	land:SC-02
+SC.03	Anse Etoile	land:SC-03
+SC.05	Anse Royale	land:SC-05
+SC.06	Baie Lazare	land:SC-06
+SC.07	Baie Sainte Anne	land:SC-07
+SC.08	Beau Vallon	land:SC-08
+SC.09	Bel Air	land:SC-09
+SC.10	Bel Ombre	land:SC-10
+SC.11	Cascade	land:SC-11
+SC.11876017	Outer Islands	
+SC.12	Glacis	land:SC-12
+SC.12200079	Ile Perseverance I	
+SC.12200080	Ile Perseverance II	
+SC.14	Grand Anse Praslin	land:SC-14
+SC.17	Mont Buxton	land:SC-17
+SC.18	Mont Fleuri	land:SC-18
+SC.19	Plaisance	land:SC-19
+SC.20	Pointe La Rue	land:SC-20
+SC.22	Saint Louis	land:SC-22
+SC.23	Takamaka	land:SC-23
+SC.24	Grand Anse Mahe	land:SC-13
+SC.25	La Digue and Inner Islands	
+SC.26	La Rivière Anglaise	land:SC-16
+SC.27	Port Glaud	land:SC-21
+SC.28	Au Cap	land:SC-04
+SC.29	Les Mamelles	land:SC-24
+SC.30	Roche Caiman	land:SC-25
+SD.29	Khartoum	land:SD-KH
+SD.36	Red Sea	land:SD-RS
+SD.38	Al Jazirah	land:SD-GZ
+SD.39	Al Qaḑārif	land:SD-GD
+SD.41	White Nile	land:SD-NW
+SD.42	Blue Nile	land:SD-NB
+SD.43	Northern State	land:SD-NO
+SD.47	Western Darfur	land:SD-DW
+SD.49	Southern Darfur	land:SD-DS
+SD.50	Southern Kordofan	land:SD-KS
+SD.52	Kassala	land:SD-KA
+SD.53	River Nile	land:SD-NR
+SD.55	Northern Darfur	land:SD-DN
+SD.56	North Kordofan	land:SD-KN
+SD.58	Sennar	land:SD-SI
+SD.60	Eastern Darfur	land:SD-DS-eastern-darfur
+SD.61	Central Darfur	land:SD-DE
+SD.62	West Kordofan	
+SE.02	Blekinge	land:SE-K
+SE.03	Gävleborg	land:SE-X
+SE.05	Gotland	land:SE-I
+SE.06	Halland	land:SE-N
+SE.07	Jämtland	land:SE-Z
+SE.08	Jönköping	land:SE-F
+SE.09	Kalmar	land:SE-H
+SE.10	Dalarna	land:SE-W
+SE.12	Kronoberg	land:SE-G
+SE.14	Norrbotten	land:SE-BD
+SE.15	Örebro	land:SE-T
+SE.16	Östergötland	land:SE-E
+SE.18	Södermanland	land:SE-D
+SE.21	Uppsala	land:SE-C
+SE.22	Värmland	land:SE-S
+SE.23	Västerbotten	land:SE-AC
+SE.24	Västernorrland	land:SE-Y
+SE.25	Västmanland	land:SE-U
+SE.26	Stockholm	land:SE-AB
+SE.27	Skåne	land:SE-M
+SE.28	Västra Götaland	land:SE-O
+SH.01	Ascension	land:SH-AC
+SH.02	Saint Helena	
+SH.03	Tristan da Cunha	land:SH-TA
+SI.01	Municipality of Ajdovščina	land:SI-001
+SI.02	Municipality of Beltinci	land:SI-002
+SI.03	Municipality of Bled	land:SI-003
+SI.04	Municipality of Bohinj	land:SI-004
+SI.05	Municipality of Borovnica	land:SI-005
+SI.06	Municipality of Bovec	land:SI-006
+SI.07	Municipality of Brda	land:SI-007
+SI.08	Municipality of Brežice	land:SI-009
+SI.09	Municipality of Brezovica	land:SI-008
+SI.11	Urban Municipality of Celje	land:SI-011
+SI.12	Municipality of Cerklje na Gorenjskem	land:SI-012
+SI.13	Municipality of Cerknica	land:SI-013
+SI.14	Municipality of Cerkno	land:SI-014
+SI.15	Municipality of Črenšovci	land:SI-015
+SI.16	Municipality of Črna na Koroškem	land:SI-016
+SI.17	Municipality of Črnomelj	land:SI-017
+SI.19	Municipality of Divača	land:SI-019
+SI.20	Municipality of Dobrepolje	land:SI-020
+SI.22	Dol pri Ljubljani	land:SI-022
+SI.24	Municipality of Dornava	land:SI-024
+SI.25	Municipality of Dravograd	land:SI-025
+SI.26	Municipality of Duplek	land:SI-026
+SI.27	Municipality of Gorenja Vas–Poljane	land:SI-027
+SI.28	Municipality of Gorišnica	land:SI-028
+SI.29	Municipality of Gornja Radgona	land:SI-029
+SI.30	Municipality of Gornji Grad	land:SI-030
+SI.31	Municipality of Gornji Petrovci	land:SI-031
+SI.32	Municipality of Grosuplje	land:SI-032
+SI.34	Municipality of Hrastnik	land:SI-034
+SI.35	Municipality of Hrpelje–Kozina	land:SI-035
+SI.36	Municipality of Idrija	land:SI-036
+SI.37	Municipality of Ig	land:SI-037
+SI.38	Municipality of Ilirska Bistrica	land:SI-038
+SI.39	Municipality of Ivančna Gorica	land:SI-039
+SI.40	Municipality of Izola	land:SI-040
+SI.42	Municipality of Juršinci	land:SI-042
+SI.44	Municipality of Kanal ob Soči	land:SI-044
+SI.45	Municipality of Kidričevo	land:SI-045
+SI.46	Municipality of Kobarid	land:SI-046
+SI.47	Municipality of Kobilje	land:SI-047
+SI.49	Municipality of Komen	land:SI-049
+SI.50	Urban Municipality of Koper	land:SI-050
+SI.51	Municipality of Kozje	land:SI-051
+SI.52	Urban Municipality of Kranj	land:SI-052
+SI.53	Municipality of Kranjska Gora	land:SI-053
+SI.54	Urban Municipality of Krško	land:SI-054
+SI.55	Municipality of Kungota	land:SI-055
+SI.57	Municipality of Laško	land:SI-057
+SI.61	Ljubljana	land:SI-061
+SI.62	Municipality of Ljubno	land:SI-062
+SI.64	Logatec	land:SI-064
+SI.66	Municipality of Loški Potok	land:SI-066
+SI.68	Lukovica	land:SI-068
+SI.71	Municipality of Medvode	land:SI-071
+SI.72	Municipality of Mengeš	land:SI-072
+SI.73	Municipality of Metlika	land:SI-073
+SI.74	Municipality of Mežica	land:SI-074
+SI.76	Municipality of Mislinja	land:SI-076
+SI.77	Municipality of Moravče	land:SI-077
+SI.78	Municipality of Moravske Toplice	land:SI-078
+SI.79	Municipality of Mozirje	land:SI-079
+SI.80	Urban Municipality of Murska Sobota	land:SI-080
+SI.81	Municipality of Muta	land:SI-081
+SI.82	Municipality of Naklo	land:SI-082
+SI.83	Municipality of Nazarje	land:SI-083
+SI.84	Urban Municipality of Nova Gorica	land:SI-084
+SI.86	Municipality of Odranci	land:SI-086
+SI.87	Municipality of Ormož	land:SI-087
+SI.88	Municipality of Osilnica	
+SI.89	Pesnica	land:SI-089
+SI.91	Pivka	land:SI-091
+SI.92	Municipality of Podčetrtek	land:SI-149
+SI.94	Municipality of Postojna	land:SI-094
+SI.97	Municipality of Puconci	land:SI-097
+SI.98	Municipality of Rače–Fram	land:SI-098
+SI.99	Municipality of Radeče	land:SI-099
+SI.A1	Municipality of Radenci	land:SI-100
+SI.A2	Municipality of Radlje ob Dravi	land:SI-101
+SI.A3	Radovljica	land:SI-102
+SI.A6	Municipality of Rogašovci	land:SI-105
+SI.A7	Municipality of Rogaška Slatina	land:SI-106
+SI.A8	Municipality of Rogatec	land:SI-107
+SI.B1	Municipality of Semič	land:SI-109
+SI.B2	Municipality of Šenčur	land:SI-117
+SI.B3	Municipality of Šentilj	land:SI-118
+SI.B4	Municipality of Šentjernej	land:SI-119
+SI.B6	Municipality of Sevnica	land:SI-110
+SI.B7	Municipality of Sežana	land:SI-111
+SI.B8	Municipality of Škocjan	land:SI-121
+SI.B9	Škofja Loka	land:SI-122
+SI.C1	Municipality of Škofljica	land:SI-123
+SI.C2	Urban Municipality of Slovenj Gradec	land:SI-112
+SI.C4	Municipality of Slovenske Konjice	land:SI-114
+SI.C5	Municipality of Šmarje pri Jelšah	land:SI-124
+SI.C6	Municipality of Šmartno ob Paki	land:SI-125
+SI.C7	Municipality of Šoštanj	land:SI-126
+SI.C8	Municipality of Starše	land:SI-115
+SI.C9	Municipality of Štore	land:SI-127
+SI.D1	Municipality of Sveti Jurij ob Ščavnici	land:SI-116
+SI.D2	Municipality of Tolmin	land:SI-128
+SI.D3	Municipality of Trbovlje	land:SI-129
+SI.D4	Trebnje	land:SI-130
+SI.D5	Municipality of Tržič	land:SI-131
+SI.D6	Municipality of Turnišče	land:SI-132
+SI.D7	Urban Municipality of Velenje	land:SI-133
+SI.D8	Municipality of Velike Lašče	land:SI-134
+SI.E1	Municipality of Vipava	land:SI-136
+SI.E2	Municipality of Vitanje	land:SI-137
+SI.E3	Municipality of Vodice	land:SI-138
+SI.E5	Municipality of Vrhnika	land:SI-140
+SI.E6	Municipality of Vuzenica	land:SI-141
+SI.E7	Municipality of Zagorje ob Savi	land:SI-05
+SI.E9	Municipality of Zavrč	land:SI-143
+SI.F1	Municipality of Železniki	land:SI-146
+SI.F2	Municipality of Žiri	land:SI-147
+SI.F3	Municipality of Zreče	land:SI-144
+SI.F4	Municipality of Benedikt	land:SI-148
+SI.F5	Municipality of Bistrica ob Sotli	land:SI-092
+SI.F6	Municipality of Bloke	land:SI-150
+SI.F7	Municipality of Braslovče	land:SI-151
+SI.F8	Municipality of Cankova	land:SI-152
+SI.F9	Municipality of Cerkvenjak	land:SI-153
+SI.G1	Destrnik	land:SI-018
+SI.G2	Municipality of Dobje	land:SI-154
+SI.G3	Dobrna	land:SI-155
+SI.G4	Municipality of Dobrova–Polhov Gradec	land:SI-021
+SI.G5	Municipality of Dobrovnik	land:SI-156
+SI.G6	Dolenjske Toplice	land:SI-157
+SI.G7	Municipality of Domžale	land:SI-023
+SI.G8	Grad	land:SI-158
+SI.G9	Hajdina	land:SI-159
+SI.H1	Municipality of Hoče–Slivnica	land:SI-160
+SI.H2	Municipality of Hodoš	land:SI-161
+SI.H3	Municipality of Horjul	land:SI-162
+SI.H4	Municipality of Jesenice	land:SI-041
+SI.H5	Municipality of Jezersko	land:SI-163
+SI.H6	Municipality of Kamnik	land:SI-043
+SI.H7	Municipality of Kočevje	land:SI-048
+SI.H8	Komenda	land:SI-164
+SI.H9	Municipality of Kostel	land:SI-165
+SI.I1	Municipality of Križevci	land:SI-166
+SI.I2	Municipality of Kuzma	land:SI-056
+SI.I3	Municipality of Lenart	land:SI-058
+SI.I4	Municipality of Lendava	land:SI-059
+SI.I5	Municipality of Litija	land:SI-060
+SI.I6	Ljutomer	land:SI-063
+SI.I7	Municipality of Loška Dolina	land:SI-065
+SI.I8	Municipality of Lovrenc na Pohorju	land:SI-167
+SI.I9	Municipality of Luče	land:SI-067
+SI.J1	Municipality of Majšperk	land:SI-069
+SI.J2	Urban Municipality of Maribor	land:SI-070
+SI.J3	Municipality of Markovci	land:SI-168
+SI.J4	Municipality of Miklavž na Dravskem Polju	land:SI-169
+SI.J5	Municipality of Miren–Kostanjevica	land:SI-075
+SI.J6	Municipality of Mirna Peč	land:SI-170
+SI.J7	Urban Municipality of Novo Mesto	land:SI-085
+SI.J8	Municipality of Oplotnica	land:SI-171
+SI.J9	Municipality of Piran	land:SI-090
+SI.K1	Municipality of Podlehnik	land:SI-172
+SI.K2	Municipality of Podvelka	land:SI-093
+SI.K3	Municipality of Polzela	land:SI-173
+SI.K4	Prebold	land:SI-174
+SI.K5	Municipality of Preddvor	land:SI-095
+SI.K6	Municipality of Prevalje	land:SI-175
+SI.K7	Urban Municipality of Ptuj	land:SI-096
+SI.K8	Municipality of Ravne na Koroškem	land:SI-103
+SI.K9	Municipality of Razkrižje	land:SI-176
+SI.L1	Municipality of Ribnica	land:SI-104
+SI.L2	Municipality of Ribnica na Pohorju	land:SI-177
+SI.L3	Municipality of Ruše	land:SI-108
+SI.L4	Municipality of Šalovci	land:SI-033
+SI.L5	Municipality of Selnica ob Dravi	land:SI-178
+SI.L6	Municipality of Šempeter–Vrtojba	land:SI-183
+SI.L7	Sentjur	land:SI-120
+SI.L8	Municipality of Slovenska Bistrica	land:SI-113
+SI.L9	Municipality of Šmartno pri Litiji	land:SI-194
+SI.M1	Municipality of Sodražica	land:SI-179
+SI.M2	Municipality of Solčava	land:SI-180
+SI.M3	Municipality of Sveta Ana	land:SI-181
+SI.M4	Municipality of Sveti Andraž v Slovenskih Goricah	land:SI-182
+SI.M5	Municipality of Tabor	land:SI-184
+SI.M6	Municipality of Tišina	
+SI.M7	Municipality of Trnovska Vas	land:SI-185
+SI.M8	Municipality of Trzin	land:SI-186
+SI.M9	Municipality of Velika Polana	land:SI-187
+SI.N1	Municipality of Veržej	land:SI-188
+SI.N2	Municipality of Videm	land:SI-135
+SI.N3	Municipality of Vojnik	land:SI-139
+SI.N4	Municipality of Vransko	land:SI-189
+SI.N5	Municipality of Žalec	land:SI-190
+SI.N6	Municipality of Žetale	land:SI-191
+SI.N7	Municipality of Žirovnica	land:SI-192
+SI.N8	Municipality of Žužemberk	land:SI-193
+SI.N9	Municipality of Apače	land:SI-195
+SI.O1	Municipality of Cirkulane	
+SI.O2	Gorje	
+SI.O3	Municipality of Kostanjevica na Krki	
+SI.O4	Log–Dragomer	
+SI.O5	Municipality of Makole	
+SI.O6	Municipality of Mirna	
+SI.O7	Municipality of Mokronog–Trebelno	
+SI.O8	Municipality of Poljčane	
+SI.O9	Municipality of Rečica ob Savinji	
+SI.P1	Municipality of Renče–Vogrsko	
+SI.P2	Municipality of Šentrupert	
+SI.P3	Municipality of Šmarješke Toplice	
+SI.P4	Municipality of Središče ob Dravi	
+SI.P5	Municipality of Straža	
+SI.P6	Municipality of Sveta Trojica v Slovenskih Goricah	
+SI.P7	Municipality of Sveti Jurij v Slovenskih Goricah	
+SI.P8	Municipality of Sveti Tomaž	
+SI.P9	Municipality of Ankaran	
+SJ.21	Svalbard	
+SJ.22	Jan Mayen	
+SK.01	Banská Bystrica Region	land:SK-BC
+SK.02	Bratislava Region	land:SK-BL
+SK.03	Košice Region	land:SK-KI
+SK.04	Nitra Region	land:SK-NI
+SK.05	Prešov Region	land:SK-PV
+SK.06	Trenčín Region	land:SK-TC
+SK.07	Trnava Region	land:SK-TA
+SK.08	Žilina Region	land:SK-ZI
+SL.01	Eastern Province	land:SL-E
+SL.02	Northern Province	land:SL-N
+SL.03	Southern Province	land:SL-S
+SL.04	Western Area	land:SL-W
+SL.05	North West	
+SM.01	Acquaviva	land:SM-01
+SM.02	Chiesanuova	land:SM-02
+SM.03	Domagnano	land:SM-03
+SM.04	Faetano	land:SM-04
+SM.05	Fiorentino	land:SM-05
+SM.06	Borgo Maggiore	land:SM-06
+SM.07	San Marino	
+SM.08	Montegiardino	land:SM-08
+SM.09	Serravalle	land:SM-09
+SN.01	Dakar	land:SN-DK
+SN.03	Diourbel Region	land:SN-DB
+SN.05	Tambacounda	land:SN-TC
+SN.07	Thies	land:SN-TH
+SN.09	Fatick	land:SN-FK
+SN.10	Kaolack	land:SN-KL
+SN.11	Kolda	land:SN-KD
+SN.12	Ziguinchor	land:SN-ZG
+SN.13	Louga	land:SN-LG
+SN.14	Saint-Louis	land:SN-SL
+SN.15	Matam	land:SN-MT
+SN.16	Kaffrine	land:SN-KA
+SN.17	Kedougou	land:SN-KE
+SN.18	Sédhiou	land:SN-SE
+SO.01	Bakool	land:SO-BK
+SO.02	Banaadir	land:SO-BN
+SO.03	Bari	land:SO-BR
+SO.04	Bay	land:SO-BY
+SO.05	Galguduud	land:SO-GA
+SO.06	Gedo	land:SO-GE
+SO.07	Hiiraan	land:SO-HI
+SO.08	Middle Juba	land:SO-JD
+SO.09	Lower Juba	land:SO-JH
+SO.10	Mudug	land:SO-MU
+SO.12	Sanaag	
+SO.13	Middle Shabele	land:SO-SD
+SO.14	Lower Shabeelle	land:SO-SH
+SO.18	Nugaal	land:SO-NU
+SO.19	Togdheer	
+SO.20	Woqooyi Galbeed	
+SO.21	Awdal	
+SO.22	Sool	
+SR.10	Brokopondo District	land:SR-BR
+SR.11	Commewijne District	land:SR-CM
+SR.12	Coronie District	land:SR-CR
+SR.13	Marowijne District	land:SR-MA
+SR.14	Nickerie District	land:SR-NI
+SR.15	Para District	land:SR-PR
+SR.16	Paramaribo District	land:SR-PM
+SR.17	Saramacca District	land:SR-SA
+SR.18	Sipaliwini District	land:SR-SI
+SR.19	Wanica District	land:SR-WA
+SS.01	Central Equatoria	land:SS-EC
+SS.02	Eastern Equatoria	land:SS-EE
+SS.03	Jonglei	land:SS-JG
+SS.04	Lakes	land:SS-LK
+SS.05	Northern Bahr al Ghazal	land:SS-BN
+SS.06	Unity	land:SS-UY
+SS.07	Upper Nile	land:SS-NU
+SS.08	Warrap	land:SS-WR
+SS.09	Western Bahr al Ghazal	land:SS-BW
+SS.10	Western Equatoria	land:SS-EW
+ST.01	Príncipe	land:ST-P
+ST.02	São Tomé Island	land:ST-S
+SV.01	Ahuachapan	land:SV-AH
+SV.02	Cabanas	land:SV-CA
+SV.03	Chalatenango Department	land:SV-CH
+SV.04	Cuscatlan	land:SV-CU
+SV.05	La Libertad Department	land:SV-LI
+SV.06	La Paz Department	land:SV-PA
+SV.07	La Union	land:SV-UN
+SV.08	Morazan	land:SV-MO
+SV.09	San Miguel Department	land:SV-SM
+SV.10	San Salvador Department	land:SV-SS
+SV.11	Santa Ana Department	land:SV-SA
+SV.12	San Vicente Department	land:SV-SV
+SV.13	Sonsonate Department	land:SV-SO
+SV.14	Usulutan	land:SV-US
+SY.01	Al-Hasakah	land:SY-HA
+SY.02	Latakia	land:SY-LA
+SY.03	Quneitra	land:SY-QU
+SY.04	Raqqa	land:SY-RA
+SY.05	Suwayda	land:SY-SU
+SY.06	Daraa	land:SY-DR
+SY.07	Deir ez-Zor	land:SY-DY
+SY.08	Rif-dimashq	land:SY-RD
+SY.09	Aleppo	land:SY-HL
+SY.10	Hama	land:SY-HM
+SY.11	Homs	land:SY-HI
+SY.12	Idlib	land:SY-ID
+SY.13	Damascus Governorate	land:SY-DI
+SY.14	Tartus	land:SY-TA
+SZ.01	Hhohho Region	land:SZ-HH
+SZ.02	Lubombo Region	land:SZ-LU
+SZ.03	Manzini Region	land:SZ-MA
+SZ.04	Shiselweni	land:SZ-SH
+TD.01	Batha	land:TD-BA
+TD.02	Wadi Fira	land:TD-WF
+TD.05	Guéra	land:TD-GR
+TD.06	Kanem	land:TD-KA
+TD.07	Lac	land:TD-LC
+TD.08	Logone Occidental	land:TD-LO
+TD.09	Logone Oriental	land:TD-LR
+TD.12	Ouadaï	land:TD-OD
+TD.13	Salamat	land:TD-SA
+TD.14	Tandjilé	land:TD-TA
+TD.15	Chari-Baguirmi	land:TD-CB
+TD.16	Mayo-Kebbi Est	land:TD-ME
+TD.17	Moyen-Chari	land:TD-MC
+TD.18	Hadjer-Lamis	land:TD-HL
+TD.19	Mandoul	land:TD-MA
+TD.20	Mayo-Kebbi Ouest	land:TD-MO
+TD.21	N’Djaména	land:TD-ND
+TD.22	Barh el Gazel	land:TD-BG
+TD.23	Borkou	land:TD-BO
+TD.25	Sila	land:TD-SI
+TD.26	Tibesti	land:TD-TI
+TD.27	Ennedi-Est	
+TD.28	Ennedi-Ouest	
+TF.01	Saint-Paul-et-Amsterdam	land:TF-X1
+TF.02	Crozet	land:TF-X02
+TF.03	Kerguelen	land:TF-X01
+TF.04	Terre-Adélie	
+TF.05	Îles Éparses	land:TF-X03
+TG.22	Centrale	land:TG-C
+TG.23	Kara	land:TG-K
+TG.24	Maritime	land:TG-M
+TG.25	Plateaux	land:TG-P
+TG.26	Savanes	land:TG-S
+TH.01	Mae Hong Son	land:TH-58
+TH.02	Chiang Mai	land:TH-50
+TH.03	Chiang Rai	land:TH-57
+TH.04	Nan	land:TH-55
+TH.05	Lamphun	land:TH-51
+TH.06	Lampang	land:TH-52
+TH.07	Phrae	land:TH-54
+TH.08	Tak	land:TH-63
+TH.09	Sukhothai	land:TH-64
+TH.10	Uttaradit	land:TH-53
+TH.11	Kamphaeng Phet	land:TH-62
+TH.12	Phitsanulok	land:TH-65
+TH.13	Phichit	land:TH-66
+TH.14	Phetchabun	land:TH-67
+TH.15	Uthai Thani	land:TH-61
+TH.16	Nakhon Sawan	land:TH-60
+TH.17	Nong Khai	land:TH-43
+TH.18	Loei	land:TH-42
+TH.20	Sakon Nakhon	land:TH-47
+TH.22	Khon Kaen	land:TH-40
+TH.23	Kalasin	land:TH-46
+TH.24	Maha Sarakham	land:TH-44
+TH.25	Roi Et	land:TH-45
+TH.26	Chaiyaphum	land:TH-36
+TH.27	Nakhon Ratchasima	land:TH-30
+TH.28	Buriram	land:TH-31
+TH.29	Surin	land:TH-32
+TH.30	Si Sa Ket	land:TH-33
+TH.31	Narathiwat	land:TH-96
+TH.32	Chai Nat	land:TH-18
+TH.33	Sing Buri	land:TH-17
+TH.34	Lopburi	land:TH-16
+TH.35	Ang Thong	land:TH-15
+TH.36	Phra Nakhon Si Ayutthaya	land:TH-14
+TH.37	Saraburi	land:TH-19
+TH.38	Nonthaburi	land:TH-12
+TH.39	Pathum Thani	land:TH-13
+TH.40	Bangkok	land:TH-10
+TH.41	Phayao	land:TH-56
+TH.42	Samut Prakan	land:TH-11
+TH.43	Nakhon Nayok	land:TH-26
+TH.44	Chachoengsao	land:TH-24
+TH.46	Chon Buri	land:TH-20
+TH.47	Rayong	land:TH-21
+TH.48	Chanthaburi	land:TH-22
+TH.49	Trat	land:TH-23
+TH.50	Kanchanaburi	land:TH-71
+TH.51	Suphan Buri	land:TH-72
+TH.52	Ratchaburi	land:TH-70
+TH.53	Nakhon Pathom	land:TH-73
+TH.54	Samut Songkhram	land:TH-75
+TH.55	Samut Sakhon	land:TH-74
+TH.56	Phetchaburi	land:TH-76
+TH.57	Prachuap Khiri Khan	land:TH-77
+TH.58	Chumphon	land:TH-86
+TH.59	Ranong province	land:TH-85
+TH.60	Surat Thani	land:TH-84
+TH.61	Phang Nga	land:TH-82
+TH.62	Phuket	land:TH-83
+TH.63	Krabi	land:TH-81
+TH.64	Nakhon Si Thammarat	land:TH-80
+TH.65	Trang	land:TH-92
+TH.66	Phatthalung	land:TH-93
+TH.67	Satun	land:TH-91
+TH.68	Songkhla	land:TH-90
+TH.69	Pattani	land:TH-94
+TH.70	Yala	land:TH-95
+TH.72	Yasothon	land:TH-35
+TH.73	Nakhon Phanom	land:TH-48
+TH.74	Prachin Buri	land:TH-25
+TH.75	Ubon Ratchathani	land:TH-34
+TH.76	Udon Thani	land:TH-41
+TH.77	Amnat Charoen	land:TH-37
+TH.78	Mukdahan	land:TH-49
+TH.79	Nong Bua Lamphu	land:TH-39
+TH.80	Sa Kaeo	land:TH-27
+TH.81	Bueng Kan	land:TH-38
+TJ.01	Gorno-Badakhshan	land:TJ-GB
+TJ.02	Khatlon Province	land:TJ-KT
+TJ.03	Sughd	land:TJ-SU
+TJ.04	Dushanbe	
+TJ.RR	Republican Subordination	land:TJ-X01
+TK.A	Atafu	
+TK.F	Fakaofo	
+TK.N	Nukunonu	
+TL.AL	Aileu	land:TL-AL
+TL.AN	Ainaro	land:TL-AN
+TL.BA	Baucau	land:TL-BA
+TL.BO	Bobonaro	land:TL-BO
+TL.CO	Cova Lima	land:TL-CO
+TL.DI	Dili Municipality	land:TL-DI
+TL.ER	Ermera	land:TL-ER
+TL.LA	Lautém	land:TL-LA
+TL.LI	Liquiçá	land:TL-LI
+TL.MF	Manufahi	land:TL-MF
+TL.MT	Manatuto	land:TL-MT
+TL.OE	Oecusse	land:TL-OE
+TL.VI	Viqueque	land:TL-VI
+TM.01	Ahal	land:TM-A
+TM.02	Balkan	land:TM-B
+TM.03	Dasoguz	land:TM-D
+TM.04	Lebap	land:TM-L
+TM.05	Mary	land:TM-M
+TM.S	Ashgabat	
+TN.02	Kasserine Governorate	land:TN-42
+TN.03	Kairouan	land:TN-41
+TN.06	Jendouba Governorate	land:TN-32
+TN.14	Kef Governorate	land:TN-33
+TN.15	Mahdia Governorate	land:TN-53
+TN.16	Monastir Governorate	land:TN-52
+TN.17	Béja Governorate	land:TN-31
+TN.18	Bizerte Governorate	land:TN-23
+TN.19	Nabeul Governorate	land:TN-21
+TN.22	Siliana Governorate	land:TN-34
+TN.23	Sousse Governorate	land:TN-51
+TN.27	Ben Arous Governorate	land:TN-13
+TN.28	Medenine Governorate	land:TN-82
+TN.29	Gabès Governorate	land:TN-81
+TN.30	Gafsa	land:TN-71
+TN.31	Kebili Governorate	land:TN-73
+TN.32	Sfax Governorate	land:TN-61
+TN.33	Sidi Bouzid Governorate	land:TN-43
+TN.34	Tataouine	land:TN-83
+TN.35	Tozeur Governorate	land:TN-72
+TN.36	Tunis Governorate	land:TN-11
+TN.37	Zaghouan Governorate	land:TN-22
+TN.38	Ariana Governorate	
+TN.39	Manouba	land:TN-14
+TO.01	Haapai	land:TO-02
+TO.02	Tongatapu	land:TO-04
+TO.03	Vavau	land:TO-05
+TO.EU	ʻEua	land:TO-01
+TO.NI	Niuas	land:TO-03
+TR.02	Adıyaman Province	land:TR-02
+TR.03	Afyonkarahisar Province	land:TR-03
+TR.04	Ağrı	land:TR-04
+TR.05	Amasya	land:TR-05
+TR.07	Antalya	land:TR-07
+TR.08	Artvin	land:TR-08
+TR.09	Aydın	land:TR-09
+TR.10	Balıkesir	land:TR-10
+TR.11	Bilecik	land:TR-11
+TR.12	Bingöl	land:TR-12
+TR.13	Bitlis	land:TR-13
+TR.14	Bolu	land:TR-14
+TR.15	Burdur	land:TR-15
+TR.16	Bursa Province	land:TR-16
+TR.17	Canakkale	land:TR-17
+TR.19	Çorum	land:TR-19
+TR.20	Denizli	land:TR-20
+TR.21	Diyarbakır Province	land:TR-21
+TR.22	Edirne	land:TR-22
+TR.23	Elazığ	land:TR-23
+TR.24	Erzincan	land:TR-24
+TR.25	Erzurum	land:TR-25
+TR.26	Eskişehir	land:TR-26
+TR.28	Giresun	land:TR-28
+TR.31	Hatay	land:TR-31
+TR.32	Mersin	land:TR-33
+TR.33	Isparta	land:TR-32
+TR.34	Istanbul	land:TR-34
+TR.35	İzmir Province	land:TR-35
+TR.37	Kastamonu	land:TR-37
+TR.38	Kayseri	land:TR-38
+TR.39	Kırklareli	land:TR-39
+TR.40	Kırşehir	land:TR-40
+TR.41	Kocaeli	land:TR-41
+TR.43	Kütahya	land:TR-43
+TR.44	Malatya	land:TR-44
+TR.45	Manisa	land:TR-45
+TR.46	Kahramanmaraş	land:TR-46
+TR.48	Muğla	land:TR-48
+TR.49	Muş	land:TR-49
+TR.50	Nevşehir Province	land:TR-50
+TR.52	Ordu	land:TR-52
+TR.53	Rize Province	land:TR-53
+TR.54	Sakarya	land:TR-54
+TR.55	Samsun	land:TR-55
+TR.57	Sinop	land:TR-57
+TR.58	Sivas	land:TR-58
+TR.59	Tekirdağ	land:TR-59
+TR.60	Tokat Province	land:TR-60
+TR.61	Trabzon	land:TR-61
+TR.62	Tunceli	land:TR-62
+TR.63	Şanlıurfa	land:TR-63
+TR.64	Uşak	land:TR-64
+TR.65	Van	land:TR-65
+TR.66	Yozgat	land:TR-66
+TR.68	Ankara	land:TR-06
+TR.69	Gümüşhane Province	land:TR-29
+TR.70	Hakkâri	land:TR-30
+TR.71	Konya	land:TR-42
+TR.72	Mardin	land:TR-47
+TR.73	Niğde Province	land:TR-51
+TR.74	Siirt	land:TR-56
+TR.75	Aksaray	land:TR-68
+TR.76	Batman	land:TR-72
+TR.77	Bayburt Province	land:TR-69
+TR.78	Karaman	land:TR-70
+TR.79	Kırıkkale	land:TR-71
+TR.80	Şırnak	land:TR-73
+TR.81	Adana	land:TR-01
+TR.82	Çankırı	land:TR-18
+TR.83	Gaziantep	land:TR-27
+TR.84	Kars Province	land:TR-36
+TR.85	Zonguldak Province	land:TR-67
+TR.86	Ardahan	land:TR-75
+TR.87	Bartın	land:TR-74
+TR.88	Iğdır	land:TR-76
+TR.89	Karabük Province	land:TR-78
+TR.90	Kilis	land:TR-79
+TR.91	Osmaniye	land:TR-80
+TR.92	Yalova	land:TR-77
+TR.93	Düzce	land:TR-81
+TT.01	Borough of Arima	land:TT-ARI
+TT.03	Mayaro	land:TT-RCM
+TT.05	Port of Spain	land:TT-POS
+TT.10	San Fernando	land:TT-SFO
+TT.11	Tobago	land:TT-WTO
+TT.CHA	Chaguanas	land:TT-CHA
+TT.CTT	Couva-Tabaquite-Talparo	land:TT-CTT
+TT.DMN	Diego Martin Regional Corporation	land:TT-DMN
+TT.PED	Penal/Debe	land:TT-PED
+TT.PRT	Princes Town	land:TT-PRT
+TT.PTF	Point Fortin	land:TT-PTF
+TT.SGE	Sangre Grande Regional Corporation	land:TT-SGE
+TT.SIP	Siparia Regional Corporation	land:TT-SIP
+TT.SJL	San Juan/Laventille	land:TT-SJL
+TT.TUP	Tunapuna/Piarco	land:TT-TUP
+TV.FUN	Funafuti	
+TV.NIT	Niutao	
+TV.NKF	Nukufetau	
+TV.NKL	Nukulaelae	
+TV.NMA	Nanumea	
+TV.NMG	Nanumanga	
+TV.NUI	Nui	
+TV.VAI	Vaitupu	
+TW.01	Fujian	
+TW.02	Takao	
+TW.03	Taipei	
+TW.04	Taiwan	
+TZ.02	Pwani	land:TZ-19
+TZ.03	Dodoma	land:TZ-03
+TZ.04	Iringa	land:TZ-04
+TZ.05	Kigoma	land:TZ-08
+TZ.06	Kilimanjaro	land:TZ-09
+TZ.07	Lindi	land:TZ-12
+TZ.08	Mara	land:TZ-13
+TZ.09	Mbeya	land:TZ-14
+TZ.10	Morogoro	land:TZ-16
+TZ.11	Mtwara	land:TZ-17
+TZ.12	Mwanza	land:TZ-18
+TZ.13	Pemba North	land:TZ-06
+TZ.14	Ruvuma	land:TZ-21
+TZ.15	Shinyanga	land:TZ-22
+TZ.16	Singida	land:TZ-23
+TZ.17	Tabora	land:TZ-24
+TZ.18	Tanga	land:TZ-25
+TZ.19	Kagera	land:TZ-05
+TZ.20	Pemba South	land:TZ-10
+TZ.21	Zanzibar Central/South	land:TZ-11
+TZ.22	Zanzibar North	land:TZ-07
+TZ.23	Dar es Salaam Region	land:TZ-02
+TZ.24	Rukwa	land:TZ-20
+TZ.25	Zanzibar Urban/West	land:TZ-15
+TZ.26	Arusha	land:TZ-01
+TZ.27	Manyara	land:TZ-26
+TZ.28	Geita	
+TZ.29	Katavi	
+TZ.30	Njombe	
+TZ.31	Simiyu	
+TZ.32	Songwe	
+UA.01	Cherkasy	land:UA-71
+UA.02	Chernihiv Oblast	land:UA-74
+UA.03	Chernivtsi	land:UA-77
+UA.04	Dnipropetrovsk	land:UA-12
+UA.05	Donetsk	land:UA-14
+UA.06	Ivano-Frankivsk	land:UA-26
+UA.07	Kharkiv	land:UA-63
+UA.08	Kherson	land:UA-65
+UA.09	Khmelnytskyi	land:UA-68
+UA.10	Kirovohrad	land:UA-35
+UA.11	Crimea	land:UA-43
+UA.12	Kyiv City	land:UA-30
+UA.13	Kyiv Oblast	land:UA-32
+UA.14	Luhansk	land:UA-09
+UA.15	Lviv	land:UA-46
+UA.16	Mykolaiv	land:UA-48
+UA.17	Odesa	land:UA-51
+UA.18	Poltava	land:UA-53
+UA.19	Rivne Oblast	land:UA-56
+UA.20	Sevastopol City	land:UA-40
+UA.21	Sumy	land:UA-59
+UA.22	Ternopil	land:UA-61
+UA.23	Vinnytsia	land:UA-05
+UA.24	Volyn	land:UA-07
+UA.25	Zakarpattia	land:UA-21
+UA.26	Zaporizhzhia	land:UA-23
+UA.27	Zhytomyr Oblast	land:UA-18
+UG.C	Central Region	
+UG.E	Eastern Region	
+UG.N	Northern Region	
+UG.W	Western Region	
+UM.050	Baker Island	land:UM-81
+UM.100	Howland Island	land:UM-84
+UM.150	Jarvis Island	land:UM-86
+UM.200	Johnston Atoll	land:UM-67
+UM.250	Kingman Reef	
+UM.300	Midway Islands	land:UM-71
+UM.350	Navassa Island	land:UM-76
+UM.400	Palmyra Atoll	land:UM-95
+UM.450	Wake Island	land:UM-79
+US.AK	Alaska	land:US-AK
+US.AL	Alabama	land:US-AL
+US.AR	Arkansas	land:US-AR
+US.AZ	Arizona	land:US-AZ
+US.CA	California	land:US-CA
+US.CO	Colorado	land:US-CO
+US.CT	Connecticut	land:US-CT
+US.DC	District of Columbia	land:US-DC
+US.DE	Delaware	land:US-DE
+US.FL	Florida	land:US-FL
+US.GA	Georgia	land:US-GA
+US.HI	Hawaii	land:US-HI
+US.IA	Iowa	land:US-IA
+US.ID	Idaho	land:US-ID
+US.IL	Illinois	land:US-IL
+US.IN	Indiana	land:US-IN
+US.KS	Kansas	land:US-KS
+US.KY	Kentucky	land:US-KY
+US.LA	Louisiana	land:US-LA
+US.MA	Massachusetts	land:US-MA
+US.MD	Maryland	land:US-MD
+US.ME	Maine	land:US-ME
+US.MI	Michigan	land:US-MI
+US.MN	Minnesota	land:US-MN
+US.MO	Missouri	land:US-MO
+US.MS	Mississippi	land:US-MS
+US.MT	Montana	land:US-MT
+US.NC	North Carolina	land:US-NC
+US.ND	North Dakota	land:US-ND
+US.NE	Nebraska	land:US-NE
+US.NH	New Hampshire	land:US-NH
+US.NJ	New Jersey	land:US-NJ
+US.NM	New Mexico	land:US-NM
+US.NV	Nevada	land:US-NV
+US.NY	New York	land:US-NY
+US.OH	Ohio	land:US-OH
+US.OK	Oklahoma	land:US-OK
+US.OR	Oregon	land:US-OR
+US.PA	Pennsylvania	land:US-PA
+US.RI	Rhode Island	land:US-RI
+US.SC	South Carolina	land:US-SC
+US.SD	South Dakota	land:US-SD
+US.TN	Tennessee	land:US-TN
+US.TX	Texas	land:US-TX
+US.UT	Utah	land:US-UT
+US.VA	Virginia	land:US-VA
+US.VT	Vermont	land:US-VT
+US.WA	Washington	land:US-WA
+US.WI	Wisconsin	land:US-WI
+US.WV	West Virginia	land:US-WV
+US.WY	Wyoming	land:US-WY
+UY.01	Artigas	land:UY-AR
+UY.02	Canelones	land:UY-CA
+UY.03	Cerro Largo	land:UY-CL
+UY.04	Colonia	land:UY-CO
+UY.05	Durazno Department	land:UY-DU
+UY.06	Flores Department	land:UY-FS
+UY.07	Florida	land:UY-FD
+UY.08	Lavalleja	land:UY-LA
+UY.09	Maldonado	land:UY-MA
+UY.10	Montevideo Department	land:UY-MO
+UY.11	Paysandú Department	land:UY-PA
+UY.12	Río Negro Department	land:UY-RN
+UY.13	Rivera Department	land:UY-RV
+UY.14	Rocha Department	land:UY-RO
+UY.15	Salto Department	land:UY-SA
+UY.16	San José Department	land:UY-SJ
+UY.17	Soriano	land:UY-SO
+UY.18	Tacuarembó Department	land:UY-TA
+UY.19	Treinta y Tres Department	land:UY-TT
+UZ.01	Andijan Region	land:UZ-AN
+UZ.02	Bukhara	land:UZ-BU
+UZ.03	Fergana	land:UZ-FA
+UZ.05	Xorazm Region	land:UZ-XO
+UZ.06	Namangan	land:UZ-NG
+UZ.07	Navoiy Region	land:UZ-NW
+UZ.08	Qashqadaryo	land:UZ-QA
+UZ.09	Karakalpakstan	land:UZ-QR
+UZ.10	Samarqand Region	land:UZ-SA
+UZ.12	Surxondaryo Region	land:UZ-SU
+UZ.13	Tashkent	land:UZ-TK
+UZ.14	Tashkent Region	land:UZ-TO
+UZ.15	Jizzakh Region	land:UZ-JI
+UZ.16	Sirdaryo Region	land:UZ-SI
+VC.01	Charlotte Parish	land:VC-01
+VC.02	Saint Andrew Parish	land:VC-02
+VC.03	Saint David Parish	land:VC-03
+VC.04	Saint George Parish	land:VC-04
+VC.05	Saint Patrick Parish	land:VC-05
+VC.06	Grenadines Parish	land:VC-06
+VE.01	Amazonas	land:VE-Z
+VE.02	Anzoátegui	land:VE-B
+VE.03	Apure	land:VE-C
+VE.04	Aragua	land:VE-D
+VE.05	Barinas	land:VE-E
+VE.06	Bolívar	land:VE-F
+VE.07	Carabobo	land:VE-G
+VE.08	Cojedes	land:VE-H
+VE.09	Delta Amacuro	land:VE-Y
+VE.11	Falcón	land:VE-I
+VE.12	Guárico	land:VE-J
+VE.13	Lara	land:VE-K
+VE.14	Mérida	land:VE-L
+VE.15	Miranda	land:VE-M
+VE.16	Monagas	land:VE-N
+VE.17	Nueva Esparta	land:VE-O
+VE.18	Portuguesa	land:VE-P
+VE.19	Sucre	land:VE-R
+VE.20	Táchira	land:VE-S
+VE.21	Trujillo	land:VE-T
+VE.22	Yaracuy	land:VE-U
+VE.23	Zulia	land:VE-V
+VE.24	Dependencias Federales	land:VE-W
+VE.25	Distrito Federal	land:VE-A
+VE.26	Vargas	land:VE-X
+VI.010	Saint Croix Island	land:VI-X01
+VI.020	Saint John Island	land:VI-X03
+VI.030	Saint Thomas Island	land:VI-X02
+VN.01	Hanoi	land:VN-44
+VN.04	Cao Bằng Province	
+VN.08	Tuyen Quang	
+VN.11	Điện Biên Province	
+VN.12	Lai Châu Province	
+VN.14	Sơn La Province	
+VN.15	Lao Cai	
+VN.19	Thai Nguyen	
+VN.20	Lạng Sơn Province	land:VN-SG
+VN.22	Quảng Ninh	
+VN.24	Bac Ninh	land:VN-41
+VN.25	Phu Tho	
+VN.31	Hai Phong	
+VN.33	Hưng Yên Province	land:VN-37
+VN.37	Ninh Binh	land:VN-46
+VN.38	Thanh Hóa Province	
+VN.40	Nghệ An Province	
+VN.42	Hà Tĩnh Province	
+VN.44	Quang Tri	land:VN-HN
+VN.46	Thừa Thiên Huế Province	land:VN-31
+VN.48	Da Nang City	
+VN.51	Quang Ngai	
+VN.52	Gia Lai	land:VN-23
+VN.56	Khanh Hoa	
+VN.66	Dak Lak	land:VN-26
+VN.68	Lam Dong	land:VN-07
+VN.75	Dong Nai	land:VN-57
+VN.79	Ho Chi Minh City (HCMC)	land:VN-61
+VN.80	Tay Ninh	land:VN-63
+VN.82	Dong Thap	land:VN-67
+VN.86	Vinh Long	land:VN-70
+VN.91	An Giang	land:VN-72
+VN.92	Can Tho City	land:VN-71
+VN.96	Ca Mau	
+VU.07	Torba	land:VU-TOB
+VU.13	Sanma	land:VU-SAM
+VU.15	Tafea	land:VU-TAE
+VU.16	Malampa	land:VU-MAP
+VU.17	Penama	land:VU-PAM
+VU.18	Shefa	land:VU-SEE
+WF.98611	Alo	land:WF-AL
+WF.98612	Sigave	land:WF-SG
+WF.98613	Uvea	land:WF-UV
+WS.01	A'ana	land:WS-AA
+WS.02	Aiga-i-le-Tai	land:WS-AL
+WS.03	Atua	land:WS-AT
+WS.04	Fa'asaleleaga	land:WS-FA
+WS.05	Gaga'emauga	land:WS-GE
+WS.06	Va'a-o-Fonoti	land:WS-VF
+WS.07	Gaga'ifomauga	land:WS-GI
+WS.08	Palauli	land:WS-PA
+WS.09	Satupa'itea	land:WS-SA
+WS.10	Tuamasaga	land:WS-TU
+WS.11	Vaisigano	land:WS-VS
+XK.10096138	Ferizaj	
+XK.10096859	Gjakova	
+XK.10097357	Gjilan	
+XK.10097358	Mitrovica	
+XK.10097359	Pec	
+XK.10097360	Pristina	
+XK.10097361	Prizren	
+YE.01	Abyan Governorate	land:YE-AB
+YE.02	Aden	land:YE-AD
+YE.03	Al Mahrah Governorate	land:YE-MR
+YE.04	Muhafazat Hadramaout	land:YE-HD
+YE.05	Shabwah	land:YE-SH
+YE.08	Al Hudaydah	land:YE-HU
+YE.10	Al Mahwit Governorate	land:YE-MW
+YE.11	Dhamār	land:YE-DH
+YE.14	Ma’rib	land:YE-MA
+YE.15	Şa‘dah	land:YE-SD
+YE.16	Sanaa Governorate	land:YE-SN
+YE.18	Aḑ Ḑāli‘	land:YE-DA
+YE.19	Omran	land:YE-AM
+YE.20	Al Bayda	land:YE-BA
+YE.21	Al Jawf	land:YE-JA
+YE.22	Ḩajjah	land:YE-HJ
+YE.23	Ibb Governorate	land:YE-IB
+YE.24	Laḩij	land:YE-LA
+YE.25	Ta‘izz	land:YE-TA
+YE.26	Amanat Alasimah	land:YE-SA
+YE.27	Raymah	land:YE-RA
+YE.28	Soqatra	
+YT.97601	Acoua	
+YT.97602	Bandraboua	
+YT.97603	Bandrele	
+YT.97604	Bouéni	
+YT.97605	Chiconi	
+YT.97606	Chirongui	
+YT.97607	Dembeni	
+YT.97608	Dzaoudzi	
+YT.97609	Kani-Kéli	
+YT.97610	Koungou	
+YT.97611	Mamoudzou	
+YT.97612	Mtsamboro	
+YT.97613	M'Tsangamouji	
+YT.97614	Ouangani	
+YT.97615	Pamandzi	
+YT.97616	Sada	
+YT.97617	Tsingoni	
+ZA.02	KwaZulu-Natal	land:ZA-NL
+ZA.03	Free State	land:ZA-FS
+ZA.05	Eastern Cape	land:ZA-EC
+ZA.06	Gauteng	land:ZA-GT
+ZA.07	Mpumalanga	land:ZA-MP
+ZA.08	Northern Cape	land:ZA-NC
+ZA.09	Limpopo	land:ZA-LP
+ZA.10	North West	land:ZA-NW
+ZA.11	Western Cape	land:ZA-WC
+ZM.01	Western Province	land:ZM-01
+ZM.02	Central Province	land:ZM-02
+ZM.03	Eastern Province	land:ZM-03
+ZM.04	Luapula Province	land:ZM-04
+ZM.05	Northern Province	land:ZM-05
+ZM.06	North-Western	land:ZM-06
+ZM.07	Southern Province	land:ZM-07
+ZM.08	Copperbelt	land:ZM-08
+ZM.09	Lusaka Province	land:ZM-09
+ZM.10	Muchinga	
+ZW.01	Manicaland	land:ZW-MA
+ZW.02	Midlands Province	land:ZW-MI
+ZW.03	Mashonaland Central	land:ZW-MC
+ZW.04	Mashonaland East Province	land:ZW-ME
+ZW.05	Mashonaland West	land:ZW-MW
+ZW.06	Matabeleland North	land:ZW-MN
+ZW.07	Matabeleland South Province	land:ZW-MS
+ZW.08	Masvingo Province	land:ZW-MV
+ZW.09	Bulawayo	land:ZW-BU
+ZW.10	Harare	land:ZW-HA

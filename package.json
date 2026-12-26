@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "npm run db:local && vite",
     "build": "vite build",
-    "db:local": "wrangler d1 migrations apply CONTENT --local && wrangler d1 migrations apply GAME --local",
+    "db:local": "wrangler d1 migrations apply CONTENT --local && wrangler d1 migrations apply GAME --local && node data/load.mjs",
+    "db:full": "npm run db:local && data/build.sh .data",
     "types": "wrangler types worker/runtime.d.ts --include-env=false",
     "typecheck": "npm run types --silent && tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
     "test": "vitest run",

@@ -1,0 +1,136 @@
+# Points that the tests ask about, all over the world: the point, then a town's name
+# or the id of a sea, lake or region, then its country and time zone. data/sample.py
+# puts the towns around each of them in the committed sample, and test/world.test.ts
+# checks the answers against the ones here.
+
+# Cities: a click at the edge means the city, not the suburb whose dot is nearer.
+40.4165 -3.7026 | Madrid | Spain | Europe/Madrid
+40.45 -3.65 | Madrid | Spain | Europe/Madrid
+43.0731 -89.4012 | Madison | United States | America/Chicago
+-43.5333 172.6333 | Christchurch | New Zealand | Pacific/Auckland
+4.6097 -74.0818 | Bogotá | Colombia | America/Bogota
+35.6895 139.6917 | Tokyo | Japan | Asia/Tokyo
+-26.1849 -58.1731 | Formosa | Argentina | America/Argentina/Cordoba
+-1.2833 36.8167 | Nairobi | Kenya | Africa/Nairobi
+51.5074 -0.1278 | London | United Kingdom | Europe/London
+48.8566 2.3522 | Paris | France | Europe/Paris
+19.4326 -99.1332 | Mexico City | Mexico | America/Mexico_City
+-33.8688 151.2093 | Sydney | Australia | Australia/Sydney
+30.0444 31.2357 | Cairo | Egypt | Africa/Cairo
+6.5244 3.3792 | Lagos | Nigeria | Africa/Lagos
+55.7558 37.6173 | Moscow | Russia | Europe/Moscow
+39.9042 116.4074 | Beijing | China | Asia/Shanghai
+28.6139 77.2090 | Delhi | India | Asia/Kolkata
+-23.5505 -46.6333 | São Paulo | Brazil | America/Sao_Paulo
+64.1466 -21.9426 | Reykjavík | Iceland | Atlantic/Reykjavik
+21.3069 -157.8583 | Honolulu | United States | Pacific/Honolulu
+1.3521 103.8198 | Singapore | Singapore | Asia/Singapore
+41.0082 28.9784 | Istanbul | Turkey | Europe/Istanbul
+9.0320 38.7469 | Addis Ababa | Ethiopia | Africa/Addis_Ababa
+-12.0464 -77.0428 | Lima | Peru | America/Lima
+47.9077 106.8832 | Ulaanbaatar | Mongolia | Asia/Ulaanbaatar
+
+# Small and far away.
+-54.8019 -68.3030 | Ushuaia | Argentina | America/Argentina/Ushuaia
+78.2232 15.6267 | Longyearbyen | Svalbard and Jan Mayen | Arctic/Longyearbyen
+64.1814 -51.6941 | Nuuk | Greenland | America/Nuuk
+-51.6977 -57.8517 | Stanley | Falkland Islands | Atlantic/Stanley
+-15.9249 -5.7182 | Jamestown | Saint Helena | Atlantic/St_Helena
+-37.0676 -12.3116 | Edinburgh of the Seven Seas | Saint Helena | Atlantic/St_Helena
+-27.1500 -109.4300 | Hanga Roa | Chile | Pacific/Easter
+52.1936 -174.2006 | Atka | United States | America/Adak
+-25.0660 -130.1005 | Adamstown | Pitcairn | Pacific/Pitcairn
+41.9029 12.4534 | Vatican City | Vatican | Europe/Vatican
+43.7384 7.4246 | Monaco | Monaco | Europe/Monaco
+27.4728 89.6390 | Thimphu | Bhutan | Asia/Thimphu
+-8.5211 179.1983 | Funafuti | Tuvalu | Pacific/Funafuti
+-13.8333 -171.7667 | Apia | Samoa | Pacific/Apia
+-16.5000 179.9900 | sea:south-pacific-ocean | - | Etc/GMT-12
+18.0179 -76.8099 | Kingston | Jamaica | America/Jamaica
+34.5553 69.2075 | Kabul | Afghanistan | Asia/Kabul
+-19.0544 -169.9187 | Alofi | Niue | Pacific/Niue
+-40.4169 176.2967 | Weber | New Zealand | Pacific/Auckland
+
+# Nobody lives here: the region or the country answers.
+23.5000 13.0000 | land:LY-MQ | Libya | Africa/Tripoli
+23.0000 10.0000 | land:DZ-11 | Algeria | Africa/Algiers
+-24.5000 125.0000 | land:AU-WA | Australia | Australia/Perth
+75.0000 -40.0000 | land:GL-UO | Greenland | America/Nuuk
+72.0000 -40.0000 | land:GL-UO | Greenland | America/Nuuk
+-3.5000 -66.5000 | Juruá | Brazil | America/Manaus
+66.0000 110.0000 | Alakit | Russia | Asia/Yakutsk
+38.5000 82.5000 | Darya Boyi | China | Asia/Urumqi
+20.5000 51.0000 | land:SA-04 | Saudi Arabia | Asia/Riyadh
+-22.5000 134.0000 | land:AU-NT | Australia | Australia/Darwin
+80.0000 -80.0000 | land:CA-NU | Canada | America/Iqaluit
+
+# Antarctica and the poles.
+-90.0000 0.0000 | Amundsen-Scott South Pole Station | Antarctica | Antarctica/McMurdo
+90.0000 0.0000 | sea:arctic-ocean | - | Etc/GMT
+-77.8460 166.6760 | McMurdo Station | Antarctica | Antarctica/McMurdo
+-75.0000 80.0000 | land:AQ | Antarctica | Antarctica/Davis
+-82.0000 -60.0000 | sea:weddell-sea | - | Etc/GMT+4
+
+# Open sea, and both sides of the date line.
+-30.0000 80.0000 | sea:indian-ocean | - | Etc/GMT-5
+0.0000 -30.0000 | sea:south-atlantic-ocean | - | Etc/GMT+2
+35.0000 -40.0000 | sea:north-atlantic-ocean | - | Etc/GMT+3
+-30.0000 -120.0000 | sea:south-pacific-ocean | - | Etc/GMT+8
+30.0000 -179.9000 | sea:north-pacific-ocean | - | Etc/GMT+12
+30.0000 179.9000 | sea:north-pacific-ocean | - | Etc/GMT-12
+30.0000 180.0000 | sea:north-pacific-ocean | - | Etc/GMT+12
+-60.0000 -180.0000 | sea:south-pacific-ocean | - | Etc/GMT+12
+35.0000 18.0000 | sea:mediterranean-sea | - | Etc/GMT-1
+43.0000 34.0000 | sea:black-sea | - | Etc/GMT-2
+27.0000 51.5000 | sea:persian-gulf | - | Etc/GMT-3
+40.0000 135.0000 | sea:sea-of-japan | - | Etc/GMT-9
+12.0000 114.0000 | sea:south-china-sea | - | Etc/GMT-8
+25.0000 -90.0000 | sea:gulf-of-mexico | - | Etc/GMT+6
+58.0000 -85.0000 | sea:hudson-bay | - | Etc/GMT+6
+20.0000 38.5000 | sea:red-sea | - | Etc/GMT-3
+56.5000 3.0000 | sea:north-sea | - | Etc/GMT
+58.0000 20.0000 | sea:baltic-sea | - | Etc/GMT-1
+15.0000 -75.0000 | sea:caribbean-sea | - | Etc/GMT+5
+-82.0000 -170.0000 | sea:ross-sea | - | Etc/GMT+11
+
+# Lakes, and the sea that is a lake.
+47.7000 -87.5000 | sea:lake-superior | - | America/Detroit
+44.0000 -87.0000 | sea:lake-michigan | - | America/Detroit
+-1.0000 33.0000 | sea:lake-victoria | - | Africa/Kampala
+53.5000 108.0000 | sea:lake-baikal | - | Asia/Irkutsk
+42.0000 51.0000 | sea:caspian-sea | - | Asia/Aqtau
+-15.8000 -69.4000 | sea:lake-titicaca | - | America/Lima
+31.5000 35.5000 | sea:dead-sea | - | Asia/Amman
+13.1000 14.5000 | sea:lake-chad | - | Africa/Douala
+
+# Places whose status is disputed. The names are the ones GeoNames gives.
+44.9521 34.1024 | Simferopol | Ukraine | Europe/Simferopol
+44.6167 33.5254 | Sevastopol | Ukraine | Europe/Simferopol
+27.1253 -13.1625 | Laayoune | Western Sahara | Africa/El_Aaiun
+42.6727 21.1669 | Pristina | Kosovo | Europe/Belgrade
+25.0330 121.5654 | Taipei | Taiwan | Asia/Taipei
+31.9038 35.2034 | Ramallah | Palestinian Territory | Asia/Hebron
+31.5017 34.4668 | Gaza | Palestinian Territory | Asia/Gaza
+31.7690 35.2163 | Jerusalem | Israel | Asia/Jerusalem
+9.5600 44.0650 | Hargeisa | Somalia | Africa/Mogadishu
+35.1856 33.3823 | Nicosia | Cyprus | Asia/Nicosia
+35.3417 33.3192 | Kyrenia | Cyprus | Asia/Famagusta
+19.9026 -75.1000 | sea:caribbean-sea | - | Etc/GMT+5
+34.0837 74.7973 | Srinagar | India | Asia/Kolkata
+34.1526 77.5771 | Leh | India | Asia/Kolkata
+34.3700 73.4711 | Muzaffarābād | Pakistan | Asia/Karachi
+35.3000 79.3000 | land:aksai-chin | - | Asia/Urumqi
+35.6000 79.6000 | land:aksai-chin | - | Asia/Urumqi
+35.3390 78.8650 | land:aksai-chin | - | Asia/Urumqi
+31.7767 35.2342 | Jerusalem | - | Asia/Jerusalem
+33.2700 35.7700 | Majdal Shams | - | Asia/Jerusalem
+46.8403 29.6433 | Tiraspol | Moldova | Europe/Chisinau
+43.0015 41.0234 | Sokhumi | Georgia | Europe/Moscow
+42.2256 43.9700 | Ts’khinvali | Georgia | Asia/Tbilisi
+27.0960 93.6166 | Itanagar | India | Asia/Kolkata
+43.8000 145.5000 | Yuzhno-Kurilsk | Russia | Asia/Sakhalin
+16.8333 112.3333 | land:paracel-islands | - | Asia/Shanghai
+22.3193 114.1694 | Sham Shui Po | Hong Kong | Asia/Hong_Kong
+52.2000 104.3000 | Irkutsk | Russia | Asia/Irkutsk
+37.2400 131.8650 | sea:sea-of-japan | - | Etc/GMT-9
+35.4500 77.0000 | Goma | Pakistan | Asia/Karachi
