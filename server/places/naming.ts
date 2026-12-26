@@ -6,14 +6,15 @@ import type { LatLon } from '../../shared/types.js';
  * database has to be touched.
  */
 
-/** Names that are out of date or colonial in GeoNames, by place id. */
-const RENAMED: Record<string, { name: string; was: string }> = {
-  'gn:8640375': { name: 'Uluru', was: 'Ayers Rock' },
-  'gn:2028462': { name: 'Ulaanbaatar', was: 'Ulan Bator' },
-  'gn:57289': { name: 'Hargeisa', was: 'Hargeysa' },
+/** Names that are out of date or colonial in GeoNames, by place id, each with its article on the English Wikipedia. */
+const RENAMED: Record<string, { name: string; was: string; page: number }> = {
+  'gn:8640375': { name: 'Uluru', was: 'Ayers Rock', page: 133260 },
+  'gn:2028462': { name: 'Ulaanbaatar', was: 'Ulan Bator', page: 67397 },
+  'gn:57289': { name: 'Hargeisa', was: 'Hargeysa', page: 864284 },
 };
 
 export const nameOf = (placeId: string, name: string): string => RENAMED[placeId]?.name ?? name;
+export const pageOf = (placeId: string, page: number | null): number | null => RENAMED[placeId]?.page ?? page;
 /** The name it replaced, which is still a name people know the place by. */
 export const formerName = (placeId: string): string | undefined => RENAMED[placeId]?.was;
 

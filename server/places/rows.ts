@@ -2,7 +2,7 @@ import type { Photo } from '../../shared/pictures.js';
 import type { LatLon, Place } from '../../shared/types.js';
 import { countryName } from './countries.js';
 import type { Town } from './gazetteer.js';
-import { type DisputedArea, disputedAt, nameOf } from './naming.js';
+import { type DisputedArea, disputedAt, nameOf, pageOf } from './naming.js';
 
 /** One row of the places table: a place somebody has been to, or an area of the outlines. */
 export interface PlaceRow {
@@ -82,7 +82,7 @@ export const withoutCountry = <Row extends PlaceRow>(row: Row, { placeId }: Disp
 
 /** A row as the app speaks of it. Every row read from the table has to go through this. */
 export function settled<Row extends PlaceRow>(row: Row): Row {
-  const renamed = { ...row, name: nameOf(row.place_id, row.name) };
+  const renamed = { ...row, name: nameOf(row.place_id, row.name), page: pageOf(row.place_id, row.page) };
   const disputed = row.place_id.startsWith('gn:') ? disputedAt(row) : null;
   return disputed ? withoutCountry(renamed, disputed) : renamed;
 }
