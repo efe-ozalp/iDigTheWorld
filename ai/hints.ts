@@ -37,7 +37,8 @@ const sea = (name: string): string => (/^the /i.test(name) ? name : `the ${name}
 /** Where a hole must start to come out at the place. Worked out here, so it is always right. */
 export async function antipodeFacts(place: Place, ctx: Ctx): Promise<AntipodeFacts> {
   const start = antipode(place);
-  const { place: there } = await places.at(start, ctx);
+  // Only names are needed, so nobody waits for a photo and an article.
+  const { place: there } = await places.at(start, ctx, { wait: false });
   if (!there.isOcean) {
     const where = [there.name, there.country].filter(Boolean).join(', ');
     const km = distanceKm(there, start);
@@ -49,7 +50,7 @@ export async function antipodeFacts(place: Place, ctx: Ctx): Promise<AntipodeFac
     };
   }
   const ocean = sea(there.oceanName || there.name);
-  const coast = await places.nearestCoast(start, ctx).catch(() => null);
+  const coast = await places.nearestCoast(start, ctx, { wait: false }).catch(() => null);
   if (!coast) {
     const half = start.lat < 0 ? 'south' : 'north';
     return {

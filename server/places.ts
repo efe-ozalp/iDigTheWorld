@@ -99,7 +99,7 @@ export const places: PlaceModule = {
     return new Map(results.map((row) => [row.place_id, toPlace(settled(row))]));
   },
 
-  async nearestCoast({ lat, lon }, ctx) {
+  async nearestCoast({ lat, lon }, ctx, { wait = true } = {}) {
     const point = { lat, lon: wrap(lon) };
     const here = await locate(point, ctx);
     if (!('area' in here) || here.area.startsWith('land:')) return null;
@@ -119,10 +119,10 @@ export const places: PlaceModule = {
       // Only the sample may be loaded, and then most towns are missing. The shore still has a region.
       const found = town ? { town: { ...town, km: shore.km } } : await locate(shore, ctx);
       if ('area' in found && !found.area.startsWith('land:')) continue;
-      return { ...(await answer(await rowOf(found, ctx), shore, ctx, true)), distanceKm: Math.round(shore.km) };
+      return { ...(await answer(await rowOf(found, ctx), shore, ctx, wait)), distanceKm: Math.round(shore.km) };
     }
     if (!close) return null;
-    return { ...(await answer(await rowOf({ town: close }, ctx), close, ctx, true)), distanceKm: Math.round(close.km) };
+    return { ...(await answer(await rowOf({ town: close }, ctx), close, ctx, wait)), distanceKm: Math.round(close.km) };
   },
 
   async sources(placeId, topicPath, ctx) {
