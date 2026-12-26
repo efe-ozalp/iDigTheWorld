@@ -193,6 +193,14 @@ describe('joining two passports', () => {
 });
 
 describe('deleting a passport', () => {
+  it('finds the player’s rows in every table by an index, however big the table is', async () => {
+    for (const table of [...(await tablesAboutPlayers()), 'players']) {
+      const plan = await all<{ detail: string }>(`EXPLAIN QUERY PLAN DELETE FROM ${table} WHERE player_id = 1`);
+      expect(plan[0].detail, table).toMatch(/^SEARCH/);
+      for (const step of plan) expect(step.detail, table).not.toMatch(/^SCAN/);
+    }
+  });
+
   it('removes every row about the player from every table, on every device, and nobody else’s', async () => {
     const [player, neighbour] = [await newcomer(), await newcomer()];
     const tablet = new Visitor();

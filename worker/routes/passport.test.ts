@@ -255,11 +255,16 @@ describe('the passport key', () => {
     expect([await count('players'), await count('devices')]).toEqual(before);
   });
 
-  it('can be tried ten times an hour from one network, right or wrong', async () => {
+  it('can be wrong a hundred times an hour from one network, and right as often as a class needs', async () => {
     const visitor = await newcomer();
     const { key } = await body<{ key: string }>(await visitor.post('/api/player/key'));
     const school = from();
-    for (let i = 0; i < 10; i++) expect((await link(new Visitor(), newKey(), school)).status).toBe(404);
+    const tries = async (n: number, words: () => string) =>
+      (await Promise.all(Array.from({ length: n }, () => link(new Visitor(), words(), school)))).map((response) => response.status);
+    expect(new Set(await tries(99, newKey))).toEqual(new Set([404]));
+    expect(new Set(await tries(35, () => key))).toEqual(new Set([200]));
+    // Five more at once: one of them is the hundredth, and the others are too many.
+    expect((await tries(5, newKey)).sort()).toEqual([404, 429, 429, 429, 429]);
     const refused = await link(new Visitor(), key, school);
     expect(refused.status).toBe(429);
     expect(await body(refused)).toMatchObject({ error: 'rate_limited' });

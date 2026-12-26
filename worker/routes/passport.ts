@@ -1,5 +1,5 @@
 import { dayOf, HttpError, noContent, privateJson, readObject } from '../../server/http.js';
-import { limits } from '../../server/limits.js';
+import { limits, overLimit } from '../../server/limits.js';
 import type { Ctx, Route } from '../../server/modules.js';
 import { addSticker, clearCookie, identify, newToken, players } from '../../server/players.js';
 import type { LinkResponse, PassportResponse, PassportSticker, Player } from '../../shared/contracts.js';
@@ -11,7 +11,8 @@ import { deletePlayer, joinDevice } from './passport/join.js';
 import { makeKey, playerWithKey } from './passport/key.js';
 
 const HOUR = 3600;
-const KEY_TRIES_PER_HOUR = 10;
+/** Only wrong keys count, so a whole class can move its passports in one lesson. Guessing one of 2^66 this way is hopeless. */
+const WRONG_KEYS_PER_HOUR = 100;
 /** Far more stickers than an old browser passport could hold. */
 const MAX_IMPORT = 100;
 
@@ -88,12 +89,18 @@ export const passportRoutes: Route[] = [
     async handler(request, ctx) {
       const { key } = await readObject(request);
       if (typeof key !== 'string') throw new HttpError(400, 'bad_request');
-      if (!(await limits.take('link', await limits.network(request, ctx), KEY_TRIES_PER_HOUR, HOUR, ctx))) {
+      const network = await limits.network(request, ctx);
+      const refuse = () => {
         const retryAfter = HOUR - (Math.floor(ctx.now().getTime() / 1000) % HOUR);
-        throw new HttpError(429, 'rate_limited', { retryAfter });
-      }
+        return new HttpError(429, 'rate_limited', { retryAfter });
+      };
+      if (await overLimit('link', network, WRONG_KEYS_PER_HOUR, HOUR, ctx)) throw refuse();
       const into = await playerWithKey(key, ctx);
-      if (into === null) throw new HttpError(404, 'not_found');
+      if (into === null) {
+        // Of many wrong keys sent at once, those past the limit are refused here.
+        const counted = await limits.take('link', network, WRONG_KEYS_PER_HOUR, HOUR, ctx);
+        throw counted ? new HttpError(404, 'not_found') : refuse();
+      }
 
       const device = await identify(request, ctx);
       const token = device ? null : await newToken(request, ctx);

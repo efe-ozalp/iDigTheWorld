@@ -4,7 +4,14 @@ import type { Ctx } from '../../../server/modules.js';
 
 /** What is no longer needed, removed a little at a time so that nobody's dig has to wait for it. */
 
+/**
+ * How many rows go at once. D1 stops a query after 30 seconds and holds up
+ * everybody else until then. A player takes along the rows of seven other
+ * tables, so fewer of those: 500 with 40 stamps each, behind a million players
+ * who are kept, took 0.2 seconds in SQLite on a laptop.
+ */
 const BATCH = 2000;
+const PLAYER_BATCH = 500;
 /** With the three kinds below this stays under the 1,000 queries one run may make. The rest waits for tomorrow. */
 const MAX_BATCHES = 200;
 const DIG_DAYS = 30;
@@ -28,7 +35,7 @@ async function inBatches(what: string, sql: string, value: string | number, ctx:
   log.info(`cleanup.${what}`, { count });
 }
 
-export async function cleanUp(ctx: Ctx, batch = BATCH): Promise<void> {
+export async function cleanUp(ctx: Ctx, batch = BATCH, playerBatch = Math.min(batch, PLAYER_BATCH)): Promise<void> {
   await inBatches(
     'digs',
     'DELETE FROM digs WHERE dig_id IN (SELECT dig_id FROM digs WHERE day < ?1 LIMIT ?2)',
@@ -54,6 +61,6 @@ export async function cleanUp(ctx: Ctx, batch = BATCH): Promise<void> {
         LIMIT ?2)`,
     monthsBefore(ctx.now(), PLAYER_MONTHS),
     ctx,
-    batch,
+    playerBatch,
   );
 }
