@@ -1,4 +1,5 @@
 import type { LatLon, Place } from '../../shared/types';
+import { formatNumber, inSentence, t } from '../i18n';
 import { EARTH_DIAMETER_KM, formatCoords } from './geo';
 
 /** Where a piece of text came from, shown as a small "Source" line under it. */
@@ -54,8 +55,7 @@ export function buildFieldNotes({ travelled, swamKm, exit, place, facts, localTi
     sections.push({
       kind: 'summary',
       id: 'about',
-      // Seas and oceans take the article: "About the Indian Ocean".
-      heading: place.isOcean ? `About the ${place.name}` : `About ${place.name}`,
+      heading: t('common.notes.about', { place: inSentence(place.name, place.isOcean) }),
       text: place.summary,
       source: sourceOf(place.summaryUrl),
     });
@@ -63,22 +63,21 @@ export function buildFieldNotes({ travelled, swamKm, exit, place, facts, localTi
     sections.push({
       kind: 'summary',
       id: 'about',
-      heading: 'About this spot',
-      text: place
-        ? 'Nobody has written this place up yet, so the numbers below are all the notes there are.'
-        : 'Nothing could be looked up for this spot, so the numbers below are all the notes there are.',
+      heading: t('common.notes.about.spot'),
+      text: t(place ? 'common.notes.unwritten' : 'common.notes.unknown'),
     });
   }
 
   if (facts.length > 0) {
-    sections.push({ kind: 'facts', id: 'facts', heading: 'Did you know?', facts });
+    sections.push({ kind: 'facts', id: 'facts', heading: t('common.notes.facts'), facts });
   }
 
-  const rows = [{ label: travelled ? 'Distance travelled' : 'Tunnel ahead', value: `${EARTH_DIAMETER_KM.toLocaleString('en-US')} km` }];
-  if (swamKm !== undefined) rows.push({ label: 'Swim to shore', value: `${Math.round(swamKm).toLocaleString('en-US')} km` });
-  if (localTime) rows.push({ label: 'Local time', value: localTime });
-  rows.push({ label: 'Coordinates', value: formatCoords(exit) });
-  sections.push({ kind: 'rows', id: 'numbers', heading: 'By the numbers', rows });
+  const inKm = (km: number) => t('common.km', { km: formatNumber(km) });
+  const rows = [{ label: t(travelled ? 'common.notes.travelled' : 'common.notes.ahead'), value: inKm(EARTH_DIAMETER_KM) }];
+  if (swamKm !== undefined) rows.push({ label: t('common.notes.swim'), value: inKm(swamKm) });
+  if (localTime) rows.push({ label: t('common.notes.time'), value: localTime });
+  rows.push({ label: t('common.notes.coordinates'), value: formatCoords(exit) });
+  sections.push({ kind: 'rows', id: 'numbers', heading: t('common.notes.numbers'), rows });
 
   return sections;
 }

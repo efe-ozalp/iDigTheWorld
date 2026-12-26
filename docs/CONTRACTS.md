@@ -398,7 +398,7 @@ Owner: passport.
 | `GET /api/player/export` | | `PlayerExport` as a download | Private |
 | `DELETE /api/player` | `{ "confirm": true }` | 204 | Deletes every row about the player at once and clears the cookie |
 | `POST /api/player/key` | | `{ "key": "six words" }` | Shown once. Replaces any earlier key |
-| `POST /api/player/link` | `{ "key": "six words" }` | `LinkResponse` | 10 tries an hour per network. Creates nothing on failure (404) |
+| `POST /api/player/link` | `{ "key": "six words" }` | `LinkResponse` | 100 wrong keys an hour per network, then 429; right keys are not counted. Creates nothing on failure (404) |
 | `GET /api/passport` | `?stamps=<cursor>` | `PassportResponse` | Private |
 | `PATCH /api/passport/stickers/:id` | `{ "x": 0.4, "y": 0.5 }` | 204 | Clamped to `STICKER_BOUNDS`. The client waits for the drag to end |
 | `POST /api/passport/import` | `PassportImport` | `PassportResponse` | Creates the player if needed. Safe to repeat |
@@ -643,6 +643,9 @@ CREATE TABLE stamps (
   place_id TEXT NOT NULL,
   first_day TEXT NOT NULL,
   visits INTEGER NOT NULL DEFAULT 1,
+  name TEXT NOT NULL DEFAULT '',  -- these three are copied here, so a passport reads the same after `content` is rebuilt
+  country TEXT NOT NULL DEFAULT '',
+  is_ocean INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (player_id, place_id)
 ) WITHOUT ROWID;
 
@@ -685,6 +688,7 @@ CREATE TABLE daily_players (
   claimed_at INTEGER,
   PRIMARY KEY (day, player_id)
 ) WITHOUT ROWID;
+CREATE INDEX daily_players_by_player ON daily_players (player_id);
 
 CREATE TABLE card_reports (
   card_id TEXT NOT NULL,
@@ -693,6 +697,9 @@ CREATE TABLE card_reports (
   day TEXT NOT NULL,
   PRIMARY KEY (card_id, player_id)
 ) WITHOUT ROWID;
+CREATE INDEX card_reports_by_player ON card_reports (player_id);
+
+-- Every table with a player_id needs an index that starts with it, for joining and deleting. join.test.ts checks.
 
 CREATE TABLE counters (
   key TEXT PRIMARY KEY,           -- limit name plus player or salted network hash

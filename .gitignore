@@ -1,10 +1,14 @@
 # Dependencies and build output
 node_modules
 dist
+dist-*
 .wrangler
 worker/runtime.d.ts
 test-results
 playwright-report
+
+# Downloads for the full gazetteer
+.data/
 
 # Secrets: every .env file is ignored except the committed template
 .env

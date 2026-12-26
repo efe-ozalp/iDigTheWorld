@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Topic } from '../../shared/types';
+import { t } from '../i18n';
 
 /**
  * The cut-out objects that stand for the topics on the surface view.
@@ -39,8 +40,8 @@ const object = (file: string) => `/objects/${file}?v=${__BUILD_ID__}`;
 export const TOPIC_OBJECTS: Record<Topic, TopicObject> = {
   // Top centre, clear of the place name on its left.
   biosphere: {
-    name: 'Biosphere',
-    label: 'biosphere',
+    name: t('common.topic.biosphere'),
+    label: t('common.topic.biosphere.label'),
     image: object('land-biosphere.png'),
     oceanImage: object('water-biosphere.png'),
     position: { left: '48%', top: '6%', width: '19vw' },
@@ -50,8 +51,8 @@ export const TOPIC_OBJECTS: Record<Topic, TopicObject> = {
   },
   // Top right, under the two buttons.
   cuisine: {
-    name: 'Cuisine',
-    label: 'cuisine',
+    name: t('common.topic.cuisine'),
+    label: t('common.topic.cuisine.label'),
     image: object('cuisine.png'),
     position: { left: '78.5%', top: '13%', width: '12.5vw' },
     tilt: 6,
@@ -60,8 +61,8 @@ export const TOPIC_OBJECTS: Record<Topic, TopicObject> = {
   },
   // Middle of the right-hand side.
   history: {
-    name: 'History',
-    label: 'history',
+    name: t('common.topic.history'),
+    label: t('common.topic.history.label'),
     image: object('history.png'),
     position: { left: '79.5%', top: '48%', width: '15vw' },
     tilt: -5,
@@ -70,8 +71,8 @@ export const TOPIC_OBJECTS: Record<Topic, TopicObject> = {
   },
   // Lower centre right.
   culture: {
-    name: 'Culture',
-    label: 'culture',
+    name: t('common.topic.culture'),
+    label: t('common.topic.culture.label'),
     image: object('culture.png'),
     position: { left: '49%', bottom: '7%', width: '14vw' },
     tilt: 3,
