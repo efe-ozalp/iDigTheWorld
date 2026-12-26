@@ -4,7 +4,7 @@ The app answers "what is here?" from its own copy of the world, so no outside se
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Loads the committed sample into the local database if it is empty: every outline, and 16,854 towns |
+| `npm run dev` | Loads the committed sample into the local database if it is empty: every outline, and 16,865 towns |
 | `npm run db:full` | Downloads and loads every populated place on Earth. Needs about 3 GB of disk and 10 minutes, once. **Writes 5.2 million rows** |
 | `node data/load.mjs --full .data --sql .data/sql` | Writes the same rows as numbered `.sql` files for a remote database, and prints the command that sends them |
 | `data/build.sh .data outlines` | Also cuts `data/world` again, for when Natural Earth changes |
@@ -26,7 +26,9 @@ Python 3 and Node are all it needs. Loading twice changes nothing.
 
 ## Names and borders
 
-Towns, regions and countries are named as GeoNames names them, and seas as Natural Earth names them. Where the two disagree about a border, the town's own entry in GeoNames wins, and the outline only answers where there is no town. Four rules at the top of `outlines.py` say what happens to land whose status is disputed. Changing a name means changing it there, not in the database.
+Towns, regions and countries are named as GeoNames names them, and seas as Natural Earth names them. Where the two disagree about a border, the town's own entry in GeoNames wins, and the outline only answers where there is no town.
+
+`server/places/naming.ts` lists the exceptions: disputed areas that are shown without a country (the Golan Heights, East Jerusalem, Aksai Chin, the Paracel Islands), and names that replace the ones in GeoNames (Uluru, Ulaanbaatar, Hargeisa). It is applied whenever a place is read, so a change there needs no new load. The rules at the top of `outlines.py` do the same for land that Natural Earth itself gives to nobody, such as the Spratly Islands, and those do need `data/build.sh` to be run again.
 
 ## Limits
 
