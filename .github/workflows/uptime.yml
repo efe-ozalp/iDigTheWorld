@@ -1,0 +1,31 @@
+name: Uptime
+
+# Asks the site how it is, every 15 minutes. A failed run makes GitHub email
+# whoever last changed this schedule. Does nothing until the repository
+# variable UPTIME_URL holds the site's address, for example https://example.com
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: Is the site up?
+    if: vars.UPTIME_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # 200 means the database answers and today's sticker is live. Three tries, so one lost packet is not an alarm.
+      - run: |
+          for try in 1 2 3; do
+            status="$(curl --silent --output /dev/null --max-time 20 --write-out '%{http_code}' "${SITE%/}/api/health" || true)"
+            if [ "$status" = 200 ]; then exit 0; fi
+            echo "Try $try: status $status"
+            sleep 20
+          done
+          echo "::error title=The site is not well::/api/health did not answer 200. Open /api/admin/health to see which part."
+          exit 1
+        env:
+          SITE: ${{ vars.UPTIME_URL }}

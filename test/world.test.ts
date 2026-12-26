@@ -8,6 +8,7 @@ import { compose, tokensIn } from '../server/places/sources.js';
 import marine from '../src/data/marine.json';
 import { MOCK_DIGS } from '../src/data/mock.js';
 import { seaPlaceId } from '../src/lib/ocean.js';
+import { upstream } from '../server/upstream.js';
 import { testCtx, testEnv, Visitor } from './helpers.js';
 
 const POINTS = points
@@ -103,18 +104,18 @@ describe('the nearest coast', () => {
   });
 });
 
-/** Answers for Wikimedia, by a word in the address. Anything else is an error, as in a real outage. */
+/** Answers for Wikimedia, by a word in the address. Anything else gets no answer, as in a real outage. */
 function wikimedia(answers: Record<string, unknown>) {
   const asked: string[] = [];
-  vi.stubGlobal('fetch', async (input: RequestInfo | URL) => {
-    const url = decodeURIComponent(String(input instanceof Request ? input.url : input));
+  vi.spyOn(upstream, 'fetchJson').mockImplementation(async (address) => {
+    const url = decodeURIComponent(address);
     asked.push(url);
     const hit = Object.entries(answers).find(([words]) => words.split(' ').every((word) => url.includes(word)));
-    return hit ? Response.json(hit[1]) : new Response('busy', { status: 503 });
+    return hit ? hit[1] : null;
   });
   return asked;
 }
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => vi.restoreAllMocks());
 
 const TROMSO = { lat: 69.6489, lon: 18.9551 };
 const article = {

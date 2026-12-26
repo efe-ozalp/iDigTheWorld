@@ -21,14 +21,11 @@
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "noEmit": true,
-    "allowJs": true
+    "noEmit": true
   },
   "include": [
     "src",
     "shared",
-    "vite.config.ts",
-    "server/adapter.js",
-    "server/routes.ts"
+    "vite.config.ts"
   ]
 }
