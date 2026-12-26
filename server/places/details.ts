@@ -1,7 +1,7 @@
 import { describe, type Description } from '../../shared/describe.js';
 import { OCEAN_FALLBACK } from '../../shared/pictures.js';
 import type { Ctx } from '../modules.js';
-import { type Details, type PlaceRow, readDetails, readPlace } from './rows.js';
+import { type Details, type PlaceRow, readDetails, readPlace, storedDetails } from './rows.js';
 import { wikimediaFor } from './wikimedia.js';
 
 /**
@@ -21,6 +21,8 @@ const LEASE_MS = 25_000;
 /** How long a place is left alone after an attempt that found nothing because nobody answered. */
 const REST_MS = 25_000;
 const POLL_MS = 400;
+/** An admin waits longer than a player. */
+const LOOK_AGAIN_MS = 10_000;
 
 /** An ocean's article shows its ports, islands and birds. The bundled view of open water shows an ocean. */
 const OCEAN = /\bocean$/i;
@@ -38,9 +40,15 @@ type Found = Description & {
   ownWords: boolean;
 };
 
+/** The file pages of every photo an admin has banned. A short list. */
+export async function bannedPhotos(ctx: Ctx): Promise<Set<string>> {
+  const { results } = await ctx.env.CONTENT.prepare('SELECT page_url FROM banned_photos').all<{ page_url: string }>();
+  return new Set(results.map((row) => row.page_url));
+}
+
 async function fetchDetails(row: PlaceRow, ctx: Ctx): Promise<Found> {
   const kind = row.is_ocean ? 'water' : row.place_id.startsWith('gn:') ? 'town' : 'area';
-  const found = await describe({ ...row, kind }, wikimediaFor(ctx));
+  const found = await describe({ ...row, kind }, wikimediaFor(ctx), await bannedPhotos(ctx));
   const wider = await widerPlaces(row, ctx);
   /** The details of a wider place, fetched and stored for all its towns the first time one needs them. */
   let complete = found.complete;
@@ -71,7 +79,9 @@ interface Answer {
 /** Fetches and stores a place's details. */
 async function refresh(row: PlaceRow, ctx: Ctx): Promise<Answer> {
   const { complete, ownWords, page, wikidata, ...found } = await fetchDetails(row, ctx);
-  const before = readDetails(row);
+  // Hidden words are kept, so that they can be shown again. A banned photo is not.
+  const before = storedDetails(row);
+  if (before && row.photo_banned) before.photo = null;
   let details: Details = found;
   if (!complete) {
     // A bad day at Wikimedia must not cost a place the words or the picture it already has.
@@ -160,6 +170,15 @@ export async function ensureDetails(row: PlaceRow, ctx: Ctx, patienceMs = PATIEN
   if (patienceMs <= 0) return false;
 
   const { details, thin } = (await Promise.race([found, pause(patienceMs)])) ?? NOTHING;
-  if (details) row.details = JSON.stringify(details);
+  if (details) Object.assign(row, { details: JSON.stringify(details), photo_banned: 0 });
   return !thin;
+}
+
+/** Fetches a place again now, whatever is stored, and waits a while for it. */
+export async function lookAgain(placeId: string, ctx: Ctx): Promise<void> {
+  const row = await readPlace(ctx.env.CONTENT, placeId);
+  if (!row || !(await takeLease(row, ctx))) return;
+  const work = attempt(row, ctx);
+  ctx.waitUntil(work);
+  await Promise.race([work, pause(LOOK_AGAIN_MS)]);
 }

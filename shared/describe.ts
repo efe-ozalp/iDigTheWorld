@@ -1,4 +1,5 @@
-import { bestPicture, type Photo } from './pictures.js';
+import { bestPicture, type Photo, type PicturePage } from './pictures.js';
+import { unsuitableWord } from './suitable.js';
 import { openingOf } from './text.js';
 import type { LatLon } from './types.js';
 import * as wikipedia from './wikipedia.js';
@@ -30,7 +31,7 @@ export interface Description {
 const TOWN_KM = 40;
 
 /** Finds the article about a place and a free photograph that shows it, in two to five requests. */
-export async function describe(subject: Subject, get: wikipedia.Get): Promise<Description> {
+export async function describe(subject: Subject, get: wikipedia.Get, banned: ReadonlySet<string> = new Set()): Promise<Description> {
   const { name, region, country, kind } = subject;
   let complete = true;
   /** Notes when a source did not answer, and carries on without it. */
@@ -48,22 +49,25 @@ export async function describe(subject: Subject, get: wikipedia.Get): Promise<De
   const own = article;
   if (!article && kind === 'town') article = got(await wikipedia.openingNear(subject, get));
 
+  /** Photos that somebody has taken off the pages are never offered again. */
+  const allowed = (pages: PicturePage[] | null) => (pages ?? []).filter((page) => !banned.has(page.imageinfo?.[0]?.descriptionurl ?? ''));
+
   const photo = async (): Promise<Photo | null> => {
     const names = [name, region];
     if (article) {
-      const pages = got(await wikipedia.picturesIn(article.pageId, get)) ?? [];
+      const pages = allowed(got(await wikipedia.picturesIn(article.pageId, get)));
       const best = bestPicture(pages, names, { lead: article.lead, trusted: true, of: kind });
       if (best) return best;
     }
     if (kind === 'town') {
-      const near = bestPicture(got(await wikipedia.picturesNear(subject, get)) ?? [], names);
+      const near = bestPicture(allowed(got(await wikipedia.picturesNear(subject, get))), names);
       if (near) return near;
     }
     const terms = `"${name}" ${kind === 'town' ? region || country : ''}`.trim();
-    return bestPicture(got(await wikipedia.picturesNamed(terms, get)) ?? [], [name], { of: kind });
+    return bestPicture(allowed(got(await wikipedia.picturesNamed(terms, get))), [name], { of: kind });
   };
 
-  const { summary, facts } = article ? openingOf(article.text) : { summary: '', facts: [] };
+  const { summary, facts } = article ? openingOf(article.text, (sentence) => !unsuitableWord(sentence)) : { summary: '', facts: [] };
   const picture = await photo();
   return {
     summary,

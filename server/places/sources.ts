@@ -1,3 +1,4 @@
+import { unsuitableWord } from '../../shared/suitable.js';
 import type { Topic } from '../../shared/types.js';
 import * as wikipedia from '../../shared/wikipedia.js';
 import type { Ctx, SourceText } from '../modules.js';
@@ -170,9 +171,19 @@ interface Text {
   body: string;
 }
 
+/** The text without the sentences that have no place on a page for children. Anyone can edit an article. */
+const suitable = (text: string) =>
+  unsuitableWord(text)
+    ? text
+        .split('\n')
+        .map((paragraph) => paragraph.split(/(?<=[.!?。])\s+/).filter((sentence) => !unsuitableWord(sentence)).join(' '))
+        .filter(Boolean)
+        .join('\n')
+    : text;
+
 async function store(placeId: string, texts: readonly Text[], ctx: Ctx): Promise<void> {
   const db = ctx.env.CONTENT;
-  const full = texts.filter((t) => t.body.length > 60);
+  const full = texts.map((t) => ({ ...t, body: suitable(t.body) })).filter((t) => t.body.length > 60);
   if (full.length === 0) return;
   const now = ctx.now().getTime();
   await db.batch(
@@ -306,6 +317,7 @@ async function read(wanted: readonly [placeId: string, topic: string][], ctx: Ct
   const { results } = await ctx.env.CONTENT.prepare(
     `SELECT s.* FROM json_each(?1) want
        JOIN sources s ON s.place_id = want.value ->> 0 AND s.topic = want.value ->> 1
+      WHERE s.place_id NOT IN (SELECT place_id FROM hidden_texts)
       ORDER BY want.key, s.site, s.lang <> 'en', s.source_id`,
   )
     .bind(JSON.stringify(wanted))
