@@ -88,8 +88,8 @@ describe('router', () => {
 
   it('turns away a flood from one network', async () => {
     const from = (ip: string) => call('/api/things/a/open', { headers: { 'CF-Connecting-IP': ip } });
-    const statuses = await Promise.all(Array.from({ length: 450 }, () => from('198.51.100.9').then((r) => r.status)));
-    expect(statuses.filter((status) => status === 200).length).toBeGreaterThanOrEqual(400);
+    const statuses = await Promise.all(Array.from({ length: 2050 }, () => from('198.51.100.9').then((r) => r.status)));
+    expect(statuses.filter((status) => status === 200).length).toBeGreaterThanOrEqual(2000);
     const refused = await from('198.51.100.9');
     expect(refused.status).toBe(429);
     expect(refused.headers.get('Retry-After')).toBe('10');

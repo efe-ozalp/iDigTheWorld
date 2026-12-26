@@ -22,6 +22,8 @@ const MAX_IN_FLIGHT = 3;
 /** When told to slow down without being told for how long: their own advice, doubled each time. */
 const FIRST_PAUSE_MS = 5_000;
 const LONGEST_GUESS_MS = 5 * 60_000;
+/** The pause is stored, so one absurd Retry-After must not be able to stop us for days. */
+const LONGEST_PAUSE_MS = 60 * 60_000;
 /** A caller that vanished without handing its turn back loses it after this. */
 const LEASE_GRACE_MS = 1_000;
 /** Counts are written down this often, not on every call. */
@@ -147,7 +149,7 @@ export class Governor extends DurableObject<Env> {
   #pause(askedMs: number | undefined): void {
     const guess = Math.min(LONGEST_GUESS_MS, FIRST_PAUSE_MS * 2 ** this.#refusalsInARow);
     this.#refusalsInARow += 1;
-    this.#pausedUntil = Math.max(this.#pausedUntil, Date.now() + (askedMs ?? guess));
+    this.#pausedUntil = Math.max(this.#pausedUntil, Date.now() + Math.min(LONGEST_PAUSE_MS, askedMs ?? guess));
     this.ctx.storage.kv.put('pausedUntil', this.#pausedUntil);
   }
 

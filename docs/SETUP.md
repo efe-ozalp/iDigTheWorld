@@ -130,7 +130,7 @@ gh secret set CLOUDFLARE_ACCOUNT_ID
 1. Merge the pull request with the ids from part 2.
 2. On GitHub, open **Actions > Deploy** and watch it. It runs every check, updates the databases, deploys, and asks the new version whether it is well. The address is on the **Staging** job.
 3. Open the address and dig somewhere.
-4. Open `/api/health` at the same address. `"db": true` is good. `"dailyLive"` stays false, and the answer stays 503, until the sticker schedule has its first day.
+4. Open `/api/health` at the same address. It answers 503 with `"ok": false` until the sticker schedule has its first day, which is normal on a first deploy. The next step tells you whether the database is well.
 5. Look at the admin health page, which needs the token. The first command waits for you to paste it, without showing it:
 
    ```

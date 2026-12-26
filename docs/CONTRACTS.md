@@ -859,7 +859,7 @@ An agent edits only its own files. If it needs a change elsewhere, it says so in
 Rules that prevent clashes:
 
 - Each agent registers its routes in its own `worker/routes/<name>.ts`, which already exists.
-- `api/`, `server/routes.ts`, `server/adapter.js`, `server.js` and `app.yaml` are the hackathon server and are being deleted: `api/geocode.ts` by data, `api/card.ts` by AI, the rest by platform. New handlers never go in `api/`.
+- `api/` is what is left of the hackathon server: `api/geocode.ts` goes with the data work and `api/card.ts` with the AI work. New handlers never go in `api/`.
 - `src/styles/app.css` and `tokens.css` are shared. Add new rules to your own stylesheet and change an old rule only when you must.
 - Migration numbers: passport 0100 to 0199, sticker 0200 to 0299, AI 0300 to 0399, data 0400 to 0499.
 - New text on screen goes through `t('key')`, in the message file named after your area in `src/i18n/en/`. The data agent moves the older strings over.
