@@ -44,8 +44,16 @@ function offsetFrom(centre: Spot, spot: Spot, height: number): { x: number; y: n
 
 async function clickAt(page: Page, dx: number, dy: number): Promise<Spot> {
   const box = (await page.locator('.globe canvas').boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2 + dx, box.y + box.height / 2 + dy);
-  await page.mouse.click(box.x + box.width / 2 + dx, box.y + box.height / 2 + dy);
+  const [x, y] = [box.x + box.width / 2 + dx, box.y + box.height / 2 + dy];
+  const waiting = page.getByText('Click anywhere on the globe to set down your explorer');
+  // The globe looks for the mouse a few times a second, and takes a click only where it has seen the mouse resting.
+  // A person rests there without trying. On a busy machine it can still miss one, and then the page goes on waiting.
+  for (let tries = 0; tries < 3; tries++) {
+    await page.mouse.move(x, y);
+    await page.waitForTimeout(300);
+    await page.mouse.click(x, y);
+    if (await waiting.waitFor({ state: 'hidden', timeout: 3000 }).then(() => true, () => false)) break;
+  }
   await expect(page.getByRole('button', { name: 'Dig!' })).toBeVisible({ timeout: 25_000 });
   // The field notes give the spot's coordinates, rolled up or not.
   const notes = page.getByRole('region', { name: 'Field notes', includeHidden: true });
