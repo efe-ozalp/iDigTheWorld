@@ -125,7 +125,7 @@ describe('the nearest coast', () => {
     ['the North Pole', 90, 0, 500, 900],
     ['Lake Victoria', -1, 33, 20, 160],
   ])('from %s', async (_, lat, lon, least, most) => {
-    const coast = await places.nearestCoast({ lat, lon }, testCtx());
+    const coast = await places.nearestCoast({ lat, lon }, testCtx(), { wait: false });
     expect(coast!.place.isOcean).toBe(false);
     expect(coast!.distanceKm).toBeGreaterThanOrEqual(least);
     expect(coast!.distanceKm).toBeLessThanOrEqual(most);
@@ -230,14 +230,17 @@ describe('words and pictures', () => {
     const spot = { lat: 69.6489, lon: 18.9551 };
     await testEnv.CONTENT.prepare("UPDATE places SET details = NULL, fetched_at = NULL, trying_until = NULL, rest_until = NULL WHERE name = 'Tromsø'").run();
     // The words come, and then the queue is full.
-    wikimedia({ exintro: pages(article) });
+    // Work that earlier tests left running may still ask about other places.
+    const aboutTromso = (asked: string[]) => asked.filter((url) => /30895|Troms/.test(url));
+    const first = wikimedia({ exintro: pages(article) });
     const early = await places.at(spot, testCtx());
+    expect(aboutTromso(first)).not.toEqual([]);
     expect(early).toMatchObject({ thin: true, place: { photoUrl: '' } });
     expect(early.place.summary).not.toBe('');
     // Still thin for whoever comes next, without another try.
     const asked = wikimedia({ exintro: pages(article), 'generator=images': pages(picture('Harbour.jpg', 'CC BY-SA 4.0')) });
     expect((await places.at(spot, testCtx())).thin).toBe(true);
-    expect(asked).toEqual([]);
+    expect(aboutTromso(asked)).toEqual([]);
     // Eleven minutes later it is made good.
     const later = testCtx(new Date(Date.now() + 11 * 60_000));
     await places.at(spot, later);
