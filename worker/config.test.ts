@@ -9,7 +9,7 @@ interface Settings {
   d1_databases: Binding[];
   r2_buckets: Binding[];
   durable_objects: { bindings: { name: string }[] };
-  ratelimits: { name: string; namespace_id: string }[];
+  ratelimits: { name: string; namespace_id: string; simple: { limit: number; period: number } }[];
   secrets: { required: string[] };
   previews: Settings;
 }
@@ -37,6 +37,12 @@ describe('wrangler.jsonc', () => {
   it('gives every environment the same bindings', () => {
     for (const [name, settings] of Object.entries(environments)) {
       expect(bindings(settings), name).toEqual(['ART', 'CONTENT', 'FLOOD', 'GAME', 'GOVERNOR']);
+    }
+  });
+
+  it('lets a whole school play from one address, everywhere', () => {
+    for (const [name, settings] of Object.entries(environments)) {
+      expect(settings.ratelimits.map((limit) => limit.simple), name).toEqual([{ limit: 2000, period: 10 }]);
     }
   });
 
