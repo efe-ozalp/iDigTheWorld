@@ -458,7 +458,7 @@ interface PlayerExport {
 | `GET /api/admin/reports` | `{ reports, takenDownByOneReport: { today, limit } }`: the 100 cards reported last, and how many cards a single `unkind` report has taken down today (AI) |
 | `POST /api/admin/cards/:id` `{ action }` | `rewrite`, `restore` or `retire` (AI) |
 | `POST /api/admin/cards` `{ action: 'restore', cardIds }` | Puts up to 100 cards back in one call and clears their reports. Answers `{ restored, skipped }`; a card without a text is skipped (AI) |
-| `GET /api/admin/health` | Database, job, Wikimedia, model and spending status (platform) |
+| `GET /api/admin/health` | Database, job, Wikimedia, model and spending status, and `warnings`: no sticker today, or fewer than 3 of the coming days ready (platform) |
 
 ### `GET /api/health`
 
