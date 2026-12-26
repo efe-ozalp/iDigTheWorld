@@ -27,6 +27,8 @@ export type CardResult =
 
 /** A little over the longest the server takes to write a card and check it. */
 const CARD_TIMEOUT_MS = 50_000;
+/** The longest anybody looks at the waiting page, however many requests are behind it. */
+const READER_WAIT_MS = 25_000;
 /** The longest wait before asking again when somebody else's card is still being written. */
 const MAX_RETRY_WAIT_MS = 10_000;
 
@@ -87,6 +89,17 @@ function remember(key: string, result: CardResult): CardResult {
 
 const post = (body: CardRequest) => api.post<CardResponse | null>('/api/card', body, CARD_TIMEOUT_MS);
 
+/** An answer, or the stand-in when the reader has waited long enough. The answer is still kept for the next time. */
+function inTime(answer: Promise<CardResult>, standIn: () => CardResult): Promise<CardResult> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(standIn()), READER_WAIT_MS);
+    void answer.then((result) => {
+      clearTimeout(timer);
+      resolve(result);
+    });
+  });
+}
+
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** The stand-in when the server cannot help: the opening of the encyclopedia text. */
@@ -97,11 +110,13 @@ function summaryOf(place: Place, grounding: string): CardResult {
     : { kind: 'summary', text: `Nothing more has been written about ${place.name} yet.` };
 }
 
+const openingsPath = (placeId: string) => `/api/cards?placeId=${encodeURIComponent(placeId)}`;
+
 /** Fetches the opening cards already stored for a place, once. */
 function loadOpenings(placeId: string): Promise<void> {
   let loading = openings.get(placeId);
   if (!loading) {
-    loading = api.get<CardsResponse>(`/api/cards?placeId=${encodeURIComponent(placeId)}`).then((answer) => {
+    loading = api.get<CardsResponse>(openingsPath(placeId)).then((answer) => {
       // Not kept when it failed, so the next visit tries again.
       if (!answer.ok) openings.delete(placeId);
       else if (Array.isArray(answer.data?.cards)) {
@@ -131,7 +146,8 @@ async function ask(place: Place, placeId: string, topicPath: readonly string[], 
 
 /**
  * The card for a place and a trail of topics. Never rejects: when no card can
- * be had, it resolves with the encyclopedia's own words instead.
+ * be had, or none has come after 25 seconds, it resolves with the
+ * encyclopedia's own words instead.
  */
 export function getCard(place: Place, topicPath: readonly string[], grounding: string): Promise<CardResult> {
   const { placeId } = place;
@@ -148,7 +164,7 @@ export function getCard(place: Place, topicPath: readonly string[], grounding: s
       .finally(() => asked.delete(key));
     asked.set(key, pending);
   }
-  return pending;
+  return inTime(pending, () => summaryOf(place, grounding));
 }
 
 /** Gets the opening card of each topic ready, so it is there when its object is clicked. */
@@ -179,7 +195,11 @@ export async function reportCard(card: WrittenCard, reason: CardReport['reason']
   const answer = await api.post<null>('/api/card/report', body);
   if (!answer.ok) return answer.status === 401 ? 'no_player' : 'failed';
   answers.delete(keyFor(card.placeId, card.topicPath));
-  openings.delete(card.placeId);
+  // The browser may keep the list this card came in for five minutes. Asking past that copy replaces it.
+  const fresh = fetch(openingsPath(card.placeId), { cache: 'reload', signal: AbortSignal.timeout(8000) })
+    .then(() => {}, () => {})
+    .finally(() => openings.delete(card.placeId));
+  openings.set(card.placeId, fresh);
   return 'sent';
 }
 

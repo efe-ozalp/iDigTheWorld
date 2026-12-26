@@ -22,7 +22,7 @@ export const cards = {
 
   'cards.extract': 'From the encyclopedia',
   'cards.extractNote': 'No card could be written for this one, so these are {site}’s own words.',
-  'cards.summaryNote': 'The card could not be fetched, so here is the encyclopedia’s entry for {place}. Close the card and open it again to retry.',
+  'cards.summaryNote': 'The card has not arrived, so here is the encyclopedia’s entry for {place}. Close the card and open it again to retry.',
   'cards.source': 'Source:',
 
   'cards.report': 'Something wrong with this card?',

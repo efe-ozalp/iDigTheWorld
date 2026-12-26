@@ -30,6 +30,7 @@ const card = (...topicPath: string[]): WrittenCard => ({
 
 interface Call {
   path: string;
+  cache?: string;
   body: { topicPath?: string[]; ahead?: boolean } | null;
 }
 type Answer = Response | Promise<Response>;
@@ -49,7 +50,7 @@ beforeEach(async () => {
   calls = [];
   answer = ({ path }) => (path.startsWith('/api/cards') ? json({ cards: [] }) : json({ error: 'unavailable' }, 500));
   vi.stubGlobal('fetch', async (path: string, init: RequestInit) => {
-    const call: Call = { path, body: init.body ? JSON.parse(String(init.body)) : null };
+    const call: Call = { path, cache: init.cache, body: init.body ? JSON.parse(String(init.body)) : null };
     calls.push(call);
     return answer(call);
   });
@@ -132,6 +133,31 @@ test('waits and asks once more when somebody else’s card is nearly done', asyn
   expect((await asked).kind).toBe('card');
 });
 
+test('nobody waits longer than 25 seconds, and a late card is there the next time', async () => {
+  let finish!: (response: Response) => void;
+  answer = ({ path }) => (path.startsWith('/api/cards') ? json({ cards: [] }) : new Promise((resolve) => (finish = resolve)));
+  ai.prefetchCards(MADRID, ['history'], '');
+  await vi.advanceTimersByTimeAsync(3000);
+  let shown: unknown;
+  void ai.getCard(MADRID, ['history'], '').then((result) => (shown = result));
+  await vi.advanceTimersByTimeAsync(20_000);
+  // The request made ahead is declined, so another one starts. The clock does not start again.
+  finish(new Response(null, { status: 204 }));
+  await vi.advanceTimersByTimeAsync(4900);
+  expect(posts()).toEqual([
+    ['history', true],
+    ['history', false],
+  ]);
+  expect(shown).toBeUndefined();
+  await vi.advanceTimersByTimeAsync(200);
+  expect(shown).toMatchObject({ kind: 'summary' });
+
+  finish(json({ card: card('history') }));
+  await settle();
+  expect((await ai.getCard(MADRID, ['history'], '')).kind).toBe('card');
+  expect(posts()).toHaveLength(2);
+});
+
 test('an encyclopedia card is passed on as what it is, and asked for again next time', async () => {
   const encyclopedia = { placeId: MADRID.placeId!, topicPath: ['history'], title: 'Madrid', text: 'The words.', source: card('history').sources[0] };
   answer = () => json({ encyclopedia, reason: 'failed' } satisfies CardResponse);
@@ -163,7 +189,9 @@ test('a reported card is forgotten, so its replacement is fetched', async () => 
   answer = ({ path }) => (path === '/api/card/report' ? new Response(null, { status: 204 }) : json({ card: card('history') }));
   await ai.getCard(MADRID, ['history'], '');
   expect(await ai.reportCard(card('history'), 'wrong')).toBe('sent');
-  expect(calls.at(-1)!.body).toEqual({ cardId: 'a'.repeat(32), reason: 'wrong' });
+  expect(calls.at(-2)!.body).toEqual({ cardId: 'a'.repeat(32), reason: 'wrong' });
+  // The list it came in is fetched past the browser's own copy, which may be five minutes old.
+  expect(calls.at(-1)).toMatchObject({ path: '/api/cards?placeId=gn%3A3117735', cache: 'reload' });
   await ai.getCard(MADRID, ['history'], '');
   expect(posts()).toHaveLength(2);
 
