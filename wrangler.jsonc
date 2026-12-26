@@ -50,8 +50,8 @@
   "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art-dev" }],
   "durable_objects": { "bindings": [{ "name": "GOVERNOR", "class_name": "Governor" }] },
   // How much one network may send in 10 seconds before it counts as a flood.
-  // A classroom of 30 digging hard sends about 200.
-  "ratelimits": [{ "name": "FLOOD", "namespace_id": "4101", "simple": { "limit": 400, "period": 10 } }],
+  // A classroom of 30 digging hard sends about 200, and a whole school can share one address.
+  "ratelimits": [{ "name": "FLOOD", "namespace_id": "4101", "simple": { "limit": 2000, "period": 10 } }],
 
   "env": {
     // ---------- Staging ----------
@@ -78,7 +78,7 @@
       ],
       "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art-staging" }],
       "durable_objects": { "bindings": [{ "name": "GOVERNOR", "class_name": "Governor" }] },
-      "ratelimits": [{ "name": "FLOOD", "namespace_id": "4102", "simple": { "limit": 400, "period": 10 } }],
+      "ratelimits": [{ "name": "FLOOD", "namespace_id": "4102", "simple": { "limit": 2000, "period": 10 } }],
 
       // One temporary copy of the app per pull request. They share a pair of
       // databases that nothing else uses, so an unfinished branch can break
@@ -92,7 +92,7 @@
         ],
         "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art-preview" }],
         "durable_objects": { "bindings": [{ "name": "GOVERNOR", "class_name": "Governor" }] },
-        "ratelimits": [{ "name": "FLOOD", "namespace_id": "4103", "simple": { "limit": 400, "period": 10 } }]
+        "ratelimits": [{ "name": "FLOOD", "namespace_id": "4103", "simple": { "limit": 2000, "period": 10 } }]
       }
     },
 
@@ -119,7 +119,7 @@
       ],
       "r2_buckets": [{ "binding": "ART", "bucket_name": "idig-art" }],
       "durable_objects": { "bindings": [{ "name": "GOVERNOR", "class_name": "Governor" }] },
-      "ratelimits": [{ "name": "FLOOD", "namespace_id": "4104", "simple": { "limit": 400, "period": 10 } }]
+      "ratelimits": [{ "name": "FLOOD", "namespace_id": "4104", "simple": { "limit": 2000, "period": 10 } }]
     }
   }
 }
