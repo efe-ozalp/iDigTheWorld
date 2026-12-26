@@ -22,7 +22,7 @@ Python 3 and Node are all it needs. Loading twice changes nothing.
 | `world/towns.tsv`, `articles.tsv` | The sample of towns, and the articles about them |
 | `world/candidates.tsv`, `aliases.tsv` | Places good enough to hide a sticker in, and every other name they go by |
 | `left-out.tsv` | **Read this one.** Places that are never offered as a hiding place, and why |
-| `points.txt` | 114 points around the world and what the tests expect there |
+| `points.txt` | 118 points around the world and what the tests expect there |
 
 ## Names and borders
 

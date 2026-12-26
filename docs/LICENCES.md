@@ -21,7 +21,21 @@ Nobody has recorded where these eight files came from. Nothing in the files says
 
 Whoever added them (commits `ffbc8aa`, `6395eed`, `ce0e54f` and `ca3a71a`, 14 and 15 November 2026) may still know. If the answer is a stock site, its licence has to be read: many forbid use as a stand-alone picture. If the answer is an AI image tool, write that down with the tool's name.
 
-SHORTLIST
+### Possible replacements
+
+All on Wikimedia Commons, all public domain or CC0 by the licence on the file's page. **They were picked by title and licence, not by looking at them**, so open each one before choosing. Nothing has been downloaded or replaced. Most still need cutting out.
+
+| Replaces | Options | Licence |
+|---|---|---|
+| Teacup | [Metropolitan Museum 1](https://commons.wikimedia.org/wiki/File:Teacup_and_Saucer_MET_DP262453.jpg), [Metropolitan Museum 2](https://commons.wikimedia.org/wiki/File:Teacup_and_Saucer_MET_DP260305.jpg), [Teacup with a saucer](https://commons.wikimedia.org/wiki/File:Teacup_with_a_saucer.jpg) | CC0 |
+| Hands with a globe | [World globe](https://commons.wikimedia.org/wiki/File:World_globe_%28Unsplash_gEKMstKfZ6w%29.jpg), [Lake globe](https://commons.wikimedia.org/wiki/File:Lake_Globe_%28Unsplash%29.jpg) | CC0 |
+| Old open book | [Old botany book](https://commons.wikimedia.org/wiki/File:Old_botany_book_%28Unsplash%29.jpg), [Open book 1](https://commons.wikimedia.org/wiki/File:Open_book_1_%28Unsplash%29.jpg), [Open book](https://commons.wikimedia.org/wiki/File:Open_book_%28Unsplash%29.jpg) | CC0 |
+| Horse | [Sawrey Gilpin, side view](https://commons.wikimedia.org/wiki/File:Sawrey_Gilpin_-_Horse_Standing,_Side_View_Facing_Right_-_B2001.2.831_-_Yale_Center_for_British_Art.jpg), [Sawrey Gilpin, standing horse](https://commons.wikimedia.org/wiki/File:Sawrey_Gilpin_-_Standing_Horse_-_B1981.25.2847_-_Yale_Center_for_British_Art.jpg), [Engraving from Brehm, 1896](https://commons.wikimedia.org/wiki/File:Image_from_page_216_of_%22Brehm%27s_Life_of_animals_a_complete_natural_history_for_popular_home_instruction_and_for_the_use_of_schools._Mammalia%22_%281896%29_%2820387042836%29.jpg) | CC0 |
+| Fish | [Alewife](https://commons.wikimedia.org/wiki/File:Alewife_fish_%28white_background%29.jpg), [American shad](https://commons.wikimedia.org/wiki/File:American_shad_fish_alosa_sapidissima_%28white_background%29.jpg), [Brown bullhead](https://commons.wikimedia.org/wiki/File:Brown_bullhead_fish_ameiurus_nebulosus_%28white_background%29.jpg) | Public domain, painted by Duane Raver for the U.S. Fish and Wildlife Service |
+| Soil | [Photo by Gabriel Jimenez](https://commons.wikimedia.org/wiki/File:Photo_by_Gabriel_Jimenez_on_Unsplash.jpg), [Soil sample](https://commons.wikimedia.org/wiki/File:JHvD_Bodenprobe.jpg) | CC0; public domain |
+| Water drops | [Dancing drops](https://commons.wikimedia.org/wiki/File:Dancing_drops_%28Unsplash%29.jpg), [Drop creates waves](https://commons.wikimedia.org/wiki/File:Drop_creates_waves.jpg) | CC0 |
+
+The fish are the best fit: side views on a white background. The hands and the soil are the weakest, and may be quicker to photograph or draw. The Madison sticker has no option here, because it is the team's own design: it only needs somebody to confirm that.
 
 ## Pictures with a known origin
 
