@@ -89,6 +89,22 @@ describe('names that need care', () => {
     expect((await places.many([placeId!], testCtx())).get(placeId!)).toMatchObject({ country: '' });
   });
 
+  it('says what an area is when its name alone means something else', async () => {
+    expect(await at(22.2, 34.8)).toMatchObject({ name: 'Red Sea Governorate', country: 'Egypt' });
+    const ids = ['land:SD-RS', 'land:SD-NB', 'land:KE-200', 'land:FJ-E', 'land:GH-CP', 'land:NZ-BOP', 'land:US-WI'];
+    const found = await places.many(ids, testCtx());
+    expect(ids.map((id) => found.get(id)?.name)).toEqual([
+      'Red Sea State', 'Blue Nile State', 'Central Province', 'Eastern Division', 'Central Region', 'Bay of Plenty Region', 'Wisconsin',
+    ]);
+    // No area is left that goes by the name of a sea or of a mere direction.
+    const { results } = await testEnv.CONTENT.prepare(
+      `SELECT place_id FROM places WHERE place_id LIKE 'land:%-%' AND region = '' AND name <> country
+          AND (name IN (SELECT name FROM places WHERE is_ocean = 1) OR name IN ('North', 'South', 'East', 'West', 'Northern', 'Southern', 'Eastern', 'Western', 'Central', 'Centre'))`,
+    ).all<{ place_id: string }>();
+    expect(results.length).toBeGreaterThan(20);
+    for (const { place_id } of results) expect((await places.byId(place_id, testCtx()))!.name).toMatch(/ (Region|Province|State|District|Governorate|Division|Department)$/);
+  });
+
   it('uses the names people there use, and still knows the old ones', async () => {
     await testEnv.CONTENT.prepare(
       "INSERT INTO places (place_id, name, region, country, cc, is_ocean, lat, lon, tz) VALUES ('gn:8640375', 'Ayers Rock', 'Northern Territory', 'Australia', 'AU', 0, -25.3569, 131.0608, 'Australia/Darwin')",

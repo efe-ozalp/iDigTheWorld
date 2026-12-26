@@ -5,7 +5,7 @@ import type { Ctx, PlaceModule } from './modules.js';
 import { shoresNear, townsById } from './places/coast.js';
 import { ensureDetails } from './places/details.js';
 import { pickTown, type Town, townRows, townsNear } from './places/gazetteer.js';
-import { type DisputedArea, disputedAt, formerName } from './places/naming.js';
+import { type DisputedArea, disputedAt, formerName, shortAreaName } from './places/naming.js';
 import { areaIn, oceanAt, tileKeys } from './places/outlines.js';
 import { keepDisputed, keepTown, nauticalZone, type PlaceRow, readDetails, readPlace, settled, toPlace, withoutCountry } from './places/rows.js';
 import { sourcesFor } from './places/sources.js';
@@ -138,6 +138,6 @@ export const places: PlaceModule = {
       .prepare('SELECT names FROM aliases WHERE place_id IN (?1, ?2)')
       .bind(row.place_id, row.area)
       .all<{ names: string }>();
-    return [...new Set([row.name, formerName(row.place_id) ?? '', row.region, ...results.flatMap((r) => JSON.parse(r.names) as string[])])].filter(Boolean);
+    return [...new Set([row.name, shortAreaName(row.name), formerName(row.place_id) ?? '', row.region, shortAreaName(row.region), ...results.flatMap((r) => JSON.parse(r.names) as string[])])].filter(Boolean);
   },
 };

@@ -18,6 +18,32 @@ export const pageOf = (placeId: string, page: number | null): number | null => R
 /** The name it replaced, which is still a name people know the place by. */
 export const formerName = (placeId: string): string | undefined => RENAMED[placeId]?.was;
 
+/**
+ * Regions named after a direction, a river or a sea, which read as something
+ * else on their own: a desert page headed "Red Sea", or one headed "Central".
+ * What each one is comes from Natural Earth, corrected for Cameroon and The Gambia.
+ */
+const KINDS: Record<string, string> = {
+  Region:
+    'CG-14 CM-CE CM-EN CM-ES CM-LT CM-NO CM-NW CM-OU CM-SU CM-SW ER-DK ER-DU GB-HLD GH-CP GH-EP GH-NP GH-UE GH-UW GH-WP GM-L GM-M GM-U GM-W IS-1 IS-3 IS-5 IS-6 IS-7 IS-8 KG-Y NZ-BOP SO-BY TG-M TG-P TG-S',
+  Province: 'KE-200 KE-300 KE-400 KE-500 KE-800 PH-MOU ZA-NW ZM-06',
+  State: 'NG-DE SD-NB SD-NR SD-NW SD-RS SS-LK SS-NU',
+  District: 'BW-CE BW-NE BW-NW BW-SE HK-X01 HK-X18 MU-BL PG-NCD SG-03',
+  Governorate: 'BH-16 BH-17 EG-BA EG-WAD',
+  Division: 'FJ-C FJ-E FJ-N FJ-W',
+  Department: 'BJ-LI BJ-PL HT-CE',
+};
+const KIND_OF = new Map<string, string>(Object.entries(KINDS).flatMap(([kind, codes]) => codes.split(' ').map((code) => [`land:${code}`, kind] as const)));
+const HAS_KIND = new RegExp(` (${Object.keys(KINDS).join('|')})$`, 'i');
+
+/** "Red Sea" as "Red Sea Governorate", for the areas above. Other names stay as they are. */
+export const areaName = (areaId: string, name: string): string => {
+  const kind = KIND_OF.get(areaId);
+  return kind && name && !HAS_KIND.test(name) ? `${name} ${kind}` : name;
+};
+/** The name without the word for what it is, as people also say it. */
+export const shortAreaName = (name: string): string => name.replace(HAS_KIND, '');
+
 export interface DisputedArea extends LatLon {
   placeId: string;
   name: string;
