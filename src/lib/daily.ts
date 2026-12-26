@@ -3,7 +3,7 @@ import type {
   ClaimResponse,
   DailyResponse,
   DailyResult,
-  Day,
+  DigRequest,
   DigResponse,
   Hint,
   HintLevel,
@@ -42,7 +42,8 @@ export interface DailyState {
   today: DailyResponse | null;
   /** The player's own day, or null before their first dig or hint. */
   me: MyDailyResponse | null;
-  unpeeled: Unpeeled | null;
+  /** Newest first. */
+  unpeeled: Unpeeled[];
 }
 
 // ---------- Stickers waiting to be peeled ----------
@@ -50,34 +51,63 @@ export interface DailyState {
 const UNPEELED_KEY = 'idig:unpeeled:v1';
 const DAY_MS = 86_400_000;
 
-/** A found sticker can be peeled until 48 hours after its day. */
-const isStillThere = (day: Day, now = Date.now()): boolean => now < Date.parse(`${day}T00:00:00Z`) + 3 * DAY_MS;
+/**
+ * A found sticker can be peeled until 48 hours after its day. The server's date
+ * is used once it is known, because a device's own clock may be wrong.
+ */
+function isStillThere({ sticker }: Unpeeled): boolean {
+  const today = state.today?.day ?? new Date().toISOString().slice(0, 10);
+  return Date.parse(today) <= Date.parse(sticker.day) + 2 * DAY_MS;
+}
 
-function readUnpeeled(): Unpeeled | null {
+function isUnpeeled(value: unknown): value is Unpeeled {
+  const { digId, sticker } = (value ?? {}) as Partial<Unpeeled>;
+  return (
+    typeof digId === 'string' &&
+    typeof sticker?.day === 'string' &&
+    typeof sticker.place === 'string' &&
+    /^\/api\/stickers\/[\w-]+\.svg$/.test(sticker.image)
+  );
+}
+
+/** What this browser has written down, or null when it cannot keep anything. */
+function readUnpeeled(): Unpeeled[] | null {
   try {
-    const saved = JSON.parse(localStorage.getItem(UNPEELED_KEY) ?? 'null') as Partial<Unpeeled> | null;
-    const { digId, sticker } = saved ?? {};
-    if (typeof digId !== 'string' || !sticker || typeof sticker.day !== 'string') return null;
-    if (typeof sticker.place !== 'string' || !/^\/api\/stickers\/[\w-]+\.svg$/.test(sticker.image)) return null;
-    return isStillThere(sticker.day) ? { digId, sticker } : null;
+    const saved: unknown = JSON.parse(localStorage.getItem(UNPEELED_KEY) ?? '[]');
+    return [saved].flat().filter(isUnpeeled);
   } catch {
     return null;
   }
 }
 
-function writeUnpeeled(unpeeled: Unpeeled | null): void {
+/**
+ * Changes the list of stickers still to be peeled. It starts from what is
+ * stored, not from what this page remembers, so that two tabs never undo each
+ * other's finds. Any whose time is up are dropped on the way.
+ */
+function changeUnpeeled(change: (finds: Unpeeled[]) => Unpeeled[]): void {
+  const finds = change(readUnpeeled() ?? state.unpeeled)
+    .filter((find) => isStillThere(find) && !peeledDays.has(find.sticker.day))
+    .sort((a, b) => b.sticker.day.localeCompare(a.sticker.day));
   try {
-    if (unpeeled) localStorage.setItem(UNPEELED_KEY, JSON.stringify(unpeeled));
+    if (finds.length > 0) localStorage.setItem(UNPEELED_KEY, JSON.stringify(finds));
     else localStorage.removeItem(UNPEELED_KEY);
   } catch {
-    // Without storage it is remembered until the page closes.
+    // Without storage they are remembered until the page closes.
   }
-  set({ unpeeled });
+  set({ unpeeled: finds });
 }
+
+/** Adds finds. A day has one sticker, so a newer find of it takes the older one's place: the older may be from a lost passport. */
+const keepFinds = (more: readonly Unpeeled[]) =>
+  changeUnpeeled((finds) => [...finds.filter(({ sticker }) => !more.some((one) => one.sticker.day === sticker.day)), ...more]);
+
+/** Peeled since the page opened. An answer that was on its way at the time still calls them unpeeled. */
+const peeledDays = new Set<string>();
 
 // ---------- The store ----------
 
-let state: DailyState = { status: 'loading', today: null, me: null, unpeeled: null };
+let state: DailyState = { status: 'loading', today: null, me: null, unpeeled: [] };
 const listeners = new Set<() => void>();
 
 function set(change: Partial<DailyState>): void {
@@ -87,12 +117,18 @@ function set(change: Partial<DailyState>): void {
 
 /** How soon to ask again when the server could not be reached, or midnight has only just passed. */
 const RETRY_MS = 30_000;
+/** How soon to look again on a day that has no sticker yet. One may still be hidden a little late. */
+const LATE_MS = 4 * 60_000;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let refreshing: Promise<void> | undefined;
 
 /** Looks again at midnight UTC, when today's sticker goes and the next one is hidden. */
 function schedule(): void {
   clearTimeout(timer);
+  if (state.today && !state.today.live && Date.parse(state.today.endsAt) - Date.now() > LATE_MS) {
+    timer = setTimeout(() => void refresh(), LATE_MS * (1 + Math.random() / 2));
+    return;
+  }
   const left = state.today ? Date.parse(state.today.endsAt) - Date.now() : RETRY_MS;
   // A little late, and not everybody in the same instant.
   timer = setTimeout(() => void refresh(), Math.min(Math.max(left + 500 + Math.random() * 2500, state.today ? 5000 : RETRY_MS), DAY_MS));
@@ -108,29 +144,20 @@ async function load(): Promise<void> {
     return;
   }
   // 401 only means that this browser has no passport yet.
-  const mine = me.ok && me.data.day === today.data.day ? me.data : me.ok || me.status === 401 ? null : state.me;
+  const known = me.ok && me.data.day === today.data.day ? me.data : me.ok || me.status === 401 ? null : state.me;
+  const mine = known && { ...known, claimed: known.claimed || peeledDays.has(known.day) };
   set({ status: 'ready', today: today.data, me: mine });
+  // The server knows of finds this browser has forgotten, and which of today's was peeled somewhere else.
+  const peeledToday = (find: Unpeeled) => mine?.claimed && find.sticker.day === mine.day;
+  changeUnpeeled((finds) => finds.filter((find) => !peeledToday(find)));
+  keepFinds(mine?.unpeeled ?? []);
   schedule();
-  if (mine?.foundWith && !mine.claimed && !state.unpeeled) await recover(mine.foundWith);
 }
 
 /** Asks the server where things stand. */
 export function refresh(): Promise<void> {
   refreshing ??= load().finally(() => (refreshing = undefined));
   return refreshing;
-}
-
-/**
- * Finds the picture of a sticker this player found earlier and never peeled,
- * when this browser has forgotten it. Asking a dig again gives its first answer.
- */
-async function recover(digId: string): Promise<void> {
-  for (const step of ['surface', 'swim']) {
-    const answer = await api.post<SurfaceResponse>(`/api/digs/${digId}/${step}`);
-    if (!answer.ok) return;
-    if (answer.data.daily.status === 'found') return writeUnpeeled({ digId, sticker: answer.data.daily.sticker });
-    if (answer.data.daily.status !== 'ashore') return;
-  }
 }
 
 let started = false;
@@ -140,8 +167,12 @@ export function useDaily(): DailyState {
   useEffect(() => {
     if (started) return;
     started = true;
-    set({ unpeeled: readUnpeeled() });
+    changeUnpeeled((finds) => finds);
     void refresh();
+    // Found or peeled in another tab.
+    window.addEventListener('storage', ({ key }) => {
+      if (key === UNPEELED_KEY || key === null) set({ unpeeled: (readUnpeeled() ?? []).filter(isStillThere) });
+    });
     // A laptop that slept through midnight wakes up on the wrong day.
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && (!state.today || Date.parse(state.today.endsAt) <= Date.now())) void refresh();
@@ -167,7 +198,7 @@ export async function openHint(level: HintLevel): Promise<'busy' | 'failed' | nu
     return answer.status === 429 ? 'busy' : 'failed';
   }
   const day = state.today?.day ?? '';
-  const me = state.me ?? { day, hints: [], misses: [], foundWith: null, claimed: false };
+  const me = state.me ?? { day, hints: [], misses: [], foundWith: null, claimed: false, unpeeled: [] };
   const hints = [...me.hints.filter((hint) => hint.level !== level), answer.data].sort((a, b) => a.level - b.level);
   set({ me: { ...me, hints } });
   return null;
@@ -198,17 +229,29 @@ export interface DigReport {
 
 const PAUSES = [1200, 2500, 5000];
 
+/**
+ * A dig that never reached the server finds nothing, wherever it comes up. So
+ * its start is sent up to three times, and gives up on each one sooner than
+ * usual, to be through before the explorer surfaces if it can.
+ */
+const START_PAUSES = [700, 1500];
+const START_TIMEOUT_MS = 5000;
+
+/** 128 random bits. Not randomUUID, which is missing on a phone that opens a developer's machine by its address. */
+const newRequestId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+
 /** Tells the server that a dig has begun. Nothing on screen waits for this. */
 export function reportDig(origin: LatLon): DigReport {
-  // Not repeated on failure: each call is a dig of its own.
-  const dig = api.post<DigResponse>('/api/digs', { origin }).then((answer) => (answer.ok ? answer.data.digId : null));
+  // The id tells the server that a repeat is the same dig, even if the first one arrived and only its answer was lost.
+  const body: DigRequest = { origin, requestId: newRequestId() };
+  const dig = insist(() => api.post<DigResponse>('/api/digs', body, START_TIMEOUT_MS), START_PAUSES).then((answer) => answer?.digId ?? null);
 
   const step = async <T extends SurfaceResponse>(name: 'surface' | 'swim') => {
     const digId = await dig;
     if (!digId) return null;
     const answer = await insist(() => api.post<T>(`/api/digs/${digId}/${name}`), PAUSES);
     if (!answer) return null;
-    if (answer.daily.status === 'found') writeUnpeeled({ digId, sticker: answer.daily.sticker });
+    if (answer.daily.status === 'found') keepFinds([{ digId, sticker: answer.daily.sticker }]);
     // The note on the globe lists today's misses.
     void refresh();
     return { ...answer, digId };
@@ -227,20 +270,20 @@ export function reportDig(origin: LatLon): DigReport {
 
 /**
  * Takes a found sticker for the passport. Resolves with false when it could
- * not be taken just now; it is then still there to be tried again.
+ * not be taken just now. Whatever the server's reason, the find is kept until
+ * its 48 hours are up: a mix-up about who is asking may well be put right.
  */
 export async function peel({ digId }: Pick<Unpeeled, 'digId'>): Promise<boolean> {
   const answer = await api.post<ClaimResponse>('/api/daily/claim', { digId });
   if (!answer.ok) {
-    // Refused for good: too late, or not this player's dig any more.
-    if (answer.status === 404 || answer.status === 409) {
-      writeUnpeeled(null);
-      void refresh();
-    }
+    // Out of step with the server, which may know better by now what this player has.
+    if (answer.status === 404 || answer.status === 409) void refresh();
     return false;
   }
-  keepSticker(answer.data.sticker);
-  writeUnpeeled(null);
+  const { sticker } = answer.data;
+  keepSticker(sticker);
+  if (sticker.day) peeledDays.add(sticker.day);
+  changeUnpeeled((finds) => finds.filter((find) => find.digId !== digId));
   if (state.me && state.me.day === answer.data.sticker.day) set({ me: { ...state.me, claimed: true } });
   return true;
 }

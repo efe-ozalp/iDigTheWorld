@@ -45,6 +45,7 @@ export const daily = {
 
   'daily.foundTitle': 'You found it!',
   'daily.foundWaiting': 'Your sticker from {place} is still waiting to be peeled off.',
+  'daily.foundWaitingMany': 'Your stickers from {places} are still waiting to be peeled off.',
   'daily.claimedTitle': 'Today’s sticker is in your passport.',
   'daily.claimedNext': 'The next one is hidden at {clock} your time.',
 

@@ -5,6 +5,8 @@ import { openHint, timeLeft, useDaily, type DailyState } from '../lib/daily';
 import { formatCoords } from '../lib/geo';
 import DailySticker from './DailySticker';
 
+const LIST = new Intl.ListFormat('en');
+
 /** "6:00 PM", in the player's own time zone and habits. */
 const clockAt = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
@@ -149,10 +151,14 @@ function News({ status, today, me, unpeeled }: DailyState) {
   useTicking();
   if (status === 'loading') return <p className="telegram__lede">{t('daily.loading')}</p>;
 
-  const waiting = unpeeled && (
+  const waiting = unpeeled.length > 0 && (
     <section className="telegram__found">
       <h3 className="telegram__headline">{t('daily.foundTitle')}</h3>
-      <p>{t('daily.foundWaiting', { place: unpeeled.sticker.place })}</p>
+      <p>
+        {unpeeled.length === 1
+          ? t('daily.foundWaiting', { place: unpeeled[0].sticker.place })
+          : t('daily.foundWaitingMany', { places: LIST.format(unpeeled.map(({ sticker }) => sticker.place)) })}
+      </p>
     </section>
   );
   if (!today) {
@@ -166,7 +172,7 @@ function News({ status, today, me, unpeeled }: DailyState) {
 
   const clock = clockAt(today.endsAt);
   // Found today, peeled or not: the hunt is over until midnight.
-  const over = me?.claimed || unpeeled?.sticker.day === today.day;
+  const over = me?.claimed || unpeeled.some(({ sticker }) => sticker.day === today.day);
   return (
     <>
       {waiting}
@@ -201,7 +207,7 @@ function News({ status, today, me, unpeeled }: DailyState) {
 
 /** What the tag adds after its title: the time left, or how the hunt went. */
 function tagNews({ status, today, me, unpeeled }: DailyState): { text: string; found: boolean } | null {
-  if (unpeeled) return { text: t('daily.tagPeel'), found: true };
+  if (unpeeled.length > 0) return { text: t('daily.tagPeel'), found: true };
   if (me?.claimed) return { text: t('daily.tagFound'), found: true };
   if (status !== 'ready' || !today) return null;
   return { text: today.live ? t('daily.tagLeft', { time: spokenTimeLeft(today.endsAt) }) : t('daily.tagNone'), found: false };
@@ -259,7 +265,7 @@ export default function DailyNote({ disabled }: { disabled: boolean }) {
           </header>
           <News {...daily} />
           {/* Outside the news, and never swapped for something else, so that a peeled sticker finishes its flight. */}
-          <WaitingSticker unpeeled={daily.unpeeled} />
+          <WaitingStickers unpeeled={daily.unpeeled} />
           <button
             type="button"
             className="btn btn--small telegram__close"
@@ -276,9 +282,10 @@ export default function DailyNote({ disabled }: { disabled: boolean }) {
   );
 }
 
-/** The sticker found earlier and left behind. Goes on showing it while it is being peeled. */
-function WaitingSticker({ unpeeled }: Pick<DailyState, 'unpeeled'>) {
+/** The stickers found earlier and left behind. Each goes on being shown while it is peeled. */
+function WaitingStickers({ unpeeled }: Pick<DailyState, 'unpeeled'>) {
   const [shown, setShown] = useState(unpeeled);
-  if (unpeeled && unpeeled.digId !== shown?.digId) setShown(unpeeled);
-  return shown && <DailySticker key={shown.digId} {...shown} where="note" />;
+  const more = unpeeled.filter((find) => !shown.some(({ digId }) => digId === find.digId));
+  if (more.length > 0) setShown([...shown, ...more]);
+  return shown.map((find) => <DailySticker key={find.digId} {...find} where="note" />);
 }
