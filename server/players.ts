@@ -1,65 +1,157 @@
+import { limits as config } from '../config/limits.js';
 import type { PassportSticker } from '../shared/contracts.js';
-import { dayOf } from './http.js';
-import type { PlayerModule } from './modules.js';
+import { COLLECTIBLES, isCollectible, restingSpot } from '../shared/passport.js';
+import { dayOf, HttpError } from './http.js';
+import { limits } from './limits.js';
+import type { Ctx, PlayerModule } from './modules.js';
 import { hmac, randomId, secret } from './secrets.js';
 
 /**
  * Anonymous players. A random token in an HttpOnly cookie names the device;
- * only a hash of it is stored.
- *
- * FOUNDATION VERSION: enough for the other modules to work against. The
- * passport agent owns this file and completes it.
+ * only a hash of it is stored. Several devices can belong to one player.
  */
 
 const COOKIE = 'idig_player';
-/** 400 days, the longest browsers allow. */
+/** 400 days, the longest browsers allow. Sent again on each day the player comes back, so it never runs out on them. */
 const COOKIE_SECONDS = 34_560_000;
+const DAY_SECONDS = 86_400;
 
 const cookieToken = (request: Request): string | null =>
   new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{43})(?:;|$)`).exec(request.headers.get('Cookie') ?? '')?.[1] ?? null;
 
+function cookie(request: Request, ctx: Ctx, token: string, seconds: number): string {
+  // Safari refuses Secure cookies on http://localhost, so a developer's own machine goes without.
+  const local = ctx.env.ENVIRONMENT === 'development' && new URL(request.url).protocol === 'http:';
+  return `${COOKIE}=${token}; HttpOnly;${local ? '' : ' Secure;'} SameSite=Lax; Path=/; Max-Age=${seconds}`;
+}
+
+/** Tells the browser to forget its token. */
+export const clearCookie = (request: Request, ctx: Ctx): string => cookie(request, ctx, '', 0);
+
+const hashOf = (token: string, ctx: Ctx) => hmac(secret(ctx.env, 'COOKIE_SECRET'), token);
+
+/** A new device's token: the hash to store and the cookie to send. */
+export async function newToken(request: Request, ctx: Ctx): Promise<{ hash: Uint8Array; setCookie: string }> {
+  const token = randomId(32);
+  return { hash: await hashOf(token, ctx), setCookie: cookie(request, ctx, token, COOKIE_SECONDS) };
+}
+
+/**
+ * A 16-digit number picked at random. Numbers in order would be handed out
+ * again after the newest player is deleted, and a request still on its way
+ * could then write into a stranger's passport.
+ */
+function newPlayerId(): number {
+  const [high, low] = crypto.getRandomValues(new Uint32Array(2));
+  return 2 ** 52 + (high % 2 ** 20) * 2 ** 32 + low;
+}
+
+/** Who is asking, with their cookie renewed. Notes the day they were last seen, at most once a day. */
+export async function identify(
+  request: Request,
+  ctx: Ctx,
+): Promise<{ playerId: number; setCookie: string; firstToday: boolean } | null> {
+  const token = cookieToken(request);
+  if (!token) return null;
+  const row = await ctx.env.GAME.prepare(
+    `SELECT p.player_id, p.seen_day FROM devices d JOIN players p ON p.player_id = d.player_id WHERE d.token_hash = ?1`,
+  )
+    .bind(await hashOf(token, ctx))
+    .first<{ player_id: number; seen_day: string }>();
+  if (!row) return null;
+
+  const today = dayOf(ctx.now());
+  const firstToday = row.seen_day < today;
+  if (firstToday) {
+    await ctx.env.GAME.prepare('UPDATE players SET seen_day = ?2 WHERE player_id = ?1 AND seen_day < ?2')
+      .bind(row.player_id, today)
+      .run();
+  }
+  return { playerId: row.player_id, setCookie: cookie(request, ctx, token, COOKIE_SECONDS), firstToday };
+}
+
+export interface StickerRow {
+  sticker_id: string;
+  place: string;
+  image: string;
+  found_at: number;
+  x: number;
+  y: number;
+  tilt: number;
+}
+
+/** A stored sticker as the browser sees it. */
+export function toSticker(row: StickerRow): PassportSticker {
+  const { x, y, tilt } = row;
+  const place = { id: row.sticker_id, x, y, tilt, foundAt: new Date(row.found_at).toISOString() };
+  // The picture and name of a permanent sticker come from the code, so an old row can never point at a moved file.
+  if (isCollectible(row.sticker_id)) return { ...place, ...COLLECTIBLES[row.sticker_id], kind: 'collectible' };
+  return { ...place, place: row.place, image: row.image, kind: 'daily', day: row.sticker_id.replace(/^daily:/, '') };
+}
+
+/** Puts a sticker in a passport. One that is already there is left exactly as it is. */
+export async function addSticker(
+  playerId: number,
+  sticker: { id: string; place: string; image: string; foundAt: Date; at?: { x: number; y: number; tilt: number } },
+  ctx: Ctx,
+): Promise<PassportSticker> {
+  const db = ctx.env.GAME;
+  const held = await db
+    .prepare('SELECT COUNT(*) AS n FROM stickers WHERE player_id = ?1')
+    .bind(playerId)
+    .first<{ n: number }>();
+  const { x, y, tilt } = sticker.at ?? restingSpot(held?.n ?? 0);
+  const [, stored] = await db.batch<StickerRow>([
+    db
+      .prepare(
+        `INSERT INTO stickers (player_id, sticker_id, place, image, found_at, x, y, tilt)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) ON CONFLICT DO NOTHING`,
+      )
+      .bind(playerId, sticker.id, sticker.place, sticker.image, sticker.foundAt.getTime(), x, y, tilt),
+    db.prepare('SELECT * FROM stickers WHERE player_id = ?1 AND sticker_id = ?2').bind(playerId, sticker.id),
+  ]);
+  return toSticker(stored.results[0]);
+}
+
 export const players: PlayerModule = {
   async current(request, ctx) {
-    const token = cookieToken(request);
-    if (!token) return null;
-    const hash = await hmac(secret(ctx.env, 'COOKIE_SECRET'), token);
-    const row = await ctx.env.GAME.prepare('SELECT player_id FROM devices WHERE token_hash = ?')
-      .bind(hash)
-      .first<{ player_id: number }>();
-    return row ? { playerId: row.player_id } : null;
+    const device = await identify(request, ctx);
+    return device && { playerId: device.playerId };
   },
 
   async ensure(request, ctx) {
-    const existing = await players.current(request, ctx);
-    if (existing) return existing;
+    const device = await identify(request, ctx);
+    if (device) return device.firstToday ? { playerId: device.playerId, setCookie: device.setCookie } : { playerId: device.playerId };
 
-    const token = randomId(32);
-    const hash = await hmac(secret(ctx.env, 'COOKIE_SECRET'), token);
+    const network = await limits.network(request, ctx);
+    if (!(await limits.take('new-players', network, config.newPlayersPerDayPerNetwork, DAY_SECONDS, ctx))) {
+      throw new HttpError(429, 'rate_limited', { retryAfter: 3600 });
+    }
+    const { hash, setCookie } = await newToken(request, ctx);
+    const playerId = newPlayerId();
     const day = dayOf(ctx.now());
-    const row = await ctx.env.GAME.prepare('INSERT INTO players (created_day, seen_day) VALUES (?1, ?1) RETURNING player_id')
-      .bind(day)
-      .first<{ player_id: number }>();
-    await ctx.env.GAME.prepare('INSERT INTO devices (token_hash, player_id, created_day) VALUES (?, ?, ?)')
-      .bind(hash, row!.player_id, day)
-      .run();
-    return {
-      playerId: row!.player_id,
-      setCookie: `${COOKIE}=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${COOKIE_SECONDS}`,
-    };
+    // Both rows or neither. Two first requests at once would make two players, so the browser sends them one at a time (src/lib/api.ts).
+    await ctx.env.GAME.batch([
+      ctx.env.GAME.prepare('INSERT INTO players (player_id, created_day, seen_day) VALUES (?1, ?2, ?2)').bind(playerId, day),
+      ctx.env.GAME.prepare('INSERT INTO devices (token_hash, player_id, created_day) VALUES (?1, ?2, ?3)').bind(hash, playerId, day),
+    ]);
+    return { playerId, setCookie };
   },
 
   async addStamp(playerId, place, day, ctx) {
+    const placeId = place.placeId ?? 'unknown';
     const row = await ctx.env.GAME.prepare(
-      `INSERT INTO stamps (player_id, place_id, first_day) VALUES (?1, ?2, ?3)
-       ON CONFLICT (player_id, place_id) DO UPDATE SET visits = visits + 1
+      `INSERT INTO stamps (player_id, place_id, first_day, name, country, is_ocean) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+       ON CONFLICT (player_id, place_id) DO UPDATE SET
+         visits = visits + 1, name = excluded.name, country = excluded.country, is_ocean = excluded.is_ocean
        RETURNING first_day, visits`,
     )
-      .bind(playerId, place.placeId ?? 'unknown', day)
+      .bind(playerId, placeId, day, place.name, place.country, place.isOcean ? 1 : 0)
       .first<{ first_day: string; visits: number }>();
     return {
       isNew: row!.visits === 1,
       stamp: {
-        placeId: place.placeId ?? 'unknown',
+        placeId,
         name: place.name,
         country: place.country,
         isOcean: place.isOcean,
@@ -69,30 +161,6 @@ export const players: PlayerModule = {
     };
   },
 
-  async addDailySticker(playerId, { day, place, image, foundAt }, ctx) {
-    const id = `daily:${day}`;
-    await ctx.env.GAME.prepare(
-      `INSERT INTO stickers (player_id, sticker_id, place, image, found_at, x, y, tilt)
-       VALUES (?, ?, ?, ?, ?, 0.75, 0.5, -6) ON CONFLICT DO NOTHING`,
-    )
-      .bind(playerId, id, place, image, foundAt.getTime())
-      .run();
-    const row = await ctx.env.GAME.prepare(
-      'SELECT place, image, found_at, x, y, tilt FROM stickers WHERE player_id = ? AND sticker_id = ?',
-    )
-      .bind(playerId, id)
-      .first<{ place: string; image: string; found_at: number; x: number; y: number; tilt: number }>();
-    const sticker: PassportSticker = {
-      id,
-      kind: 'daily',
-      day,
-      place: row!.place,
-      image: row!.image,
-      x: row!.x,
-      y: row!.y,
-      tilt: row!.tilt,
-      foundAt: new Date(row!.found_at).toISOString(),
-    };
-    return sticker;
-  },
+  addDailySticker: (playerId, { day, place, image, foundAt }, ctx) =>
+    addSticker(playerId, { id: `daily:${day}`, place, image, foundAt }, ctx),
 };

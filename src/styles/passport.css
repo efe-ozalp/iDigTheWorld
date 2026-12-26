@@ -1,1 +1,706 @@
-/* Owner: passport. Built on the tokens in tokens.css. */
+/* Owner: passport. Built on the tokens in tokens.css, and on the passport rules in app.css. */
+
+/* On a short screen the passport can be scrolled to. */
+.passport-veil {
+  place-items: safe center;
+  overflow: auto;
+}
+
+/* The index tabs, the book and the buttons under it, one above the other. */
+.passport-desk {
+  --book: min(58rem, 94vw, (100dvh - 9rem) * 1.42);
+  --navy: #1b2f63;
+  position: relative;
+  width: var(--book);
+  animation: passport-open 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.passport-desk .passport {
+  width: 100%;
+  animation: none;
+}
+
+.passport__ink {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* ---------- Index tabs ---------- */
+
+.passport__tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0 1.6rem;
+}
+
+.passport__tab {
+  --colour: var(--red);
+  padding: 0.35rem 1.1rem 0.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper-shade);
+  border: 1px solid #b7ab8d;
+  border-top: 5px solid var(--colour);
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  transform: translateY(6px);
+  cursor: pointer;
+}
+
+.passport__tab--travels {
+  --colour: var(--blue);
+}
+
+.passport__tab--safe {
+  --colour: var(--green);
+}
+
+.passport__tab:hover,
+.passport__tab[aria-current] {
+  background: var(--card);
+  transform: translateY(1px);
+}
+
+.passport__tab:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 1px;
+}
+
+/* ---------- Pages ---------- */
+
+.passport__spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+}
+
+.passport__pages {
+  display: block;
+}
+
+.passport__spread .passport__page {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  gap: 0.6rem;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  overflow-y: auto;
+  line-height: 1.4;
+}
+
+.passport__page:focus,
+.passport__ticket:focus {
+  outline: none;
+}
+
+.passport__ticket:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.passport__spread .passport__page--right {
+  justify-content: flex-start;
+}
+
+.passport__spread p {
+  margin: 0;
+}
+
+/* The sticker pages: a board to lay stickers on, exactly as wide and high as the open book. */
+.passport__spread--stickers {
+  display: block;
+}
+
+.passport__board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+
+.passport__board .passport__sticker {
+  width: var(--sticker, 21%);
+}
+
+.passport__board .passport__title {
+  margin-bottom: auto;
+}
+
+.passport__entries ol {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.passport__heading {
+  margin: 0;
+  padding-bottom: 0.3rem;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: #1b2f63;
+  border-bottom: 1px solid var(--rule);
+}
+
+.passport__note,
+.passport__aside {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* An empty page says what will go there. */
+.passport__invite {
+  display: grid;
+  justify-items: center;
+  margin: auto;
+  max-width: 19rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.passport__invite svg {
+  width: min(12rem, 60%);
+  margin-bottom: 0.6rem;
+}
+
+.passport__invite-title {
+  margin-bottom: 0.35rem !important;
+  font-family: var(--hand);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--ink);
+  transform: rotate(-2deg);
+}
+
+/* ---------- Visas ---------- */
+
+/* Pale waves across the paper, as in a printed passport. */
+.passport__page[data-page='visas'],
+.passport__page[data-page='record'] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='26' fill='none' stroke-width='.8'%3E%3Cg stroke='%231f5fbf' opacity='.16'%3E%3Cpath d='M0 6q20-10 40 0t40 0M0 13q20-10 40 0t40 0M0 20q20-10 40 0t40 0'/%3E%3C/g%3E%3Cg stroke='%23c98a16' opacity='.2'%3E%3Cpath d='M0 6q20 10 40 0t40 0M0 13q20 10 40 0t40 0M0 20q20 10 40 0t40 0'/%3E%3C/g%3E%3C/svg%3E")
+    var(--paper);
+}
+
+.passport__stamps {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0.2rem 0.5rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passport__stamps li {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+}
+
+.passport-stamp {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.passport-stamp__text {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.passport-stamp__date {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* ---------- The record page ---------- */
+
+.passport__bearer {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 1.1rem;
+  margin: auto 0;
+}
+
+.passport__photo {
+  align-self: start;
+  padding: 0.4rem;
+  background: var(--card);
+  box-shadow: var(--shadow-cutout), 0 0 0 1px var(--rule);
+  transform: rotate(-2deg);
+}
+
+.passport__photo svg {
+  display: block;
+  width: 100%;
+}
+
+.passport__lines {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  margin: 0;
+}
+
+.passport__lines > div {
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.passport__lines dt {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.passport__lines dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.passport__strip {
+  overflow: hidden;
+  padding: 0.45rem 0.6rem;
+  font: 700 clamp(0.6rem, 1.25vw, 0.9rem) / 1.5 'Courier New', Courier, monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: #3d3a35;
+  background: var(--card);
+  border: 1px solid var(--rule);
+}
+
+/* ---------- Safekeeping ---------- */
+
+.passport__page[data-page='key'],
+.passport__page[data-page='keeping'] {
+  align-items: flex-start;
+}
+
+.passport__page[data-page='key'] > .passport__heading,
+.passport__page[data-page='keeping'] > .passport__heading,
+.passport__section {
+  width: 100%;
+}
+
+.passport__section {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  margin-top: 0.9rem;
+}
+
+.passport__section h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #1b2f63;
+}
+
+.passport__section label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.passport__section form {
+  width: 100%;
+}
+
+.passport__field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.passport__field input {
+  flex: 1 1 13rem;
+}
+
+/* A sunken field, the other half of the bevelled button. */
+.passport__page input {
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid;
+  border-color: #b7ab8d #fffdf6 #fffdf6 #b7ab8d;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #8f8468;
+}
+
+.passport__page input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.passport-desk .btn:disabled,
+.passport-desk .btn[aria-disabled='true'] {
+  color: #857b68;
+  cursor: default;
+}
+
+.passport-desk .btn--primary:disabled {
+  color: #fff;
+  background: #c08e89;
+  border-color: #d6b1ad #a5736e #a5736e #d6b1ad;
+  box-shadow: 0 0 0 1px #8b625e;
+}
+
+.passport__sure {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--red);
+}
+
+.passport__sure-title {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.passport__sure label {
+  margin-top: 0.6rem;
+}
+
+.passport__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.7rem !important;
+}
+
+.passport__trouble {
+  color: #a3241c;
+}
+
+.passport__good {
+  color: #1f6b3a;
+}
+
+/* A cut-out at the foot of the page. It gives way when the page needs the room. */
+.passport__figure {
+  display: flex;
+  flex: 0 1 11rem;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  margin: auto 0 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* Too little room for it to be seen properly. */
+@container (max-height: 8rem) {
+  .passport__figure > * {
+    display: none;
+  }
+}
+
+.passport__figure svg {
+  flex: 0 1 9rem;
+  min-height: 0;
+  overflow: visible;
+}
+
+.passport__cutout {
+  filter: drop-shadow(0 6px 5px rgb(54 40 12 / 0.4));
+}
+
+.passport__scrawl {
+  font-family: var(--hand);
+  fill: #24407f;
+}
+
+.passport__figure figcaption {
+  position: relative;
+  padding-top: 0.9rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* The leader line from the object to its caption. */
+.passport__figure figcaption::before {
+  position: absolute;
+  top: -0.2rem;
+  left: 50%;
+  width: 1px;
+  height: 1rem;
+  content: '';
+  background: var(--ink-soft);
+}
+
+/* The key, printed on a card with a torn-off look, to be copied down by hand. */
+.passport__ticket {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  border: 2px dashed #b7ab8d;
+}
+
+.passport__ticket ol {
+  display: grid;
+  /* As many columns as fit the longest word, so that none is ever cut short: two on a desk, one on a phone. */
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.3rem 1.6rem;
+  max-width: 28rem;
+  margin: 0 0 0.6rem;
+  padding-left: 1.3rem;
+}
+
+.passport__ticket li {
+  padding-left: 0.1rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.passport__ticket li::marker {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.passport__ticket .btn {
+  margin-top: 0.6rem;
+}
+
+/* ---------- Under the book ---------- */
+
+.passport__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.4rem 0;
+}
+
+.passport__foot .btn {
+  flex: none;
+}
+
+.passport__foot p {
+  margin: 0;
+  font-style: italic;
+  text-align: center;
+  color: #fffdf6;
+}
+
+.passport__behind {
+  margin: 0.5rem 0 0;
+  font-style: italic;
+  text-align: center;
+  color: #fffdf6;
+}
+
+/* A loose slip of paper, for when the passport is no longer known. */
+.passport__slip {
+  position: relative;
+  z-index: 3;
+  margin: 0 1rem 0.8rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--card);
+  border-left: 5px solid var(--sun);
+  box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.7);
+  transform: rotate(-0.6deg);
+}
+
+.passport__slip p {
+  margin: 0;
+}
+
+/* ---------- Turning a page ---------- */
+
+.passport__turn {
+  position: absolute;
+  inset: 0.8rem;
+  perspective: 2200px;
+}
+
+.passport__half,
+.passport__leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+}
+
+.passport__half {
+  overflow: hidden;
+}
+
+.passport__half > .passport__spread {
+  position: absolute;
+  top: 0;
+  width: 200%;
+}
+
+.passport__half--left {
+  left: 0;
+}
+
+.passport__half--left > .passport__spread {
+  left: 0;
+}
+
+.passport__half--right {
+  right: 0;
+}
+
+.passport__half--right > .passport__spread {
+  right: 0;
+}
+
+.passport__leaf {
+  left: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: passport-turn 0.75s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+.passport__leaf--back {
+  animation-direction: reverse;
+}
+
+.passport__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  box-shadow: 0 0 22px rgb(54 40 12 / 0.35);
+}
+
+.passport__face .passport__half {
+  inset: 0;
+  width: 100%;
+}
+
+.passport__face--under {
+  transform: rotateY(180deg);
+}
+
+@keyframes passport-turn {
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passport-desk,
+  .passport__leaf {
+    animation: none;
+  }
+
+  .passport__tab {
+    transition: none;
+  }
+}
+
+/* ---------- One page at a time, on a phone ---------- */
+
+.passport-desk--compact {
+  --book: min(94vw, 30rem);
+}
+
+.passport-desk--compact .passport {
+  height: min(100dvh - 10rem, 42rem);
+  padding: 0.55rem;
+  aspect-ratio: auto;
+}
+
+/* The page behind shows through less, so the lines under the book can be read. */
+.passport-veil:has(.passport-desk--compact) {
+  background: rgb(34 29 22 / 0.88);
+}
+
+.passport-desk--compact .passport__tabs {
+  gap: 0.25rem;
+  padding: 0 0.5rem;
+}
+
+.passport-desk--compact .passport__tab {
+  padding-inline: 0.6rem;
+  font-size: 0.92rem;
+}
+
+.passport-desk--compact .passport__foot {
+  gap: 0.3rem;
+  padding-inline: 0;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.passport-desk--compact .passport__foot .btn {
+  padding-inline: 0.55rem;
+  font-size: 0.8rem;
+}
+
+.passport-desk--compact .passport__close {
+  top: -2.6rem;
+  right: 0;
+}
+
+.passport-desk--compact .passport__spread {
+  grid-template-columns: 1fr;
+}
+
+.passport-desk--compact .passport__spread--stickers {
+  display: flex;
+  flex-direction: column;
+}
+
+.passport-desk--compact .passport__board {
+  flex: none;
+  height: auto;
+  aspect-ratio: 1.42;
+  border-bottom: 1px solid var(--rule);
+}
+
+.passport-desk--compact .passport__under {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1rem 1.2rem;
+  overflow-y: auto;
+}
+
+.passport-desk--compact .passport__entries {
+  margin-top: 0;
+}
+
+.passport-desk--compact .passport__turn {
+  inset: 0.55rem;
+}
+
+.passport__half--whole {
+  inset: 0;
+  width: 100%;
+}
+
+.passport__half--whole > .passport__spread {
+  width: 100%;
+}
+
+.passport-desk--compact .passport__leaf {
+  inset: 0;
+  width: 100%;
+  animation-name: passport-turn-away;
+}
+
+@keyframes passport-turn-away {
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: rotateY(-100deg);
+  }
+}
