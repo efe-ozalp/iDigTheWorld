@@ -23,6 +23,8 @@ const picture = (title: string) => ({
     extmetadata: { LicenseShortName: { value: 'CC BY-SA 4.0' }, Artist: { value: 'A. Photographer' } },
   }],
 });
+/** Tromsø's page in the committed data. Its region has another, which gets no answer. */
+let page = 0;
 const pages = (...list: unknown[]) => ({ query: { pages: list } });
 
 /** Answers for Wikimedia by words in the address. Anything else gets no answer. */
@@ -37,7 +39,7 @@ const allIsWell = () =>
     exintro: pages(article()),
     'generator=images': pages(picture('Harbour.jpg'), picture('Bridge.jpg')),
     'commons generator': pages(),
-    'exsectionformat pageids=30895': pages(article(`Tromsø is a city.\n\n== History ==\n${'Traders came for cod. '.repeat(20)}`)),
+    [`exsectionformat pageids=${page}`]: pages(article(`Tromsø is a city.\n\n== History ==\n${'Traders came for cod. '.repeat(20)}`)),
     'en.wikivoyage.org': pages(),
     titles: pages(),
   });
@@ -65,6 +67,8 @@ beforeEach(async () => {
   now = Date.parse('2026-12-24T10:00:00Z');
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(now);
+  const row = await testEnv.CONTENT.prepare("SELECT a.page FROM gazetteer g JOIN articles a USING (id) WHERE g.name = 'Tromsø'").first<{ page: number }>();
+  page = row!.page;
   allIsWell();
   id = (await visit()).place.placeId!;
 });
@@ -185,7 +189,7 @@ describe('a vandalised article', () => {
     wikimedia({
       exintro: pages(article(`Tromsø is full of wankers. ${SENTENCES}`)),
       'generator=images': pages(picture('Harbour.jpg')),
-      'exsectionformat pageids=30895': pages(article(`Tromsø is a city.\n\n== History ==\nThe mayor is a wanker. ${'Traders came for cod. '.repeat(20)}`)),
+      [`exsectionformat pageids=${page}`]: pages(article(`Tromsø is a city.\n\n== History ==\nThe mayor is a wanker. ${'Traders came for cod. '.repeat(20)}`)),
       'en.wikivoyage.org': pages(),
       titles: pages(),
       'commons generator': pages(),

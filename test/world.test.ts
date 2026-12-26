@@ -269,9 +269,11 @@ describe('words and pictures', () => {
     const spot = { lat: 63.4305, lon: 10.3951 };
     expect((await places.at(spot, testCtx())).thin).toBe(true);
     const count = asked.mock.calls.length;
-    const started = performance.now();
+    // Waiting for somebody else's attempt means looking every 400 ms. Nobody may start that.
+    const timers = vi.spyOn(globalThis, 'setTimeout');
     for (let i = 0; i < 2; i++) expect(await places.at(spot, testCtx())).toMatchObject({ thin: true, place: { name: 'Trondheim' } });
-    expect(performance.now() - started).toBeLessThan(1000);
+    expect(timers.mock.calls.filter(([, ms]) => ms === 400)).toEqual([]);
+    timers.mockRestore();
     expect(asked).toHaveBeenCalledTimes(count);
     // Two at once: the second stops waiting when the first gives up.
     vi.setSystemTime(Date.now() + 60_000);
