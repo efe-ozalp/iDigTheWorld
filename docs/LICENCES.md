@@ -27,12 +27,13 @@ SHORTLIST
 
 | File | Origin | Licence | Evidence |
 |---|---|---|---|
-| `public/photos/indian-ocean.jpg` | [ISS006-E-44031](https://commons.wikimedia.org/wiki/File:ISS006-E-44031_-_View_of_the_Indian_Ocean.jpg), NASA | Public domain | PHOTOS |
-| `public/photos/madison.jpg` | [Madison, Wisconsin skyline](https://commons.wikimedia.org/wiki/File:Madison,_Wisconsin_skyline.jpg), Wikideas1 | CC0 | PHOTOS |
-| `public/photos/madrid.jpg` | [Madrid, Sky Bar 360º, vistas 19](https://commons.wikimedia.org/wiki/File:Madrid_-_Sky_Bar_360%C2%BA_(Hotel_Riu_Plaza_Espa%C3%B1a),_vistas_19.jpg), Zarateman | CC0 | PHOTOS |
-| `public/photos/waihi-falls.jpg` | [Waihi Falls from lookout](https://commons.wikimedia.org/wiki/File:Waihi_Falls_from_lookout.jpg), Pseudopanax | Public domain | PHOTOS |
+| `public/photos/indian-ocean.jpg` | [ISS006-E-44031](https://commons.wikimedia.org/wiki/File:ISS006-E-44031_-_View_of_the_Indian_Ocean.jpg), NASA | Public domain | Verified on the file's page |
+| `public/photos/madison.jpg` | [Madison, Wisconsin skyline](https://commons.wikimedia.org/wiki/File:Madison,_Wisconsin_skyline.jpg), Wikideas1 | CC0 | Verified on the file's page |
+| `public/photos/madrid.jpg` | [Madrid, Sky Bar 360º, vistas 19](https://commons.wikimedia.org/wiki/File:Madrid_-_Sky_Bar_360%C2%BA_(Hotel_Riu_Plaza_Espa%C3%B1a),_vistas_19.jpg), Zarateman | CC0 | Verified on the file's page |
+| `public/photos/waihi-falls.jpg` | [Waihi Falls from lookout](https://commons.wikimedia.org/wiki/File:Waihi_Falls_from_lookout.jpg), Pseudopanax | Public domain | Verified on the file's page |
 | `public/textures/earth-blue-marble.jpg` | NASA's Blue Marble Next Generation with topography and bathymetry, by way of the `three-globe` package | Public domain (NASA); the package is MIT | Verified: see below |
 | `public/textures/earth-topology.png` | NASA's topography map made from SRTM and RAMP2 data, by way of the `three-globe` package | Public domain (NASA); the package is MIT | Verified: see below |
+| `public/textures/earth-blue-marble.webp`, `earth-topology.webp` | The two files above, saved again in a smaller format for this app | The same | Made in this repository (pull request 5) |
 | `public/favicon.svg` and every drawing in `src/components` (explorer, flag, passport, cutaway) | Drawn as code in this repository | Ours | The source is the drawing |
 
 **Do the Earth textures really come from NASA? Yes.** Both files are byte for byte the ones in `three-globe` 2.45.6 (`example/img/`), which says nothing about where they came from. Compared with NASA's originals as kept on Wikimedia Commons:
@@ -57,7 +58,7 @@ The data files are open under the licences above whatever licence the code gets.
 ## Text and photographs fetched while the app runs
 
 - Text from Wikipedia and Wikivoyage is CC BY-SA 4.0. The source is linked beside it. Text the AI writes from it is not a copy, but each card names its sources anyway.
-- Photographs come from Wikimedia Commons with the author, licence and file page. A photo is used only if its licence is on the list in `shared/pictures.ts`. "Non-commercial", "no derivatives", "fair use" and missing licences are refused, and so are files kept on a single Wikipedia rather than on Commons.
+- Photographs come from Wikimedia Commons with the author, licence and file page. A photo is used only if its licence is on the list in `shared/pictures.ts`. "Non-commercial", "no derivatives", "fair use" and missing licences are refused, and so are files kept on a single Wikipedia rather than on Commons. A file whose licence asks for the author's name is refused when Commons gives none, and names are shown in full.
 
 ## Code in the built app
 
