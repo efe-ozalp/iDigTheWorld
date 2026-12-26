@@ -7,19 +7,19 @@ The running record: status, decisions, open questions. Newest entries at the top
 | Phase | State |
 |---|---|
 | 0. Audit and plan | Done, approved 2026-12-24 |
-| 1. Swarm | **In progress** |
-| 2. Integration | **In progress**, one pull request at a time |
+| 1. Swarm | Done 2026-12-26 |
+| 2. Integration | All five merged. **Next: the staging checkpoint**, which waits for the owner |
 | 3. Cutover | Not started |
 
 | Agent | Branch | State | PR |
 |---|---|---|---|
 | Lead: contracts in code, first migrations, stubs | `swarm/foundation` | Done | [#3](https://github.com/efe-ozalp/iDigTheWorld/pull/3) |
 | 1 Platform | `swarm/platform` | Merged | [#5](https://github.com/efe-ozalp/iDigTheWorld/pull/5) |
-| 2 Passport | `swarm/passport` | Reviewed, fixes under way | [#6](https://github.com/efe-ozalp/iDigTheWorld/pull/6) |
-| 3 Sticker | `swarm/sticker` | Fixes done, waiting for its turn to merge | [#7](https://github.com/efe-ozalp/iDigTheWorld/pull/7) |
-| 4 AI | `swarm/ai` | Fixes done, waiting for its turn to merge | [#8](https://github.com/efe-ozalp/iDigTheWorld/pull/8) |
-| 5 Data | `swarm/data` | Core in review, extras still being built | [#9](https://github.com/efe-ozalp/iDigTheWorld/pull/9) |
-| 6 Review | `swarm/qa` | Reviews posted on #5 to #8 | |
+| 2 Passport | `swarm/passport` | Merged | [#6](https://github.com/efe-ozalp/iDigTheWorld/pull/6) |
+| 3 Sticker | `swarm/sticker` | Merged | [#7](https://github.com/efe-ozalp/iDigTheWorld/pull/7) |
+| 4 AI | `swarm/ai` | Merged | [#8](https://github.com/efe-ozalp/iDigTheWorld/pull/8) |
+| 5 Data | `swarm/data` | Merged, in two parts | [#9](https://github.com/efe-ozalp/iDigTheWorld/pull/9), [#12](https://github.com/efe-ozalp/iDigTheWorld/pull/12) |
+| 6 Review | `swarm/qa` | Reviews posted on #5 to #9 | |
 
 ## The owner's decisions, 2026-12-24
 
@@ -54,6 +54,9 @@ These stay in place for now. Before the public launch, each needs an origin and 
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-26 | The Golan Heights, East Jerusalem, Aksai Chin and the Paracel Islands show no country, until the owner decides otherwise | GeoNames gives them to one side, and a children's app should not. The list is in `server/places/naming.ts` |
+| 2026-12-26 | Surfacing and hint writing don't wait for a place's photo and article | They only use its name, and it cost up to 4 seconds |
+| 2026-12-26 | #9 was squashed | It had 1.8 MB of build files in its history |
 | 2026-12-25 | One "unkind" report takes a card down at once, for the first 20 such cards a day worldwide. After that it needs three players | Review showed one person could take 60 cards down in one go |
 | 2026-12-25 | Only wrong passport keys count as tries, 100 an hour per network | A whole class moves its passports from one address. Six words are far beyond guessing at that rate |
 | 2026-12-25 | The flood limit is 2,000 requests in 10 seconds per network | One school can share one address |
@@ -82,6 +85,12 @@ These stay in place for now. Before the public launch, each needs an origin and 
 
 - **Owner:** which countries, if any, can't hold a sticker, for example places at war. The list in `config/sticker.ts` is empty.
 - **Owner:** replacement pictures, listed above.
+- **Owner:** what to do about other claimed places. PR #9 lists how each appears today, for example Crimea as Ukraine and Kunashir as Russia.
+- **Owner:** a contact address for Wikimedia (`CONTACT`). Without one it allows 10 requests a minute for the whole world.
+- **Owner:** a legal check of the privacy page, which is a draft.
+- **Lead:** load the full gazetteer (383 MB, 5.2 million rows) into Cloudflare. The loader has only been run locally.
+- **Lead:** browsers keep a place for a day, so taking a photo or text down reaches recent visitors late. Cards already written from a hidden text need the card actions.
+- **Lead:** choosing a spot on the globe with the keyboard. There is no way to do it yet.
 - **Owner:** the domain. Passports belong to the web address they were made on.
 - **Owner:** whether production gets its own Cloudflare account. A Cloudflare token can't be limited to one database, so with one account only settings keep staging away from players' data.
 - **Lead:** three made-up players on one address can still take down about 20 cards an hour. Readers then see the encyclopedia text, and an admin can restore them all in one call.
