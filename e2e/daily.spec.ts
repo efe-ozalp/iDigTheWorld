@@ -79,8 +79,13 @@ test('hints, a miss, the find, the peel, and the passport after a reload', async
   await page.keyboard.press('Escape');
 
   // Until now, nothing that reached the browser may say where it is.
-  const everything = (await Promise.all(loaded)).join('\n');
-  expect(everything.length).toBeGreaterThan(100_000);
+  const files = await Promise.all(loaded);
+  expect(files.join('\n').length).toBeGreaterThan(100_000);
+  // The app's own code is the same every day, so it can't tell. It names the sample digs, and the sticker may be hidden
+  // at one of them; src/bundle.test.ts checks that it names no other place.
+  const everything = files.filter((file) => !/^https?:\/\/[^/]+\/assets\//.test(file)).join('\n');
+  expect(everything).toContain('/api/daily');
+  expect(everything).toContain('/surface');
   const id = secret.placeId.replace(/^\w+:/, '');
   for (const word of [secret.art.url.split('/').pop()!.replace('.svg', ''), new RegExp(`\\b${id}\\b`), String(secret.at.lat), String(secret.at.lon), String(secret.digFrom.lon)]) {
     expect(everything).not.toMatch(word instanceof RegExp ? word : new RegExp(`(?<![\\d.])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\d)`));
