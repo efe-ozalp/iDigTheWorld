@@ -18,7 +18,7 @@ The running record: status, decisions, open questions. Newest entries at the top
 | 2 Passport | `swarm/passport` | Merged | [#6](https://github.com/efe-ozalp/iDigTheWorld/pull/6) |
 | 3 Sticker | `swarm/sticker` | Merged | [#7](https://github.com/efe-ozalp/iDigTheWorld/pull/7) |
 | 4 AI | `swarm/ai` | Merged | [#8](https://github.com/efe-ozalp/iDigTheWorld/pull/8) |
-| 5 Data | `swarm/data` | Merged. A second part follows: taking down a photo or text, region names, a stricter photo filter | [#9](https://github.com/efe-ozalp/iDigTheWorld/pull/9) |
+| 5 Data | `swarm/data` | Merged, in two parts | [#9](https://github.com/efe-ozalp/iDigTheWorld/pull/9), [#12](https://github.com/efe-ozalp/iDigTheWorld/pull/12) |
 | 6 Review | `swarm/qa` | Reviews posted on #5 to #9 | |
 
 ## The owner's decisions, 2026-12-24
@@ -89,6 +89,7 @@ These stay in place for now. Before the public launch, each needs an origin and 
 - **Owner:** a contact address for Wikimedia (`CONTACT`). Without one it allows 10 requests a minute for the whole world.
 - **Owner:** a legal check of the privacy page, which is a draft.
 - **Lead:** load the full gazetteer (383 MB, 5.2 million rows) into Cloudflare. The loader has only been run locally.
+- **Lead:** browsers keep a place for a day, so taking a photo or text down reaches recent visitors late. Cards already written from a hidden text need the card actions.
 - **Lead:** choosing a spot on the globe with the keyboard. There is no way to do it yet.
 - **Owner:** the domain. Passports belong to the web address they were made on.
 - **Owner:** whether production gets its own Cloudflare account. A Cloudflare token can't be limited to one database, so with one account only settings keep staging away from players' data.
