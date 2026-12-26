@@ -1,8 +1,9 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { privateJson, readObject } from '../server/http.js';
 import type { Route } from '../server/modules.js';
 import { testEnv, Visitor } from '../test/helpers.js';
 import { createRouter } from './router.js';
+import { upstream } from '../server/upstream.js';
 
 const routes: Route[] = [
   { method: 'GET', path: '/api/things/:id/open', handler: async (_r, ctx) => privateJson(ctx.params) },
@@ -87,15 +88,23 @@ describe('router', () => {
   });
 
   it('turns away a flood from one network', async () => {
-    const from = (ip: string) => call('/api/things/a/open', { headers: { 'CF-Connecting-IP': ip } });
-    const flood = () => Promise.all(Array.from({ length: 2050 }, () => from('198.51.100.9')));
-    let answers = await flood();
-    // The count starts again every 10 seconds, and that can fall in the middle of a flood. The next one is then refused.
-    if (!answers.some(({ status }) => status === 429)) answers = await flood();
-    expect(answers.filter(({ status }) => status === 200).length).toBeLessThanOrEqual(2000);
-    const refused = answers.find(({ status }) => status === 429);
-    expect(refused?.headers.get('Retry-After')).toBe('10');
+    // Stands in for Cloudflare's limiter, which counts by the clock. The real threshold is checked in config.test.ts.
+    const seen = new Map<string, number>();
+    const FLOOD: RateLimit = {
+      limit: async ({ key }) => {
+        seen.set(key, (seen.get(key) ?? 0) + 1);
+        return { success: seen.get(key)! <= 3 };
+      },
+    };
+    const from = (ip: string) =>
+      handle(new Request('https://idig.test/api/things/a/open', { headers: { 'CF-Connecting-IP': ip } }), { ...testEnv, FLOOD }, { waitUntil: () => {} });
+    for (let i = 0; i < 3; i++) expect((await from('198.51.100.9')).status).toBe(200);
+    const refused = await from('198.51.100.9');
+    expect(refused.status).toBe(429);
+    expect(refused.headers.get('Retry-After')).toBe('10');
     expect((await from('198.51.100.10')).status).toBe(200);
+    // Cloudflare is never handed the address itself.
+    expect([...seen.keys()].join()).not.toContain('198.51.100');
   });
 
   it('answers HEAD without a body', async () => {
@@ -106,6 +115,10 @@ describe('router', () => {
 });
 
 describe('the assembled worker', () => {
+  // Names come from our own database. Wikimedia only adds words and photos, and here it has none.
+  beforeEach(() => void vi.spyOn(upstream, 'fetchJson').mockResolvedValue(null));
+  afterEach(() => vi.restoreAllMocks());
+
   it('names a place and the coast nearest the middle of the ocean', async () => {
     const visitor = new Visitor();
     const place = await visitor.get('/api/place?lat=40.4&lon=-3.7');

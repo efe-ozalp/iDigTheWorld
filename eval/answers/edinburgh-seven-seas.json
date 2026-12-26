@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The village at the end of the sea",
+    "hook": {
+      "text": "Edinburgh of the Seven Seas is the only village on the island of Tristan da Cunha. The nearest other settlement is Jamestown, 2,434 kilometres away across the ocean.",
+      "source": 1,
+      "quote": "lying 2,434 kilometres (1,512 mi) away from Jamestown, St. Helena, the nearest settlement to the village"
+    },
+    "facts": [
+      {
+        "text": "William Glass, a sergeant from Kelso in Scotland, founded the settlement in 1816. Later it was named in honour of a visit by Prince Alfred, the Duke of Edinburgh.",
+        "source": 1,
+        "quote": "The settlement was founded on the island of Tristan da Cunha in 1816 by Sergeant William Glass from Kelso"
+      },
+      {
+        "text": "In 1961 a volcano erupted on the island and damaged the village. Everyone had to leave for Calshot, in the United Kingdom, but most of the islanders came back in 1963.",
+        "source": 1,
+        "quote": "forcing the population to evacuate to Calshot, United Kingdom (UK); most islanders returned in 1963"
+      },
+      {
+        "text": "There is no airstrip on the island, so everybody comes and goes by ship. The journey from Cape Town in South Africa takes six days.",
+        "source": 2,
+        "quote": "It is a six-day journey from Cape Town, South Africa"
+      }
+    ],
+    "subtopics": [
+      "William Glass",
+      "Calshot Harbour",
+      "Gough Island"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "place": {
+    "placeId": "gn:3907584",
+    "name": "Potosí",
+    "region": "Potosi",
+    "country": "Bolivia",
+    "countryCode": "BO",
+    "lat": -19.5836,
+    "lon": -65.7531,
+    "isOcean": false,
+    "summary": "",
+    "photoUrl": "",
+    "photoCredit": ""
+  },
+  "topicPath": [
+    "history"
+  ],
+  "sources": [
+    {
+      "title": "Potosí",
+      "url": "https://en.wikipedia.org/wiki/Potos%C3%AD",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1391418262,
+      "body": "Potosí, known as Villa Imperial de Potosí in the colonial period, is the capital city and a municipality of the Department of Potosí in Bolivia. It is one of the highest cities in the world at a nominal 4,067 m (13,343 ft). \nDiego Huallpa, an indigenous prospector, is traditionally credited with the discovery of the Cerro Rico in 1545, which led to the founding and rapid growth of Potosí due to its extraordinary silver wealth.\nFor centuries, it was the location of the Spanish colonial silver mint. A considerable amount of the city's colonial architecture has been preserved in the historic center of the city, which—along with the globally important Cerro Rico de Potosí—are part of a designated UNESCO World Heritage Site.\nPotosí lies at the foot of the Cerro de Potosí—sometimes referred to as the Cerro Rico (\"rich mountain\")—a mountain popularly conceived of as being \"made of\" silver ore that dominates the city. The Cerro Rico is the reason for Potosí's historical importance since it was the major supply of silver for the Spanish Empire until Guanajuato in Mexico surpassed it in the 18th century. At the turn of the 16th/17th centuries, it was the second largest city in the world, after London.\nThe silver was taken by llama and mule train to the Pacific coast, shipped north to Panama City, and carried by mule train across the isthmus of Panama to Nombre de Dios or Portobelo, whence it was taken to Spain on the Spanish treasure fleets. Some of the silver also made its way east to Buenos Aires, via the Rio de la Plata, or to Acapulco, Mexico, where it was sent via the Manila Galleons to buy Asian products. Cerro de Potosí's peak is 4,824 m (15,827 ft) above sea level.\nToday, Potosí continues to be an important mining center, and is the largest urban center in the Department of Potosí. A growing city, Potosí is now famous for its well-preserved colonial architecture, and unusual geographic setting as one of the highest cities in the world. It features a rare cold highland climate, and is marked by its long dry period, and short but strong wet season. While famous for its dominance as a mining center in early Spanish colonial history, Potosí still sits at one of the largest silver deposit systems in the world.\n== History ==\n=== Colonial silver boom ===\nFounded in 1545 as a mining town, it soon produced fabulous wealth, and the population eventually exceeded 200,000 people. The city gave rise to a Spanish expression, still in use: valer un Potosí (\"to be worth a Potosí\"), meaning \"to be of great value\". The rich mountain, Cerro Rico, produced an estimated 60% of all silver mined in the world during the second half of the 16th century.\nPotosí miners at first mined the rich oxidized ores with native silver and silver chloride (cerargyrite) that could be fed directly into smelting furnaces. Especially successful were the small clay \"flower pot\" furnaces called guayras, which had been used by the Incas. By 1565, the miners had exhausted the direct-smelting ore, and silver production plummeted. Silver production was revived by the introduction of the patio process, invented by Spanish merchant Bartolomé de Medina in 1554. The patio process used mercury amalgamation to extract silver from lower-grade ores, and those containing silver sulfide (argentite), as was typical of the unoxidized ores found deeper in the mountain. In 1609, another mercury amalgamation method, the pan amalgamation process was invented in Potosí, and proved better-adapted to the conditions at Potosí.\nSpanish American mines were the world's most abundant sources of silver during this time period. Spanish America's ability to supply a great amount of silver and China's strong demand for this commodity which the Spanish supplied via Latin American trade with the Philippines using the Manila Galleons, resulted in a spectacular mining boom. The true champion of this boom in the silver industry was indeed the Spanish crown."
+    },
+    {
+      "title": "Cerro Rico",
+      "url": "https://en.wikipedia.org/wiki/Cerro_Rico",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1368753199,
+      "body": "Cerro Rico (Spanish for \"Rich Mountain\"), also known as Cerro Potosí (\"Potosí Mountain\") or Sumaq Urqu (Quechua sumaq \"beautiful, good, pleasant\", and urqu \"mountain\"); is a mountain in the Andes near the Bolivian city of Potosí. Cerro Rico—popularly conceived as being \"made of\" silver ore—is famous for having provided vast quantities of silver to the Spanish Empire, most of which was shipped to metropolitan Spain. It is estimated that approximately 85 percent of the silver produced in the central Andes during this period came from Cerro Rico.\nAs a result of mining operations, the city of Potosí became one of the largest cities in the New World. According to tradition, revolutionary leader Simón Bolívar once waved a flag from the summit of the mountain in a symbolic act associated with the founding of a new nation. One year later, Congress decided to change the flag's colors to yellow, red, and green and to include a coat of arms featuring a condor, an alpaca, and Cerro Rico.\nToday mining in Cerro Rico remains an important economic activity, and is carried out by various mining cooperatives that work in underground mines as well as in the larger open-pit San Bartolomé mine operated by Empresa Minera Manquiri.\nThe mountain is largely barren, although a small number of plant species have colonized it, and vizcachas inhabit its slopes.\n== History ==\nThe Cerro Rico de Potosí was the richest source of silver in the history of mankind. The extraction of mineral ores in Cerro Rico de Potosí began in 1545 by the Spanish Empire. From the 16th to the 18th century, 80% of the world's silver supply came out of this mine. After dramatic modifications in first century of Spanish mining in the hill including a mountaintop removal Cerro Rico acquired its current shape in the 17th century.\nAfter centuries of extractive mining methods that severely damaged the local ecology, the mountain continues to be mined for silver to this day."
+    }
+  ]
+}

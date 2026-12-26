@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The town of two records",
+    "hook": {
+      "text": "Verkhoyansk lies on the Yana River, north of the Arctic Circle. Hardly anywhere on Earth is there a bigger difference between the cold of winter and the warmth of summer.",
+      "source": 1,
+      "quote": "extremely cold winter temperatures and some of the greatest temperature differences on Earth between summer and winter"
+    },
+    "facts": [
+      {
+        "text": "The lowest temperature measured here was −67.8 °C. It is the record for all of Asia, shared with a place called Oymyakon.",
+        "source": 1,
+        "quote": "the record for the lowest temperature ever recorded in Asia, −67.8 °C"
+      },
+      {
+        "text": "The same town also holds the heat record for the lands north of the Arctic Circle. One day it reached 38.0 °C there.",
+        "source": 1,
+        "quote": "Verkhoyansk holds the record for the highest temperature ever recorded north of the Arctic Circle, with 38.0 °C"
+      },
+      {
+        "text": "The months from October to April are below freezing on average. Spring and autumn are very short, with only May and September in between.",
+        "source": 1,
+        "quote": "Mean monthly temperatures are below freezing from October through April"
+      }
+    ],
+    "subtopics": [
+      "Oymyakon",
+      "Yana River",
+      "Verkhoyansk Range"
+    ]
+  }
+}

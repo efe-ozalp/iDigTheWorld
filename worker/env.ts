@@ -28,6 +28,8 @@ export interface Env {
   ANTHROPIC_MODEL?: string;
   ANTHROPIC_CHECK_MODEL?: string;
   ANTHROPIC_HINT_MODEL?: string;
+  /** Only for tests: a stand-in for the Anthropic API. */
+  ANTHROPIC_BASE_URL?: string;
   AI_DAILY_CAP_USD?: string;
 
   COOKIE_SECRET?: string;

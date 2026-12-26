@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Capital of the Inca Empire",
+    "hook": {
+      "text": "Cusco lies high in the Andes, about 3,400 metres above the sea. It was the capital of the Inca Empire, and many people believe it was laid out in the shape of a puma.",
+      "source": 1,
+      "quote": "Many believe that the city was planned as an effigy in the shape of a puma, a sacred animal."
+    },
+    "facts": [
+      {
+        "text": "The first great builders here were the Killke people. They lived in the area from about 900 to 1200, before the Inca arrived.",
+        "source": 1,
+        "quote": "The Killke people occupied the region from 900 to 1200 AD, prior to the arrival of the Inca"
+      },
+      {
+        "text": "At Sacsayhuamán, just outside the city, workers cut huge stones so carefully that they fit together tightly without mortar.",
+        "source": 2,
+        "quote": "carefully cutting the boulders to fit them together tightly without mortar"
+      },
+      {
+        "text": "In the 16th century the Spanish conquered Cusco. They built most of their city on top of what the Inca had left.",
+        "source": 1,
+        "quote": "most of the city being constructed over monuments left from the Inca Empire"
+      }
+    ],
+    "subtopics": [
+      "Sacsayhuamán",
+      "Manco Cápac",
+      "Killke culture"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look for a city high in the mountains of South America, where two rivers run nearby.",
+      "source": 1,
+      "quote": "near the Sacred Valley of the Andes mountain range, and the Huatanay and Urubamba rivers"
+    },
+    "culture": {
+      "text": "A great empire once had its capital here. Later the Spanish came and built their own city on top of the old one.",
+      "source": 1,
+      "quote": "most of the city being constructed over monuments left from the"
+    },
+    "giveaway": {
+      "text": "Some say this old capital was laid out in the shape of a puma. Travellers stay here on their way to Machu Picchu.",
+      "source": 1,
+      "quote": "providing passage to numerous Incan ruins, such as Machu Picchu"
+    },
+    "antipode": "Start your hole on land, about 51 km south of Pleiku, Vietnam."
+  },
+  "guesses": [
+    "La Paz, Bolivia",
+    "Quito, Ecuador",
+    "Huaraz, Ancash, Peru"
+  ]
+}

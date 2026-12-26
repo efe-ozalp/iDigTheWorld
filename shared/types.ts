@@ -76,15 +76,3 @@ export interface Dig {
 
 /** How many cards deep a topic can be followed before it ends in bedrock. */
 export const MAX_TOPIC_DEPTH = 5;
-
-/** What the browser sends to the hackathon version of POST /api/card. The public app uses CardRequest in contracts.ts. */
-export interface CardRequest {
-  placeName: string;
-  /** Empty for open water. */
-  country: string;
-  isOcean: boolean;
-  /** The trail so far, starting with one of TOPICS, ending with the card wanted. */
-  topicPath: string[];
-  /** Encyclopedia text about the place, which the card must stay consistent with. */
-  grounding: string;
-}

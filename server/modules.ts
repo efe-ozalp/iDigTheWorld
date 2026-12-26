@@ -41,7 +41,7 @@ export interface PlaceModule {
   byId(placeId: PlaceId, ctx: Ctx): Promise<Place | null>;
   /** Up to 100 at once, for the passport's stamps. Unknown ids are left out. */
   many(placeIds: PlaceId[], ctx: Ctx): Promise<Map<PlaceId, Place>>;
-  nearestCoast(point: LatLon, ctx: Ctx): Promise<{ place: Place; facts: string[]; thin: boolean; distanceKm: number } | null>;
+  nearestCoast(point: LatLon, ctx: Ctx, options?: { wait?: boolean }): Promise<{ place: Place; facts: string[]; thin: boolean; distanceKm: number } | null>;
   /** Text to write from, best first, at most about 3,500 tokens. Fetched once, then stored. */
   sources(placeId: PlaceId, topicPath: string[], ctx: Ctx): Promise<SourceText[]>;
   /** Every name the place and its region go by, for the check that a hint gives nothing away. */

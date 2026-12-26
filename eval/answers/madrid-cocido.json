@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "One pot, three courses",
+    "hook": {
+      "text": "Cocido madrileño is a chickpea stew that people in Madrid like best in winter. Everything cooks together in one pot, but it is not served all at once.",
+      "source": 1,
+      "quote": "a traditional chickpea-based stew associated with the Madrid region. It is most popular during the winter."
+    },
+    "facts": [
+      {
+        "text": "Each serving is called a vuelco, or \"emptying out\", because the pot is emptied each time. The first is broth with noodles, the second is chickpeas and vegetables, and the third is meat.",
+        "source": 1,
+        "quote": "Each serving is known as a vuelco (tipping or emptying out)"
+      },
+      {
+        "text": "Most sources agree that the stew probably grew out of adafina, a dish that Jewish families in Spain cooked slowly for Shabbat, their day of rest.",
+        "source": 1,
+        "quote": "most sources agree that probably it was created during the Middle Ages as an evolution of the Sephardic Jewish dish adafina"
+      },
+      {
+        "text": "Leftovers from the pot are not wasted. They are turned into other dishes, such as croquetas, which are Spanish croquettes.",
+        "source": 1,
+        "quote": "dishes made with the leftovers of the cocido include Spanish croquetas (croquettes)"
+      }
+    ],
+    "subtopics": [
+      "Adafina",
+      "Croquetas",
+      "Morcilla"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "place": {
+    "placeId": "gn:3117735",
+    "name": "Madrid",
+    "region": "Madrid",
+    "country": "Spain",
+    "countryCode": "ES",
+    "lat": 40.4165,
+    "lon": -3.7026,
+    "isOcean": false,
+    "summary": "",
+    "photoUrl": "",
+    "photoCredit": ""
+  },
+  "topicPath": [
+    "cuisine"
+  ],
+  "sources": [
+    {
+      "title": "Cuisine of the Community of Madrid",
+      "url": "https://en.wikipedia.org/wiki/Cuisine_of_the_Community_of_Madrid",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1385445290,
+      "body": "The cuisine of the Community of Madrid is an amalgamation of the cuisines of various regions of Spain developed, in part, by mass migration to the capital city starting during the reign of King Felipe II. As the city grew, it incorporated the culinary traditions of the municipalities it absorbed into the area now known as the Community of Madrid.\nThe smell of local cooking is frequently compared to that of food fried in vegetable oil: churros, calamares a la romana,  tortilla de patatas, bocadillos de calamares, patatas bravas, chopitos, gallinejas, among other traditional dishes.\n== Typical dishes ==\nEating tapas is common in Madrid. This is the practice of visiting several bars and ordering a number of small, varied dishes which are then shared among the people in the group. Many of the same local dishes available as tapas can also be ordered in regular servings at sit-down restaurants.\nSome of typical local dishes include:\nCocido madrileño: A popular beef and vegetable stew that is frequently offered as a Tuesday special. Consisting of chickpeas (Cicer arietinum), meat (usually beef), vegetables, and sausage, the dish is served in three courses. The first course consists of a broth-based soup, the second includes beans and vegetables, and the final course contains meat and sausage.\nCallos a la madrileña: A local variation of the Asturian dish, this tripe-based dish is made with chorizo, blood sausage, the hoof and snout of a cow, sweet paprika, and the tripe of a calf or lamb.\nOreja a la plancha: Literally \"grilled ear,\" this common pork dish is an acquired taste, and exists in a number of forms: with garlic (al ajillo), with spicy sauce, in the Basque style (a la vizcaína), etc.\nGallinejas: A popular dish consisting of fried sheep entrails.\nGambas al ajillo and setas al ajillo: Literally \"prawns with garlic\" and \"mushrooms with garlic\", these dishes are served piping hot and are popular appetizers for the midday meal.\nBocadillo de calamares: A bocadillo of fried squid rings that can be ordered in practically every bar.\nPatatas bravas: A very common dish consisting of irregularly-cut fried potatoes covered in a spicy tomato sauce.\nSoldaditos de Pavía: Strips of unsalted bacalao which are battered and fried.\nCaracoles a la madrileña: A tapa consisting of snails cooked in a spicy sauce.\nBesugo a la madrileña: A traditional dish of baked sea bream.\nCarne al desarreglo: Beef stew.\nHuevos estrellados: A dish of eggs fried in olive oil served with fried potatoes (e.g. diced or sliced, French fries or potato chips) and often a sliced meat (usually ham or bacon) or sausage (typically chorizo or chistorra)."
+    },
+    {
+      "title": "Cocido madrileño",
+      "url": "https://en.wikipedia.org/wiki/Cocido_madrile%C3%B1o",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1363169599,
+      "body": "Cocido madrileño (Spanish: [koˈθiðo maðɾiˈleɲo]; \"Madrilenian stew\") is a traditional chickpea-based stew associated with the Madrid region. It is most popular during the winter. Long-cooking cocidos are thought to be derived from Sephardic adafina recipes."
+    }
+  ]
+}

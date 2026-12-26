@@ -1,0 +1,38 @@
+{
+  "place": {
+    "placeId": "gn:3941584",
+    "name": "Cusco",
+    "region": "Cuzco",
+    "country": "Peru",
+    "countryCode": "PE",
+    "lat": -13.5226,
+    "lon": -71.9673,
+    "isOcean": false,
+    "summary": "",
+    "photoUrl": "",
+    "photoCredit": ""
+  },
+  "topicPath": [
+    "history"
+  ],
+  "sources": [
+    {
+      "title": "Cusco",
+      "url": "https://en.wikipedia.org/wiki/Cusco",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1389870177,
+      "body": "Cusco or Cuzco (; Latin American Spanish: [ˈkusko]; Quechua: Qusqu/Qosqo [ˈqosqɔ]) is a city in southeastern Peru, near the Sacred Valley of the Andes mountain range, and the Huatanay and Urubamba rivers. It is the capital and largest city of the eponymous Cusco Province and Cusco Department. It has historically been one of the largest cultural, economic and political centers of Peru. \nThe region was inhabited by the Killke culture in the 10th century, with the fortress Sacsayhuamán being constructed in the 11th century. The city was originally founded in the 12th century by Manco Cápac, as the capital of the Kingdom of Cusco and, later, of the Inca Empire. The region was conquered in the 16th century by the Spanish and reestablished on 23 March 1534, with most of the city being constructed over monuments left from the Inca Empire. In 1983, Cusco was declared a World Heritage Site by UNESCO with the title \"City of Cusco\". It has become a major tourist destination, hosting over 2 million visitors a year and providing passage to numerous Incan ruins, such as Machu Picchu, one of the seven modern wonders of the world. The Constitution of Peru (1993) designates the city as the Historical Capital of Peru.\nCusco is the seventh-most populous city in Peru; in 2017, it had a population of 428,450. It is also the largest city in the Peruvian Andes and the region is the seventh-most populous metropolitan area of Peru. Its elevation is around 3,400 m (11,200 ft). The largest district in the city is the Cusco District, which had a population of 114,630 in 2017, making up about one quarter of the city's total population.\n== History ==\n=== Killke culture ===\nThe Killke people occupied the region from 900 to 1200 AD, prior to the arrival of the Inca in the 13th century. Carbon-14 dating of Saksaywaman, the walled complex outside Cusco, established that Killke constructed the fortress about 1100 AD. The Inca later expanded and occupied the complex in the 13th century. In March 2008, archeologists discovered the ruins of an ancient temple, roadway and aqueduct system at Saksaywaman. The temple covers some 2,700 square feet (250 square meters) and contains 11 rooms thought to have held idols and mummies, establishing its religious purpose. Together with the results of excavations in 2007, when another temple was found at the edge of the fortress, this indicates a longtime religious as well as military use of the facility.\n=== Inca period ===\nCusco was long an important center of indigenous people. It was the capital of the Inca Empire (13th century – 1532). Many believe that the city was planned as an effigy in the shape of a puma, a sacred animal. How Cusco was specifically built, or how its large stones were quarried and transported to the site remain undetermined. Under the Inca, the city had two sectors: the hurin and hanan. Each was divided to encompass two of the four provinces, Chinchasuyu (NW), Antisuyu (NE), Kuntisuyu (SW) and Qullasuyu (SE). A road led from each quarter to the corresponding quarter of the empire.\nEach local leader was required to build a house in the city and live part of the year in Cusco, restricted to the quarter that corresponded to the quarter in which he held territory. After the rule of Pachacuti, when an Inca died, his title went to one son and his property was given to a corporation controlled by his other relatives (split inheritance). Each title holder had to build a new house and add new lands to the empire in order to own land for his family to keep after his death.\nAccording to Inca legend, the city was rebuilt by Sapa Inca Pachacuti, the man who transformed the Kingdom of Cusco from a sleepy city-state into the vast empire of Tawantinsuyu. Archeological evidence, however, points to a slower, more organic growth of the city beginning before Pachacuti. The city was constructed according to a definite plan in which two rivers were channeled around the city."
+    },
+    {
+      "title": "Sacsayhuamán",
+      "url": "https://en.wikipedia.org/wiki/Sacsayhuam%C3%A1n",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1391551703,
+      "body": "Sacsayhuamán ( SACK-sy-wuh-MəN; Spanish pronunciation: [saksajwaˈman]) or Saksaywaman (from Quechua Saksay waman pukara, pronounced [ˈsaksaj ˈwaman], lit. 'fortress of the royal falcon or hawk') is a citadel on the northern outskirts of the city of Cusco, Peru, the historic capital of the Inca Empire. The site is an important example of Inca architecture and sits at an altitude of 3,701 metres (12,142 ft).\nThe Spanish chroniclers recorded that within the Inca's oral history, the fortress was said to be built during the reign of Sapa Inca Pachacuti and his successors, Topa Inca Yupanqui and Huayna Capac. Dry stone walls constructed of huge stones were built on the site, with the workers carefully cutting the boulders to fit them together tightly without mortar.\nIn 1983, Cusco and Sacsayhuamán together were designated as sites on the UNESCO World Heritage List, for international recognition and protection. The archeological site is now a tourist destination."
+    }
+  ]
+}

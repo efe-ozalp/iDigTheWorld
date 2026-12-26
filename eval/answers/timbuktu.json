@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "City of salt, gold and books",
+    "hook": {
+      "text": "Timbuktu began as a place where people stayed for only part of the year. By 1325, when the ruler Mansa Musa visited, it was growing rich on the trade that crossed the Sahara.",
+      "source": 1,
+      "quote": "Timbuktu began as a seasonal settlement and became permanent early in the 12th century."
+    },
+    "facts": [
+      {
+        "text": "Traders came to Timbuktu to buy and sell salt, gold and ivory. The city lay on a trade route across the Sahara, about 20 kilometres north of the Niger River.",
+        "source": 1,
+        "quote": "Timbuktu flourished, due to its strategic location, from the trade in salt, gold, and ivory."
+      },
+      {
+        "text": "The Songhai Empire took over the city in 1468. In 1591 an army from Morocco defeated the Songhai and made Timbuktu its capital.",
+        "source": 1,
+        "quote": "A Moroccan army defeated the Songhai in 1591 and made Timbuktu their capital."
+      },
+      {
+        "text": "For centuries, families in Timbuktu have kept old handwritten books in their homes. They are about art, medicine, philosophy and science, and there are copies of the Quran too.",
+        "source": 2,
+        "quote": "The collections include manuscripts about art, medicine, philosophy, and science, as well as copies of the Quran."
+      }
+    ],
+    "subtopics": [
+      "Mansa Musa",
+      "Songhai Empire",
+      "Timbuktu Manuscripts"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look for a hot, sandy place in Africa, a short walk from a great river, where thick layers of sand have settled over the oldest remains.",
+      "source": 1,
+      "quote": "the accumulation of thick layers of sand has thwarted archaeological excavations in the town"
+    },
+    "culture": {
+      "text": "Long ago, people came here to trade salt, gold and ivory, and scholars came to study. Later an army from Morocco made it their capital.",
+      "source": 1,
+      "quote": "from the trade in salt, gold, and ivory"
+    },
+    "giveaway": {
+      "text": "Families here have kept hundreds of thousands of old handwritten books safe at home for centuries. In Europe, the name of this desert city came to stand for somewhere mysterious.",
+      "source": 2,
+      "quote": "preserved for centuries in private households in Timbuktu"
+    },
+    "antipode": "Start your hole at sea, in the Pacific Ocean, about 110 km north-west of Lautoka, Fiji."
+  },
+  "guesses": [
+    "Agadez, Niger",
+    "Gao, Mali",
+    "Khartoum, Sudan"
+  ]
+}

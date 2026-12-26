@@ -38,6 +38,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: npm test
+      # The AI's cards and hints, against saved answers. Asks no model and costs nothing.
+      - run: npm run eval
 
   build:
     name: Build

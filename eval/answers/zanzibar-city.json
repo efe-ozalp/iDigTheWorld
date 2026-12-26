@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Mji Mkongwe, the old town",
+    "hook": {
+      "text": "The old heart of Zanzibar City is called Stone Town. In Swahili its name is Mji Mkongwe, which means \"old town\", and its houses mix ideas from several parts of the world.",
+      "source": 1,
+      "quote": "also known as Mji Mkongwe (Swahili for 'old town')"
+    },
+    "facts": [
+      {
+        "text": "Most of the buildings of Stone Town are from the 19th century. They mix Arab, Persian, Indian and European styles, and together these show what shaped Swahili culture.",
+        "source": 1,
+        "quote": "giving a unique mixture of Arab, Persian, Indian and European elements"
+      },
+      {
+        "text": "The newer part of the city is called Ng'ambo. That is Swahili for \"the other side\", because it is the part that is not the old town.",
+        "source": 1,
+        "quote": "The newer portion of the city is known as Ng'ambo, Swahili for 'the other side'."
+      },
+      {
+        "text": "Stone Town once grew rich as a centre of the spice trade. It was also a centre of the slave trade across the Indian Ocean, in which people were bought and sold.",
+        "source": 1,
+        "quote": "flourishing centre of the spice trade as well as the Indian Ocean slave trade in the 19th century"
+      }
+    ],
+    "subtopics": [
+      "Spice trade",
+      "Sultanate of Zanzibar",
+      "Swahili culture"
+    ]
+  }
+}

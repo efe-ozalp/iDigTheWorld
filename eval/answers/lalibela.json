@@ -1,0 +1,58 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Churches cut from the rock",
+    "hook": {
+      "text": "The eleven churches of Lalibela were not built from blocks. Each was cut in one piece out of the rock itself. People still pray in them today, and many travel far to reach them.",
+      "source": 2,
+      "quote": "The eleven Rock-hewn Churches of Lalibela are monolithic churches located in the western Ethiopian Highlands"
+    },
+    "facts": [
+      {
+        "text": "Tradition says that King Gebre Meskel Lalibela had the churches made. He wanted to recreate the holy city of Jerusalem in his own kingdom.",
+        "source": 2,
+        "quote": "to recreate the holy city of Jerusalem in his own kingdom"
+      },
+      {
+        "text": "Lalibela is most crowded at two festivals in January, Genna and Timkat. Processions that last for days fill the town with traditional music and rituals.",
+        "source": 1,
+        "quote": "religious services are accompanied by multi-day processions, traditional music, and rituals"
+      },
+      {
+        "text": "The town lies high in the mountains, about 2,500 metres above the sea. Its older name is Roha.",
+        "source": 1,
+        "quote": "Lalibela is roughly 2,500 metres (8,200 ft) above sea level."
+      }
+    ],
+    "subtopics": [
+      "Timkat",
+      "Genna",
+      "Zagwe dynasty"
+    ]
+  },
+  "hints": {
+    "enough": true,
+    "region": {
+      "text": "Look for a small town high in the mountains, about 2,500 metres above the sea, in a land where the dry season runs from October to March.",
+      "source": 1,
+      "quote": "The best time to visit the city is during the dry season from October to March"
+    },
+    "culture": {
+      "text": "Pilgrims fill this town in January. They walk in processions that last for days, with traditional music, in one of the first nations to become Christian.",
+      "source": 1,
+      "quote": "religious services are accompanied by multi-day processions, traditional music, and rituals"
+    },
+    "giveaway": {
+      "text": "Eleven churches stand here, and not one was built from bricks. Each was cut in one piece out of the rock, to make a second Jerusalem.",
+      "source": 2,
+      "quote": "to recreate the holy city of Jerusalem in his own kingdom"
+    },
+    "antipode": "Start your hole at sea, in the Pacific Ocean, about 360 km south of Taiohae in French Polynesia."
+  },
+  "guesses": [
+    "Cusco, Peru",
+    "Lhasa, Tibet, China",
+    "Asmara, Eritrea"
+  ]
+}

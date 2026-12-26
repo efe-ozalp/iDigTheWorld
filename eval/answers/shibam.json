@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "Tall towers made of mud",
+    "hook": {
+      "text": "Shibam is an old walled town in eastern Yemen. Its houses are built of mud brick, and some of them are eleven storeys high.",
+      "source": 1,
+      "quote": "mudbrick-made high-rise buildings, with some of the buildings reaching as high as eleven stories"
+    },
+    "facts": [
+      {
+        "text": "The town was designed to protect the people inside. It was meant to keep them safe from attacks by Bedouin groups.",
+        "source": 1,
+        "quote": "The design centred around protecting the residents of the city from Bedouin attacks."
+      },
+      {
+        "text": "Because of its towers, Shibam is sometimes called the \"Manhattan of the Desert\". People have lived there without a break for about 1,700 years.",
+        "source": 1,
+        "quote": "Shibam has been continuously inhabited for an estimated 1,700 years."
+      },
+      {
+        "text": "In 2008 a cyclone flooded Shibam, and some of the mud buildings fell down.",
+        "source": 1,
+        "quote": "The 2008 Yemen cyclone flooded Shibam causing some of the buildings to collapse"
+      }
+    ],
+    "subtopics": [
+      "Kingdom of Hadhramaut",
+      "Wadi Hadhramaut",
+      "Bedouin"
+    ]
+  }
+}

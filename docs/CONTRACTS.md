@@ -277,7 +277,9 @@ interface CardReport {
 }
 ```
 
-There is no free text, by design. Three different players reporting a card, or one `unkind` report, takes it out of service: the place shows encyclopedia text until the card is rewritten or an admin restores it.
+There is no free text, by design. Three different players reporting a card take it out of service: the place shows encyclopedia text until the card is rewritten or an admin restores it. One `unkind` report is enough for the first 20 cards that go that way in a UTC day, worldwide (`cardsDownByOneReportPerDay` in `config/limits.ts`). After that an `unkind` report counts like any other, so nobody can empty the library alone.
+
+Limits: 10 reports an hour per player, 60 per network. Beyond that, 429 `rate_limited`.
 
 ## 4. Routes: digging and the daily sticker
 
@@ -446,8 +448,9 @@ interface PlayerExport {
 |---|---|
 | `GET /api/admin/daily?day=` | Preview a pick: place, coordinates, antipode, hints, art, and why it was chosen. Defaults to tomorrow |
 | `POST /api/admin/daily/skip` `{ day, reason }` | Drop a pick and choose another. Refused once the day has begun, unless `force` is true |
-| `GET /api/admin/reports` | Reported cards (AI) |
+| `GET /api/admin/reports` | `{ reports, takenDownByOneReport: { today, limit } }`: the 100 cards reported last, and how many cards a single `unkind` report has taken down today (AI) |
 | `POST /api/admin/cards/:id` `{ action }` | `rewrite`, `restore` or `retire` (AI) |
+| `POST /api/admin/cards` `{ action: 'restore', cardIds }` | Puts up to 100 cards back in one call and clears their reports. Answers `{ restored, skipped }`; a card without a text is skipped (AI) |
 | `GET /api/admin/health` | Database, job, Wikimedia, model and spending status (platform) |
 
 ### `GET /api/health`
@@ -769,7 +772,7 @@ interface PlaceModule {
   byId(placeId: PlaceId, ctx: Ctx): Promise<Place | null>;
   /** Up to 100 at once, for the passport's stamps. Unknown ids are left out. */
   many(placeIds: PlaceId[], ctx: Ctx): Promise<Map<PlaceId, Place>>;
-  nearestCoast(point: LatLon, ctx: Ctx): Promise<{ place: Place; facts: string[]; thin: boolean; distanceKm: number } | null>;
+  nearestCoast(point: LatLon, ctx: Ctx, options?: { wait?: boolean }): Promise<{ place: Place; facts: string[]; thin: boolean; distanceKm: number } | null>;
   /** Text to write from, best first, at most about 3,500 tokens. Fetched once, then stored. */
   sources(placeId: PlaceId, topicPath: string[], ctx: Ctx): Promise<SourceText[]>;
 }

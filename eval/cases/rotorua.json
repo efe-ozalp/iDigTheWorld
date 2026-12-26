@@ -1,0 +1,38 @@
+{
+  "place": {
+    "placeId": "gn:6241325",
+    "name": "Rotorua",
+    "region": "Bay of Plenty",
+    "country": "New Zealand",
+    "countryCode": "NZ",
+    "lat": -38.1387,
+    "lon": 176.2453,
+    "isOcean": false,
+    "summary": "",
+    "photoUrl": "",
+    "photoCredit": ""
+  },
+  "topicPath": [
+    "biosphere"
+  ],
+  "sources": [
+    {
+      "title": "Rotorua",
+      "url": "https://en.wikipedia.org/wiki/Rotorua",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1392956207,
+      "body": "Rotorua (Māori pronunciation: [ɾɔtɔˈɾʉa] ) is a city in the Bay of Plenty Region of New Zealand's North Island, situated on the southern shores of Lake Rotorua, from which it takes its name. It is the seat of the Rotorua Lakes District, a territorial authority encompassing Rotorua and several rural settlements. It has an estimated resident population of 58,800, making it the country's 13th largest urban area, and the Bay of Plenty's second-largest urban area, behind Tauranga.\nTe Arawa Māori first settled in Rotorua in the 14th century, and a thriving pā was established at Ohinemutu by the people who would become Ngāti Whakaue. The city became closely associated with conflict during the Musket Wars of the 1820s. Ohinemutu was invaded by a Ngāpuhi-led coalition commanded by Hongi Hika and Pōmare I in 1823. In the 19th century early European settlers had an interest in developing Rotorua due to its unique geothermal activity and the surrounding area. Then, efforts by Māori and Europeans alike to establish Rotorua as a spa town led to a 99-year lease of land from Ngāti Whakaue to the Government. The city became a major tourist destination due to its proximity to the Pink and White Terraces, until they were destroyed by the 1886 eruption of Mount Tarawera. Rotorua was elevated to borough status in 1922 and to city status 40 years later.\nRotorua is a major destination for both domestic and international tourists. It is known for its geothermal activity and Māori cultural tourism, and features geysers – notably the Pōhutu Geyser at Whakarewarewa – and hot mud pools. This thermal activity is sourced to the Rotorua Caldera, in which the city lies.\n== Geography ==\n=== Setting ===\nThe city of Rotorua and the adjacent Lake Rotorua are located within the Rotorua Caldera that was formed in a major volcanic eruption approximately 240,000 years ago. The caldera is the source of the geothermal activity that is a key feature of the city and surrounding region.\n=== Climate ===\nThe Rotorua region enjoys a mild temperate climate (Cfb). Rotorua is situated inland from the coast and is sheltered by high country to the south and east of the city, resulting in less wind than many other places in New Zealand. During the winter months, June – August, temperatures can drop below 0 °C. Frost is common in Rotorua during its winter months, with an average of 57 ground frosts annually, and 20 nights per year below 0 °C. Snowfall in Rotorua is rare, and since the 1970s has only been recorded twice. On 15 August 2011 and 13 July 2017, snowflakes fell in the town centre, and during the July 2017 snowfall, snow accumulated in the nearby Mamaku ranges and in the outer reaches of the district, where snowfall occurs on average once every three years.\n=== Lakes ===\nThe Rotorua region has 17 lakes, known collectively as the Lakes of Rotorua. Fishing, waterskiing, swimming and other water activities are popular in summer. Several of the lakes are stocked for sports fishing with trout from the Fish and Game New Zealand hatchery at Ngongotahā. The lakes are also used for event venues; Rotorua hosted the 2007 World Waterski Championships and Lake Rotorua was the venue for the World Blind Sailing Championships in March 2009. Lake Rotorua is also used as a departure and landing point for float planes.\n=== Suburbs and rural settlements ===\nSuburbs\nRural settlements\n== Geothermal attractions ==\nKnown as a spa town and major tourist resort since the 1800s, many of Rotorua's buildings reflect this history. Government Gardens, close to the lake-shore at the eastern edge of the town, include the Rotorua Museum of Art and History housed in the large Tudor-style bath house building, and the Art Deco style Blue Baths, noted for its embrace of mixed sex bathing in the 1930s. As of October 2023, both buildings are closed because of earthquake strength concerns."
+    },
+    {
+      "title": "Pōhutu Geyser",
+      "url": "https://en.wikipedia.org/wiki/P%C5%8Dhutu_Geyser",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1387516667,
+      "body": "Pōhutu Geyser is a geyser in the Whakarewarewa Thermal Valley, Rotorua, in the North Island of New Zealand. The geyser is the largest in the southern hemisphere and among the most active in the area, erupting up to twenty times per day at heights of up to 30 m (98 ft). The name Pōhutu is derived from te reo Māori, although it has an unclear etymology – being translated as either 'big splash', 'explosion' or 'constant splashing'.\nThe use of geothermal bores for heating by nearby Rotorua has impacted on the activity of Pōhutu Geyser and other nearby geothermal features. After a decline in geothermal activity at Whakarewarewa, a programme in the late 1980s saw bores within 1.5 km (0.93 mi) of the geyser being shut, leading to a pronounced increase in activity. This activity increase has concerned some scientists who have been involved with the field, who claim that the increased regularity of Pōhutu Geyser's eruptions may result in the system dying in the future. Its crater is 50 cm (20 in) in diameter."
+    }
+  ]
+}

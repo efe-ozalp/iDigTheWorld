@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The first notes about a harbour",
+    "hook": {
+      "text": "The British captain James Cook anchored in this bay on 10 June 1777. He drew the first map of it, but he never wrote down the name Nukuʻalofa.",
+      "source": 1,
+      "quote": "Cook also drafted the first map of the bay of Nukuʻalofa"
+    },
+    "facts": [
+      {
+        "text": "The missionary George Vason came to Tonga in 1797. In his book he spelled the name \"Noogollefa\", because there was no Tongan alphabet yet.",
+        "source": 1,
+        "quote": "the standard Tongan alphabet would not be developed until 1826–27"
+      },
+      {
+        "text": "Cook travelled by canoe to a place called Muʻa to visit Paulaho and other great men who lived there.",
+        "source": 1,
+        "quote": "he travelled by canoes to visit Mooa (Muʻa) where Paulaho and other great men lived"
+      },
+      {
+        "text": "William Mariner lived in Tonga from 1806 to 1810 as the adopted son of a chief. He wrote about a war and the fall of the Fort of Nukuʻalofa.",
+        "source": 1,
+        "quote": "He described the civil war and the siege of the Fort of Nukuʻalofa"
+      }
+    ],
+    "subtopics": [
+      "George Vason",
+      "William Mariner",
+      "James Cook"
+    ]
+  }
+}

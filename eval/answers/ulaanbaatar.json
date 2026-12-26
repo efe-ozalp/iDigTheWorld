@@ -1,0 +1,34 @@
+{
+  "sample": "Written by hand as a sample of a good answer. No model that the app uses wrote this.",
+  "card": {
+    "enough": true,
+    "title": "The capital that used to move",
+    "hook": {
+      "text": "Ulaanbaatar began in 1638 as a centre for Buddhist monks who moved from place to place. It changed its location 29 times before it settled where it stands today, in 1778.",
+      "source": 1,
+      "quote": "founded in 1638 as a nomadic Buddhist monastic centre, changing location 29 times"
+    },
+    "facts": [
+      {
+        "text": "Large parts of the city are ger districts. Many of the people who have moved here from the rest of the country since 1990 live in them.",
+        "source": 1,
+        "quote": "a major portion of whom live in ger districts"
+      },
+      {
+        "text": "Folklore bands from Ulaanbaatar play their music far from home, in cities such as New York, London and Tokyo.",
+        "source": 1,
+        "quote": "Many of the traditional folklore bands play regularly around the world, including in New York, London and Tokyo."
+      },
+      {
+        "text": "The Ulaanbaatar Opera House stands in the centre of the city. Opera, ballet and concerts are performed there, sometimes together with ballet companies from other countries.",
+        "source": 1,
+        "quote": "hosts concerts and musical performances as well as opera and ballet performances"
+      }
+    ],
+    "subtopics": [
+      "Ger districts",
+      "Ulaanbaatar Opera House",
+      "Bogd Khan"
+    ]
+  }
+}

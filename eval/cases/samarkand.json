@@ -1,0 +1,38 @@
+{
+  "place": {
+    "placeId": "gn:1216265",
+    "name": "Samarkand",
+    "region": "Samarqand",
+    "country": "Uzbekistan",
+    "countryCode": "UZ",
+    "lat": 39.6542,
+    "lon": 66.9597,
+    "isOcean": false,
+    "summary": "",
+    "photoUrl": "",
+    "photoCredit": ""
+  },
+  "topicPath": [
+    "history"
+  ],
+  "sources": [
+    {
+      "title": "Samarkand",
+      "url": "https://en.wikipedia.org/wiki/Samarkand",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1390128221,
+      "body": "Samarkand is a major city in south-eastern Uzbekistan. Among the oldest continuously inhabited cities in Central Asia, it had a population of 882,000 inhabitants as of 2026, making it the second-largest city in Uzbekistan after Tashkent. It is the capital of the Samarkand Region and a district-level city that includes the urban-type settlements of Kimyogarlar, Farkhod, and Khishrav. It also served as the initial capital of the Uzbek Soviet Socialist Republic from 1925 until 1930.\nThere is evidence of human activity in the area of the city dating from the late Paleolithic. Although the exact date of Samarkand's founding remains uncertain, it has been proposed that the city was established between the 8th and 7th centuries BC. Historically, Samarkand has long been one of the principal urban centres of Iranian civilization in Central Asia and played a major role in the cultural and commercial networks of the Silk Road. It was the central city of the Sogdian civilisation. It was conquered by Alexander the Great in 329 BC; at that time, the city was known as Marakanda.\nIslam was introduced to the region in the 8th century AD following the Umayyad campaigns. Samarkand was the capital city of the Samanid Empire in the 9th century, under which New Persian gradually replaced Sogdian as the dominant language of the region. In the late 10th century, it became part of the Turkic Karakhanid Khanate. Thereafter, Samarkand was ruled by Turkic or Turko-Mongol dynasties until the Russian annexation in the 19th century, even though the city's culture and literary language remained Persian.\nSamarkand prospered from its location on the Silk Road between China, Persia, and Europe. At times, it was one of the largest cities in Central Asia. It was conquered by the Mongol Empire under Genghis Khan in 1220, which saw widespread destruction. In the 14th century, Timur made it the capital of the Timurid Empire, and Samarkand became a noted centre of Islamic scholarly study and the birthplace of the Timurid Renaissance. The Timurid and the later Uzbek Khanate of Bukhara periods made the most important architectural contributions to the urban landscape of the city, including the Registan Square, the Gur-i Amir Mausoleum, the Bibi-Khanym Mosque, and the Shah-i-Zinda Necropolis, which are now the iconic symbols of the city, well known for their cobalt and turquoise majolica tilework. In 2001, UNESCO added the city to its World Heritage List as Samarkand – Crossroads of Cultures.\nSamarkand has a multicultural and plurilingual identity and history that was significantly modified by the process of national delimitation in Central Asia. A significant part of the city's population consists of bilingual Tajik speakers, whereas Uzbek is the official language and Russian is also widely used in the public sphere, in accordance with the language policy of Uzbekistan.\nModern Samarkand is divided into two parts: the old city, which includes historical monuments, shops, and old private houses; and the new city, which was developed during the days of the Russian Empire and the Soviet Union and includes administrative buildings along with cultural centres and educational institutions.\n== History ==\n=== Early history ===\nSamarkand is one of the oldest inhabited cities in Central Asia, along with Bukhara, prospering from its location on the trade route between China and Europe. There is no direct evidence of when it was founded. Researchers at the Institute of Archaeology of Samarkand date the city's founding to around 700 BC.\nArchaeological excavations conducted within the city limits (Syob and midtown), as well as in suburban areas (Hojamazgil and Sazag'on), have unearthed 40,000-year-old evidence of human activity dating back to the Upper Paleolithic. A group of Mesolithic (12th–7th millennia BC) archaeological sites was discovered in the suburbs of Sazag'on-1, Zamichatosh, and Okhalik."
+    },
+    {
+      "title": "Registan",
+      "url": "https://en.wikipedia.org/wiki/Registan",
+      "site": "wikipedia",
+      "lang": "en",
+      "licence": "CC BY-SA 4.0",
+      "revision": 1385661190,
+      "body": "Registan, officially the Registan Square (Uzbek: Registon maydoni) is a historic public square in the city of Samarkand, Uzbekistan. It served as the heart of the Timurid Empire and later as the city's commercial, educational, and ceremonial center. The square is famed for its ensemble of three madrasas (Islamic schools): the Ulugh Beg Madrasa of the Timurid period, the Sherdar Madrasa and the Tilakari Madrasa, built later under the Uzbek Janid dynasty—which together represent some of the finest achievements of Islamic architecture in Central Asia. \nSeveral decades after the Mongol conquest, a Friday mosque was erected on Registan Square in Samarkand, the site that had served as the focal point of the Sarbadar uprising of 1365.\nPeople gathered on the Registan to hear royal proclamations, heralded by blasts on enormous copper pipes called dzharchis — and for public executions. The three madrasas feature distinctive Islamic style with muqarnas. The square was regarded as the hub of the Timurid Renaissance."
+    }
+  ]
+}
