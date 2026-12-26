@@ -16,8 +16,8 @@ The running record: status, decisions, open questions. Newest entries at the top
 | Lead: contracts in code, first migrations, stubs | `swarm/foundation` | Done | [#3](https://github.com/efe-ozalp/iDigTheWorld/pull/3) |
 | 1 Platform | `swarm/platform` | Merged | [#5](https://github.com/efe-ozalp/iDigTheWorld/pull/5) |
 | 2 Passport | `swarm/passport` | Reviewed, fixes under way | [#6](https://github.com/efe-ozalp/iDigTheWorld/pull/6) |
-| 3 Sticker | `swarm/sticker` | Reviewed, fixes under way | [#7](https://github.com/efe-ozalp/iDigTheWorld/pull/7) |
-| 4 AI | `swarm/ai` | Reviewed, fixes under way | [#8](https://github.com/efe-ozalp/iDigTheWorld/pull/8) |
+| 3 Sticker | `swarm/sticker` | Fixes done, waiting for its turn to merge | [#7](https://github.com/efe-ozalp/iDigTheWorld/pull/7) |
+| 4 AI | `swarm/ai` | Fixes done, waiting for its turn to merge | [#8](https://github.com/efe-ozalp/iDigTheWorld/pull/8) |
 | 5 Data | `swarm/data` | Core in review, extras still being built | [#9](https://github.com/efe-ozalp/iDigTheWorld/pull/9) |
 | 6 Review | `swarm/qa` | Reviews posted on #5 to #8 | |
 
@@ -84,6 +84,9 @@ These stay in place for now. Before the public launch, each needs an origin and 
 - **Owner:** replacement pictures, listed above.
 - **Owner:** the domain. Passports belong to the web address they were made on.
 - **Owner:** whether production gets its own Cloudflare account. A Cloudflare token can't be limited to one database, so with one account only settings keep staging away from players' data.
+- **Lead:** three made-up players on one address can still take down about 20 cards an hour. Readers then see the encyclopedia text, and an admin can restore them all in one call.
+- **Lead:** the hint writer looks up the pick's antipode without the decoys the plain hints now use.
+- **Lead:** a day that was given plain hints keeps them, even when the model is back a week ahead.
 - **Lead:** load a small globe picture first and the sharp one after it, as ARCHITECTURE.md section 10 asks. On a slow phone the globe waits 10 seconds for its picture.
 
 ## Open questions
