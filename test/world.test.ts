@@ -59,6 +59,45 @@ describe('every point on Earth has a name', () => {
   });
 });
 
+describe('names that need care', () => {
+  const at = async (lat: number, lon: number) => (await places.at({ lat, lon }, testCtx(), quick)).place;
+
+  it.each([
+    ['the Golan Heights', 33.0, 35.75],
+    ['Majdal Shams', 33.27, 35.77],
+    ['the Old City of Jerusalem', 31.7767, 35.2342],
+    ['Aksai Chin in the west', 35.3, 78.5],
+    ['Aksai Chin in the north', 35.8, 79.4],
+    ['the Paracel Islands', 16.83, 112.33],
+    ['the Spratly Islands', 10.73, 115.82],
+  ])('%s has no country', async (_, lat, lon) => {
+    const place = await at(lat, lon);
+    expect(place).toMatchObject({ country: '', region: '' });
+    expect(place.countryCode).toBeUndefined();
+  });
+
+  it('leaves their neighbours as they are', async () => {
+    expect(await at(33.2073, 35.57)).toMatchObject({ country: 'Israel' });
+    expect(await at(33.5138, 36.2765)).toMatchObject({ country: 'Syria' });
+    expect(await at(31.769, 35.2163)).toMatchObject({ name: 'Jerusalem', country: 'Israel' });
+    expect(await at(36.8, 79.5)).toMatchObject({ country: 'China' });
+  });
+
+  it('keeps a disputed town without its country when it is asked for by id', async () => {
+    const { placeId } = await at(33.27, 35.77);
+    expect(await places.byId(placeId!, testCtx())).toMatchObject({ name: 'Majdal Shams', country: '', region: '' });
+    expect((await places.many([placeId!], testCtx())).get(placeId!)).toMatchObject({ country: '' });
+  });
+
+  it('uses the names people there use, and still knows the old ones', async () => {
+    await testEnv.CONTENT.prepare(
+      "INSERT INTO places (place_id, name, region, country, cc, is_ocean, lat, lon, tz) VALUES ('gn:8640375', 'Ayers Rock', 'Northern Territory', 'Australia', 'AU', 0, -25.3569, 131.0608, 'Australia/Darwin')",
+    ).run();
+    expect(await places.byId('gn:8640375', testCtx())).toMatchObject({ name: 'Uluru', country: 'Australia' });
+    expect(await places.aliases('gn:8640375', testCtx())).toEqual(expect.arrayContaining(['Uluru', 'Ayers Rock']));
+  });
+});
+
 describe('the places bundled with the app', () => {
   const bundled = MOCK_DIGS.flatMap((dig) => [dig.origin, dig.destination]);
 
@@ -115,7 +154,10 @@ function wikimedia(answers: Record<string, unknown>) {
   });
   return asked;
 }
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 const TROMSO = { lat: 69.6489, lon: 18.9551 };
 const article = {
@@ -182,6 +224,41 @@ describe('words and pictures', () => {
     expect(place.name).toBe('Oslo');
     const row = await testEnv.CONTENT.prepare('SELECT details, fetched_at FROM places WHERE place_id = ?1').bind(place.placeId).first();
     expect(row).toEqual({ details: null, fetched_at: null });
+  });
+
+  it('are thin while the picture could not be asked for, and are looked for again soon', async () => {
+    const spot = { lat: 69.6489, lon: 18.9551 };
+    await testEnv.CONTENT.prepare("UPDATE places SET details = NULL, fetched_at = NULL, trying_until = NULL, rest_until = NULL WHERE name = 'Tromsø'").run();
+    // The words come, and then the queue is full.
+    wikimedia({ exintro: pages(article) });
+    const early = await places.at(spot, testCtx());
+    expect(early).toMatchObject({ thin: true, place: { photoUrl: '' } });
+    expect(early.place.summary).not.toBe('');
+    // Still thin for whoever comes next, without another try.
+    const asked = wikimedia({ exintro: pages(article), 'generator=images': pages(picture('Harbour.jpg', 'CC BY-SA 4.0')) });
+    expect((await places.at(spot, testCtx())).thin).toBe(true);
+    expect(asked).toEqual([]);
+    // Eleven minutes later it is made good.
+    const later = testCtx(new Date(Date.now() + 11 * 60_000));
+    await places.at(spot, later);
+    await vi.waitFor(async () => expect(await places.at(spot, later)).toMatchObject({ thin: false, place: { photoPageUrl: expect.stringContaining('Harbour') } }));
+  });
+
+  it('keep nobody waiting for an attempt that is over, even with the clock stopped', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const asked = vi.spyOn(upstream, 'fetchJson').mockResolvedValue(null);
+    const spot = { lat: 63.4305, lon: 10.3951 };
+    expect((await places.at(spot, testCtx())).thin).toBe(true);
+    const count = asked.mock.calls.length;
+    const started = performance.now();
+    for (let i = 0; i < 2; i++) expect(await places.at(spot, testCtx())).toMatchObject({ thin: true, place: { name: 'Trondheim' } });
+    expect(performance.now() - started).toBeLessThan(1000);
+    expect(asked).toHaveBeenCalledTimes(count);
+    // Two at once: the second stops waiting when the first gives up.
+    vi.setSystemTime(Date.now() + 60_000);
+    const both = await Promise.all([places.at(spot, testCtx()), places.at(spot, testCtx())]);
+    expect(both.map((answer) => answer.thin)).toEqual([true, true]);
+    expect(asked.mock.calls.length).toBeGreaterThan(count);
   });
 
   it('are cached for a minute while thin, and for a day when complete', async () => {

@@ -18,7 +18,7 @@ export const pages = {
     'Nearly every place opens on a photograph from Wikimedia Commons. Who took it and how it may be used is written in the corner of the picture. These four come with the app:',
   'common.credits.team': 'The horse, the fish, the teacup, the book, the hands, the soil, the drops of water and the stickers were supplied by the team.',
   'common.credits.names':
-    'Names of places follow GeoNames, and names of seas follow Natural Earth. Some places are claimed by more than one country. The names here take no side.',
+    'Names of places follow GeoNames, and names of seas follow Natural Earth. Some places are claimed by more than one country, and others have more than one name. The name you see here is not a judgement about who is right.',
   'common.credits.built': 'Built at MadHacks 2026, where it won 1st place.',
 
   'common.privacy.title': 'Privacy',

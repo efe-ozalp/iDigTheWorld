@@ -8,7 +8,7 @@ describe('numbers and times', () => {
     [['en-GB', 'de-DE'], 'en-GB', '12,742'],
     [['de-DE'], 'en-DE', '12.742'],
     [['hi'], 'en-IN', '12,742'],
-    [['not a tag', 'fr-CH'], 'en-CH', '12’742'],
+    [['not a tag', 'fr-BE'], 'en-BE', '12.742'],
     [[], 'en', '12,742'],
   ])('follow a visitor who reads %j, in English', (wanted, locale, number) => {
     expect(localeFor(wanted)).toBe(locale);

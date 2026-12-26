@@ -2,6 +2,7 @@ import type { Photo } from '../../shared/pictures.js';
 import type { LatLon, Place } from '../../shared/types.js';
 import { countryName } from './countries.js';
 import type { Town } from './gazetteer.js';
+import { type DisputedArea, disputedAt, nameOf } from './naming.js';
 
 /** One row of the places table: a place somebody has been to, or an area of the outlines. */
 export interface PlaceRow {
@@ -22,6 +23,7 @@ export interface PlaceRow {
   area: string;
   clock: 'own' | 'map' | 'ship';
   trying_until: number | null;
+  rest_until: number | null;
 }
 
 /** What has been written about a place, as kept in the details column. */
@@ -30,6 +32,8 @@ export interface Details {
   summaryUrl: string;
   facts: string[];
   photo: Photo | null;
+  /** True when a source did not answer, so that something may be missing that is there to be found. */
+  partial?: true;
 }
 
 export const readDetails = (row: PlaceRow): Details | null => (row.details ? (JSON.parse(row.details) as Details) : null);
@@ -67,8 +71,40 @@ export function toPlace(row: PlaceRow, at?: LatLon & { tz: string }): Place {
   };
 }
 
-export const readPlace = (db: D1Database, placeId: string): Promise<PlaceRow | null> =>
-  db.prepare('SELECT * FROM places WHERE place_id = ?1').bind(placeId).first<PlaceRow>();
+/** The row without a country, or a region that gives one away. */
+export const withoutCountry = <Row extends PlaceRow>(row: Row, { placeId }: DisputedArea): Row => ({
+  ...row,
+  region: '',
+  country: '',
+  cc: '',
+  area: placeId === row.place_id ? '' : placeId,
+});
+
+/** A row as the app speaks of it. Every row read from the table has to go through this. */
+export function settled<Row extends PlaceRow>(row: Row): Row {
+  const renamed = { ...row, name: nameOf(row.place_id, row.name) };
+  const disputed = row.place_id.startsWith('gn:') ? disputedAt(row) : null;
+  return disputed ? withoutCountry(renamed, disputed) : renamed;
+}
+
+export async function readPlace(db: D1Database, placeId: string): Promise<PlaceRow | null> {
+  const row = await db.prepare('SELECT * FROM places WHERE place_id = ?1').bind(placeId).first<PlaceRow>();
+  return row && settled(row);
+}
+
+/** Remembers a disputed area the first time anyone lands there. */
+export async function keepDisputed(db: D1Database, area: DisputedArea): Promise<PlaceRow> {
+  const kept = await db
+    .prepare(
+      `INSERT INTO places (place_id, name, region, country, cc, is_ocean, lat, lon, tz, clock, page)
+       VALUES (?1, ?2, '', '', '', 0, ?3, ?4, ?5, 'own', ?6)
+       ON CONFLICT (place_id) DO UPDATE SET name = excluded.name
+       RETURNING *`,
+    )
+    .bind(area.placeId, area.name, area.lat, area.lon, area.tz, area.page)
+    .first<PlaceRow>();
+  return kept!;
+}
 
 /** Remembers a town the first time anyone lands there. This is how its id becomes known to the rest of the app. */
 export async function keepTown(db: D1Database, town: Town): Promise<PlaceRow> {
@@ -94,5 +130,5 @@ export async function keepTown(db: D1Database, town: Town): Promise<PlaceRow> {
       town.id,
     )
     .first<PlaceRow>();
-  return kept!;
+  return settled(kept!);
 }

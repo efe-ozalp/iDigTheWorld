@@ -12,12 +12,14 @@ import { wikimediaFor } from './wikimedia.js';
 const DAY_MS = 86_400_000;
 /** Articles change, and so do licences. */
 const KEEP_DAYS = 60;
-/** With something missing because a source did not answer, try again sooner. */
-const KEEP_DAYS_PARTIAL = 1;
+/** With something missing because a source did not answer, the next visitor after this many minutes tries again. */
+const KEEP_PARTIAL_MS = 10 * 60_000;
 /** How long a player waits for a place nobody has visited before. The reply is "thin" after that. */
 const PATIENCE_MS = 3800;
 /** How long one request may keep others from fetching the same place. */
 const LEASE_MS = 25_000;
+/** How long a place is left alone after an attempt that found nothing because nobody answered. */
+const REST_MS = 25_000;
 const POLL_MS = 400;
 
 /** An ocean's article shows its ports, islands and birds. The bundled view of open water shows an ocean. */
@@ -41,9 +43,11 @@ async function fetchDetails(row: PlaceRow, ctx: Ctx): Promise<Found> {
   const found = await describe({ ...row, kind }, wikimediaFor(ctx));
   const wider = await widerPlaces(row, ctx);
   /** The details of a wider place, fetched and stored for all its towns the first time one needs them. */
+  let complete = found.complete;
   const borrowed = async (pick: (details: Details) => boolean): Promise<Details | null> => {
     for (const place of wider) {
       const details = readDetails(place) ?? (await refresh(place, ctx)).details;
+      if (!details || details.partial) complete = false;
       if (details && pick(details)) return details;
     }
     return null;
@@ -55,23 +59,27 @@ async function fetchDetails(row: PlaceRow, ctx: Ctx): Promise<Found> {
   if (!photo && kind === 'water') photo = LAKE_LIKE.test(row.name) ? null : OCEAN_FALLBACK;
   if (!photo) photo = (await borrowed((d) => !!d.photo))?.photo ?? null;
   const { summary, summaryUrl, facts } = words;
-  return { ...found, summary, summaryUrl, facts, photo, ownWords };
+  return { ...found, summary, summaryUrl, facts, photo, ownWords, complete };
 }
 
 interface Answer {
   details: Details | null;
-  /** True for something to show now that is not worth keeping. */
+  /** True when something may be missing: the browser looks for it itself, and the reply is not kept for long. */
   thin: boolean;
 }
 
 /** Fetches and stores a place's details. */
 async function refresh(row: PlaceRow, ctx: Ctx): Promise<Answer> {
-  const { complete, ownWords, page, wikidata, ...details } = await fetchDetails(row, ctx);
+  const { complete, ownWords, page, wikidata, ...found } = await fetchDetails(row, ctx);
   const before = readDetails(row);
-  // A bad day at Wikimedia must not cost a place the words or the picture it already has.
-  if (!complete && before) {
-    details.photo ??= before.photo;
-    if (!details.summary) Object.assign(details, { summary: before.summary, summaryUrl: before.summaryUrl, facts: before.facts });
+  let details: Details = found;
+  if (!complete) {
+    // A bad day at Wikimedia must not cost a place the words or the picture it already has.
+    if (before && !before.partial) details = before;
+    else {
+      const words = found.summary && (ownWords || !before?.summary) ? found : (before ?? found);
+      details = { summary: words.summary, summaryUrl: words.summaryUrl, facts: words.facts, photo: found.photo ?? before?.photo ?? null, partial: true };
+    }
   }
   // While Wikimedia is out of reach, the country's words will do for this visitor but not for the next.
   if (!complete && !before && !ownWords) return { details: details.summary || details.photo ? details : null, thin: true };
@@ -83,19 +91,19 @@ async function refresh(row: PlaceRow, ctx: Ctx): Promise<Answer> {
     .bind(
       row.place_id,
       JSON.stringify(details),
-      complete ? now : now - (KEEP_DAYS - KEEP_DAYS_PARTIAL) * DAY_MS,
+      complete ? now : now - KEEP_DAYS * DAY_MS + KEEP_PARTIAL_MS,
       page ?? null,
       wikidata ?? null,
     )
     .run();
-  return { details, thin: false };
+  return { details, thin: !!details.partial };
 }
 
 /** True for the one request that gets to fetch a place; everyone else waits for what it finds. */
 async function takeLease(row: PlaceRow, ctx: Ctx): Promise<boolean> {
   const now = ctx.now().getTime();
   const taken = await ctx.env.CONTENT.prepare(
-    `UPDATE places SET trying_until = ?2 WHERE place_id = ?1 AND (trying_until IS NULL OR trying_until <= ?3) RETURNING place_id`,
+    `UPDATE places SET trying_until = ?2 WHERE place_id = ?1 AND coalesce(trying_until, 0) <= ?3 AND coalesce(rest_until, 0) <= ?3 RETURNING place_id`,
   )
     .bind(row.place_id, now + LEASE_MS, now)
     .first();
@@ -106,12 +114,26 @@ const pause = (ms: number) => new Promise<null>((resolve) => setTimeout(() => re
 
 const NOTHING: Answer = { details: null, thin: true };
 
-/** Waits for another request's answer to appear in the table. */
-async function watch(row: PlaceRow, until: number, ctx: Ctx): Promise<Answer> {
-  while (Date.now() < until) {
+/** Fetches a place under the lease. Whatever happens, the lease ends with it, so that nobody waits for longer. */
+async function attempt(row: PlaceRow, ctx: Ctx): Promise<Answer> {
+  const answer = await refresh(row, ctx).catch(() => NOTHING);
+  // Does nothing after a success, which has ended the lease already.
+  await ctx.env.CONTENT.prepare('UPDATE places SET trying_until = NULL, rest_until = ?2 WHERE place_id = ?1 AND trying_until IS NOT NULL')
+    .bind(row.place_id, ctx.now().getTime() + REST_MS)
+    .run()
+    .catch(() => undefined);
+  return answer;
+}
+
+/** Waits for another request's answer to appear in the table, or for that request to give up. */
+async function watch(row: PlaceRow, patienceMs: number, ctx: Ctx): Promise<Answer> {
+  // Counted in looks, not read from a clock, so that it ends whatever the clock does.
+  for (let look = 0; look < patienceMs / POLL_MS; look++) {
     await pause(POLL_MS);
     const now = await readPlace(ctx.env.CONTENT, row.place_id);
-    if (now?.details) return { details: readDetails(now), thin: false };
+    const details = now && readDetails(now);
+    if (details) return { details, thin: !!details.partial };
+    if (!now?.trying_until) break;
   }
   return NOTHING;
 }
@@ -121,19 +143,20 @@ async function watch(row: PlaceRow, until: number, ctx: Ctx): Promise<Answer> {
  * the work goes on after the reply, and the next visitor gets them.
  */
 export async function ensureDetails(row: PlaceRow, ctx: Ctx, patienceMs = PATIENCE_MS): Promise<boolean> {
-  const started = Date.now();
   const old = !row.fetched_at || row.fetched_at < ctx.now().getTime() - KEEP_DAYS * DAY_MS;
-  if (row.details && !old) return true;
+  const kept = readDetails(row);
+  if (kept && !old) return !kept.partial;
 
+  const resting = (row.rest_until ?? 0) > ctx.now().getTime();
   let found: Promise<Answer>;
-  if (await takeLease(row, ctx)) {
-    found = refresh(row, ctx).catch(() => NOTHING);
+  if (!resting && (await takeLease(row, ctx))) {
+    found = attempt(row, ctx);
     ctx.waitUntil(found);
   } else {
-    found = row.details ? Promise.resolve(NOTHING) : watch(row, started + patienceMs, ctx);
+    found = row.details || resting ? Promise.resolve(NOTHING) : watch(row, patienceMs, ctx);
   }
   // Something old is better than a wait.
-  if (row.details) return true;
+  if (kept) return !kept.partial;
   if (patienceMs <= 0) return false;
 
   const { details, thin } = (await Promise.race([found, pause(patienceMs)])) ?? NOTHING;

@@ -5,8 +5,9 @@ import type { Ctx, PlaceModule } from './modules.js';
 import { shoresNear, townsById } from './places/coast.js';
 import { ensureDetails } from './places/details.js';
 import { pickTown, type Town, townRows, townsNear } from './places/gazetteer.js';
+import { type DisputedArea, disputedAt, formerName } from './places/naming.js';
 import { areaIn, oceanAt, tileKeys } from './places/outlines.js';
-import { keepTown, nauticalZone, type PlaceRow, readDetails, readPlace, toPlace } from './places/rows.js';
+import { keepDisputed, keepTown, nauticalZone, type PlaceRow, readDetails, readPlace, settled, toPlace, withoutCountry } from './places/rows.js';
 import { sourcesFor } from './places/sources.js';
 
 /**
@@ -24,7 +25,7 @@ const FAR_SQUARES = 3;
 
 const wrap = (lon: number) => (lon >= -180 && lon < 180 ? lon : ((((lon + 180) % 360) + 360) % 360) - 180);
 
-type Found = { town: Town } | { area: string };
+type Found = { town: Town } | { area: string } | { disputed: DisputedArea };
 
 /** The town at a point, or failing that the sea, lake, region or country it is in. */
 async function locate(point: LatLon, ctx: Ctx): Promise<Found> {
@@ -37,10 +38,13 @@ async function locate(point: LatLon, ctx: Ctx): Promise<Found> {
   const tile = tiles.results[0] as { tile: number; body: string } | undefined;
   const area = (tile && areaIn(tile, point)) ?? oceanAt(point);
   const isLand = area.startsWith('land:');
+  const disputed = isLand ? disputedAt(point) : null;
+  if (disputed?.asOne) return { disputed };
   const cc = isLand ? area.slice(5, 7) : '';
 
   const town = pickTown(townRows(near), point, cc, isLand ? NEAR_KM : HARBOUR_KM);
   if (town) return { town };
+  if (disputed) return { disputed };
   if (!isLand) return { area };
   const far = pickTown(townRows(await townsNear(db, point, FAR_SQUARES).all()), point, cc, FAR_KM);
   return far ? { town: far } : { area };
@@ -48,6 +52,9 @@ async function locate(point: LatLon, ctx: Ctx): Promise<Found> {
 
 async function rowOf(found: Found, ctx: Ctx): Promise<PlaceRow> {
   const db = ctx.env.CONTENT;
+  const disputed = 'disputed' in found ? found.disputed : 'town' in found ? disputedAt(found.town) : null;
+  if (disputed && ('disputed' in found || disputed.asOne)) return (await readPlace(db, disputed.placeId)) ?? keepDisputed(db, disputed);
+  if ('disputed' in found) throw new Error('Unreachable');
   if ('town' in found) return (await readPlace(db, `gn:${found.town.id}`)) ?? keepTown(db, found.town);
   // A region that has been renamed since the outlines were drawn still has its country.
   const row = (await readPlace(db, found.area)) ?? (await readPlace(db, found.area.replace(/^(land:..).*/, '$1')));
@@ -61,8 +68,10 @@ const zoneAt = (row: PlaceRow, point: LatLon) =>
 /** A row as it is sent to the browser, with its words and picture fetched if this is the first visit. */
 async function answer(row: PlaceRow, point: LatLon, ctx: Ctx, wait: boolean) {
   const complete = await ensureDetails(row, ctx, wait ? undefined : 0);
+  // A city can lie on both sides of a line, as Jerusalem does: then it depends on the spot.
+  const disputed = row.is_ocean ? null : disputedAt(point);
   return {
-    place: toPlace(row, { lat: point.lat, lon: point.lon, tz: zoneAt(row, point) }),
+    place: toPlace(disputed ? withoutCountry(row, disputed) : row, { lat: point.lat, lon: point.lon, tz: zoneAt(row, point) }),
     facts: readDetails(row)?.facts ?? [],
     thin: !complete,
   };
@@ -87,13 +96,13 @@ export const places: PlaceModule = {
     const { results } = await ctx.env.CONTENT.prepare('SELECT * FROM places WHERE place_id IN (SELECT value FROM json_each(?1))')
       .bind(JSON.stringify(placeIds.slice(0, 100)))
       .all<PlaceRow>();
-    return new Map(results.map((row) => [row.place_id, toPlace(row)]));
+    return new Map(results.map((row) => [row.place_id, toPlace(settled(row))]));
   },
 
   async nearestCoast({ lat, lon }, ctx) {
     const point = { lat, lon: wrap(lon) };
     const here = await locate(point, ctx);
-    if ('town' in here || here.area.startsWith('land:')) return null;
+    if (!('area' in here) || here.area.startsWith('land:')) return null;
 
     const db = ctx.env.CONTENT;
     const shores = shoresNear(point);
@@ -129,6 +138,6 @@ export const places: PlaceModule = {
       .prepare('SELECT names FROM aliases WHERE place_id IN (?1, ?2)')
       .bind(row.place_id, row.area)
       .all<{ names: string }>();
-    return [...new Set([row.name, row.region, ...results.flatMap((r) => JSON.parse(r.names) as string[])])].filter(Boolean);
+    return [...new Set([row.name, formerName(row.place_id) ?? '', row.region, ...results.flatMap((r) => JSON.parse(r.names) as string[])])].filter(Boolean);
   },
 };

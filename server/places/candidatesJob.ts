@@ -1,7 +1,7 @@
 import { describe } from '../../shared/describe.js';
 import { IMAGE_FIELDS, isUsable, OCEAN_FALLBACK, type PicturePage } from '../../shared/pictures.js';
 import type { Ctx } from '../modules.js';
-import type { PlaceRow } from './rows.js';
+import { type PlaceRow, settled } from './rows.js';
 import { wikimediaFor } from './wikimedia.js';
 
 /**
@@ -51,7 +51,7 @@ export async function refreshCandidates(ctx: Ctx): Promise<void> {
   }
 
   for (const row of lost.slice(0, MOST_REPLACED)) {
-    const { photo, complete } = await describe({ ...row, kind: row.is_ocean ? 'water' : 'town' }, get);
+    const { photo, complete } = await describe({ ...settled(row), kind: row.is_ocean ? 'water' : 'town' }, get);
     if (photo) {
       await db
         .prepare('UPDATE candidates SET photo_url = ?2, photo_credit = ?3, photo_page_url = ?4, checked_at = ?5 WHERE place_id = ?1')

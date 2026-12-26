@@ -96,12 +96,18 @@ export function licenceOf(info: ImageInfo): string | null {
   return FREE_LICENCE.test(licence) && !NOT_FREE.test(licence) ? licence : null;
 }
 
-/** Large, wide, a JPEG, freely licensed, and not a map, scan, artwork or close-up by its name, author or description. */
+/** Who made it, in full, or nothing when the file does not say. */
+const authorOf = (info: ImageInfo) => field(info, 'Artist').replace(/^(unknown\s*(author|artist|photographer)?\s*)+$/i, '');
+
+/** Licences that ask for no name. Under any other, a picture without its author's name may not be shown. */
+const NEEDS_NO_AUTHOR = /^(cc0|public domain|pd\b|no )/i;
+
+/** Large, wide, a JPEG, freely licensed, credited, and not a map, scan, artwork or close-up by its name, author or description. */
 export function isUsable(page: PicturePage, info: ImageInfo): boolean {
   const shape = info.width / info.height;
   if (info.mime !== 'image/jpeg' || info.width < 1000 || shape < 1.15 || shape > 2.6) return false;
   // A file kept on a single Wikipedia instead of on Commons is often there because it is not free.
-  if (!info.descriptionurl.startsWith('https://commons.wikimedia.org/') || !licenceOf(info)) return false;
+  if (!info.descriptionurl.startsWith('https://commons.wikimedia.org/') || !toPhoto(info)) return false;
   if (!isPossible(page.title)) return false;
   const described = `${field(info, 'Artist')} ${field(info, 'ImageDescription').slice(0, 300)}`;
   return !DESCRIBED_AS_NOT_A_VIEW.test(described) && !NOT_FOR_CHILDREN.test(`${page.title.replace(/_/g, ' ')} ${described}`);
@@ -113,12 +119,12 @@ export const isPossible = (title: string) => /\.jpe?g$/i.test(title) && !NOT_A_V
 export function toPhoto(info: ImageInfo): Photo | null {
   const licence = licenceOf(info);
   if (!licence) return null;
-  const artist = field(info, 'Artist');
-  const author = artist.length > 70 ? `${artist.slice(0, 69).trimEnd()}…` : artist || 'unknown author';
+  const author = authorOf(info);
+  if (!author && !NEEDS_NO_AUTHOR.test(licence)) return null;
   return {
     // Without the campaign tags the API adds to every address.
     url: (info.thumburl ?? info.url).split('?')[0],
-    credit: `Photo: ${author}, ${licence.replace(/^public domain$/i, 'public domain')}, via Wikimedia Commons.`,
+    credit: `Photo: ${author && `${author}, `}${licence.replace(/^public domain$/i, 'public domain')}, via Wikimedia Commons.`,
     pageUrl: info.descriptionurl,
   };
 }

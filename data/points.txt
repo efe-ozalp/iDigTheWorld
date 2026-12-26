@@ -28,7 +28,7 @@
 41.0082 28.9784 | Istanbul | Turkey | Europe/Istanbul
 9.0320 38.7469 | Addis Ababa | Ethiopia | Africa/Addis_Ababa
 -12.0464 -77.0428 | Lima | Peru | America/Lima
-47.9077 106.8832 | Ulan Bator | Mongolia | Asia/Ulaanbaatar
+47.9077 106.8832 | Ulaanbaatar | Mongolia | Asia/Ulaanbaatar
 
 # Small and far away.
 -54.8019 -68.3030 | Ushuaia | Argentina | America/Argentina/Ushuaia
@@ -112,21 +112,24 @@
 31.9038 35.2034 | Ramallah | Palestinian Territory | Asia/Hebron
 31.5017 34.4668 | Gaza | Palestinian Territory | Asia/Gaza
 31.7690 35.2163 | Jerusalem | Israel | Asia/Jerusalem
-9.5600 44.0650 | Hargeysa | Somalia | Africa/Mogadishu
+9.5600 44.0650 | Hargeisa | Somalia | Africa/Mogadishu
 35.1856 33.3823 | Nicosia | Cyprus | Asia/Nicosia
 35.3417 33.3192 | Kyrenia | Cyprus | Asia/Famagusta
 19.9026 -75.1000 | sea:caribbean-sea | - | Etc/GMT+5
 34.0837 74.7973 | Srinagar | India | Asia/Kolkata
 34.1526 77.5771 | Leh | India | Asia/Kolkata
 34.3700 73.4711 | Muzaffarābād | Pakistan | Asia/Karachi
-35.3000 79.3000 | land:CN-XJ | China | Asia/Urumqi
-33.2700 35.7700 | Majdal Shams | Israel | Asia/Jerusalem
+35.3000 79.3000 | land:aksai-chin | - | Asia/Urumqi
+35.6000 79.6000 | land:aksai-chin | - | Asia/Urumqi
+35.3390 78.8650 | land:aksai-chin | - | Asia/Urumqi
+31.7767 35.2342 | Jerusalem | - | Asia/Jerusalem
+33.2700 35.7700 | Majdal Shams | - | Asia/Jerusalem
 46.8403 29.6433 | Tiraspol | Moldova | Europe/Chisinau
 43.0015 41.0234 | Sokhumi | Georgia | Europe/Moscow
 42.2256 43.9700 | Ts’khinvali | Georgia | Asia/Tbilisi
 27.0960 93.6166 | Itanagar | India | Asia/Kolkata
 43.8000 145.5000 | Yuzhno-Kurilsk | Russia | Asia/Sakhalin
-16.8333 112.3333 | Sansha | China | Asia/Shanghai
+16.8333 112.3333 | land:paracel-islands | - | Asia/Shanghai
 22.3193 114.1694 | Sham Shui Po | Hong Kong | Asia/Hong_Kong
 52.2000 104.3000 | Irkutsk | Russia | Asia/Irkutsk
 37.2400 131.8650 | sea:sea-of-japan | - | Etc/GMT-9
