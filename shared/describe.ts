@@ -1,5 +1,5 @@
-import { unsafeReason } from '../ai/safety.js';
 import { bestPicture, type Photo, type PicturePage } from './pictures.js';
+import { unsuitableWord } from './suitable.js';
 import { openingOf } from './text.js';
 import type { LatLon } from './types.js';
 import * as wikipedia from './wikipedia.js';
@@ -67,7 +67,7 @@ export async function describe(subject: Subject, get: wikipedia.Get, banned: Rea
     return bestPicture(allowed(got(await wikipedia.picturesNamed(terms, get))), [name], { of: kind });
   };
 
-  const { summary, facts } = article ? openingOf(article.text, (sentence) => !unsafeReason(sentence)) : { summary: '', facts: [] };
+  const { summary, facts } = article ? openingOf(article.text, (sentence) => !unsuitableWord(sentence)) : { summary: '', facts: [] };
   const picture = await photo();
   return {
     summary,

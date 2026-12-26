@@ -1,4 +1,4 @@
-import { unsuitableWord } from '../../ai/safety.js';
+import { unsuitableWord } from '../../shared/suitable.js';
 import type { Topic } from '../../shared/types.js';
 import * as wikipedia from '../../shared/wikipedia.js';
 import type { Ctx, SourceText } from '../modules.js';
