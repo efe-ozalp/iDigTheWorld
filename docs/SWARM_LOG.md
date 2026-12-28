@@ -101,5 +101,6 @@ These stay in place for now. Before the public launch, each needs an origin and 
 ## Open questions
 
 - How does Wikimedia count requests that leave from Cloudflare's shared addresses? Tested in migration stage 2.
-- What does a card really cost, and how good is it? Answered by one live run of the evaluation set, about $1.20. The owner said yes on 2026-12-27; it waits for the key.
-- Is Haiku 5.5 good enough to check cards as well as write them? The same run answers it.
+- Why do so many hints fail? The live run on 2026-12-27 ($1.34 in all) got a safe set for only 4 of 12 places, at about $0.08 a place tried. At that rate a day's hints cost about $0.24, not the $0.045 estimated. The run doesn't say why a set failed, so it has to print the reasons before it is worth running again.
+- Are the cards checked too strictly? In the same run Haiku 5.5 wrote 21 of 31 cards (the rest show encyclopedia text), at about $0.0033 a place, so $1 buys about 300. The checker caught every planted mistake. Sonnet 5.6 disagreed with 9 of the 21, mostly over wording ("soon", "followed by"), with a few real slips. The introductions are also dull for children.
+- Another live run costs about the same and needs the owner's yes.
