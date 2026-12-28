@@ -3,14 +3,15 @@ import type { Stamp } from '../../shared/contracts';
 import { t } from '../i18n';
 
 /**
- * One ink stamp on a visa page. Its shape, ink and tilt come from the place's
- * id, so a place is always stamped the same way. The sea has shapes of its own.
+ * One visa, stamped in ink: a country's, or a sea's. Its shape, ink, wording and
+ * tilt come from its id, so a country always stamps the same way. The sea has
+ * shapes of its own.
  */
 
 const LAND_INKS = ['#a3241c', '#1f6b3a', '#5a2d82', '#33302c', '#83500f', '#1d3f8f'];
 const SEA_INKS = ['#1a5fa8', '#0c6d78', '#24407f'];
 
-/** A steady number from a text (FNV-1a), so the same place always gives the same stamp. */
+/** A steady number from a text (FNV-1a), so the same country always gives the same stamp. */
 function numberFrom(text: string): number {
   let hash = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
@@ -85,7 +86,7 @@ const LAND_SHAPES: Shape[] = [
         <path d="M20 80h8M172 80h8" strokeWidth="3" />
       </>
     ),
-    wide: 140, narrow: 142, reach: 42,
+    wide: 122, narrow: 142, reach: 42,
   },
 ];
 
@@ -126,17 +127,26 @@ const SEA_SHAPES: Shape[] = [
   },
 ];
 
-/** A long name on two lines, broken at the space nearest its middle. */
-function twoLines(name: string): string[] {
-  if (name.length <= 10 || !name.includes(' ')) return [name];
-  const middle = name.length / 2;
-  const spaces = [...name].flatMap((letter, i) => (letter === ' ' ? [i] : []));
-  const cut = spaces.reduce((best, i) => (Math.abs(i - middle) < Math.abs(best - middle) ? i : best));
-  return [name.slice(0, cut), name.slice(cut + 1)];
+/** A long name on two or three lines, broken where the longest line comes out shortest. */
+function inLines(name: string): string[] {
+  const words = name.split(' ');
+  const breakInto = (from: number, count: number): string[] => {
+    if (count === 1) return [words.slice(from).join(' ')];
+    const ways = Array.from({ length: words.length - from - count + 1 }, (_, i) => [
+      words.slice(from, from + i + 1).join(' '),
+      ...breakInto(from + i + 1, count - 1),
+    ]);
+    const longest = (lines: string[]) => Math.max(...lines.map((line) => line.length));
+    return ways.reduce((best, way) => (longest(way) < longest(best) ? way : best));
+  };
+  return breakInto(0, Math.min(words.length, name.length <= 10 ? 1 : name.length <= 24 ? 2 : 3));
 }
 
 /** The largest size at which a line of capitals fits, up to a limit. */
 const fit = (line: string, width: number, most: number) => Math.max(6, Math.min(most, width / (line.length * 0.72)));
+
+/** What an officer's stamp says over the country's name. */
+const LAND_WORDS = ['passport.stamp.visa', 'passport.stamp.admitted', 'passport.stamp.entry', 'passport.stamp.arrived'] as const;
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const inkDate = (day: string) => `${Number(day.slice(8))} ${MONTHS[Number(day.slice(5, 7)) - 1] ?? ''} ${day.slice(0, 4)}`;
@@ -149,15 +159,15 @@ export const longDate = (day: string): string => {
 };
 
 export default function PassportStamp({ stamp }: { stamp: Stamp }) {
-  const number = numberFrom(stamp.placeId);
+  const number = numberFrom(stamp.id);
   const pick = <T,>(from: readonly T[], shift: number): T => from[(number >>> shift) % from.length];
   const ink = pick(stamp.isOcean ? SEA_INKS : LAND_INKS, 5);
   const tilt = ((number >>> 9) % 25) - 12;
   const shift = { x: ((number >>> 14) % 9) - 4, y: ((number >>> 18) % 9) - 4 };
 
-  const name = twoLines(stamp.name.toLocaleUpperCase('en'));
-  const above = (stamp.country || t('passport.stamp.sea')).toLocaleUpperCase('en');
-  const sizeIn = (width: number) => Math.min(...name.map((line) => fit(line, width, name.length > 1 ? 23 : 32)));
+  const name = inLines(stamp.name.toLocaleUpperCase('en'));
+  const above = t(stamp.isOcean ? 'passport.stamp.sea' : pick(LAND_WORDS, 22)).toLocaleUpperCase('en');
+  const sizeIn = (width: number) => Math.min(...name.map((line) => fit(line, width, [34, 24, 18][name.length - 1])));
   // A long name goes on one of the wider stamps, where it can still be read.
   const shapes = stamp.isOcean ? SEA_SHAPES : LAND_SHAPES;
   const readable = shapes.filter((shape) => sizeIn(shape.wide) >= 14 && fit(above, shape.narrow, 13) >= 8.5);
@@ -183,13 +193,12 @@ export default function PassportStamp({ stamp }: { stamp: Stamp }) {
     </g>
   );
 
-  const place = [stamp.name, stamp.country].filter(Boolean).join(', ');
   return (
     <svg
       className="passport-stamp"
       viewBox="0 0 200 160"
       role="img"
-      aria-label={t(stamp.visits > 1 ? 'passport.stamp.again' : 'passport.stamp', { place, date: longDate(stamp.firstVisit) })}
+      aria-label={t(stamp.visits > 1 ? 'passport.stamp.again' : 'passport.stamp', { place: stamp.name, date: longDate(stamp.firstVisit) })}
       style={{ color: ink, transform: `translate(${shift.x}%, ${shift.y}%) rotate(${tilt}deg)` }}
     >
       <g filter="url(#passport-ink)">

@@ -12,7 +12,7 @@ const count = async (table: string) => (await db.prepare(`SELECT COUNT(*) AS n F
 const body = async <T = Record<string, unknown>>(response: Response) => (await response.json()) as T;
 const madison = (x = 0.4, y = 0.5, tilt = 3) => ({ version: 1, stickers: [{ id: 'madison', x, y, tilt }] });
 const place = (placeId: string, name: string, isOcean = false): Place => ({
-  placeId, name, country: isOcean ? '' : 'Testland', isOcean, lat: 0, lon: 0, summary: '', photoUrl: '', photoCredit: '',
+  placeId, name, country: '', isOcean, lat: 0, lon: 0, summary: '', photoUrl: '', photoCredit: '',
 });
 const requestFrom = (visitor: Visitor) => new Request('https://idig.test/', { headers: { Cookie: visitor.cookie! } });
 const idOf = async (visitor: Visitor) => (await players.current(requestFrom(visitor), testCtx()))!.playerId;
@@ -174,26 +174,14 @@ describe('stamps', () => {
     const first = await body<PassportResponse>(await visitor.get('/api/passport'));
     expect(first.stampCount).toBe(66);
     expect(first.stamps).toHaveLength(60);
-    expect(first.stamps[0]).toEqual({ placeId: 'sea:coral-sea', name: 'Coral Sea', country: '', isOcean: true, firstVisit: '2026-12-24', visits: 1 });
+    expect(first.stamps[0]).toEqual({ id: 'sea:coral-sea', name: 'Coral Sea', isOcean: true, firstVisit: '2026-12-24', visits: 1 });
     const rest = await body<PassportResponse>(await visitor.get(`/api/passport?stamps=${encodeURIComponent(first.nextStamps!)}`));
     expect(rest.stamps).toHaveLength(6);
     expect(rest.nextStamps).toBeNull();
     const every = [...first.stamps, ...rest.stamps];
-    expect(new Set(every.map((stamp) => stamp.placeId)).size).toBe(66);
+    expect(new Set(every.map((stamp) => stamp.id)).size).toBe(66);
     expect(every.map((stamp) => stamp.firstVisit)).toEqual(every.map((stamp) => stamp.firstVisit).sort().reverse());
     expect((await visitor.get('/api/passport?stamps=nonsense')).status).toBe(400);
-  });
-
-  it('look a missing name up, and still show a stamp whose place is gone', async () => {
-    const visitor = await newcomer();
-    const id = await idOf(visitor);
-    for (const placeId of ['gn:3117735', 'gn:404', 'sea:lost-sea']) {
-      await db.prepare(`INSERT INTO stamps (player_id, place_id, first_day) VALUES (?1, ?2, '2026-12-24')`).bind(id, placeId).run();
-    }
-    const { stamps } = await body<PassportResponse>(await visitor.get('/api/passport'));
-    expect(stamps.map((stamp) => [stamp.name, stamp.isOcean])).toEqual([
-      ['Lost Sea', true], ['A place on Earth', false], ['Madrid', false],
-    ]);
   });
 });
 
@@ -280,14 +268,14 @@ describe('saving a copy', () => {
     const visitor = await newcomer();
     const id = await idOf(visitor);
     const rows = Array.from({ length: 510 }, (_, i) =>
-      db.prepare(`INSERT INTO stamps (player_id, place_id, first_day, name) VALUES (?1, ?2, '2026-12-24', 'Town')`).bind(id, `gn:${i}`));
+      db.prepare(`INSERT INTO stamps (player_id, stamp_id, first_day, name, is_ocean) VALUES (?1, ?2, '2026-12-24', 'Somewhere', 0)`).bind(id, `gn:${i}`));
     await db.batch(rows);
     const response = await visitor.get('/api/player/export');
     expect(response.headers.get('Content-Disposition')).toMatch(/^attachment; filename="idigtheworld-passport-\d{4}-\d\d-\d\d\.json"$/);
     expect(response.headers.get('Cache-Control')).toBe('private, no-store');
     const copy = await body<PlayerExport>(response);
     expect(copy.stickers).toHaveLength(1);
-    expect(new Set(copy.stamps.map((stamp) => stamp.placeId)).size).toBe(510);
+    expect(new Set(copy.stamps.map((stamp) => stamp.id)).size).toBe(510);
     expect(JSON.stringify(copy)).not.toContain(String(id));
   });
 });
@@ -305,7 +293,7 @@ describe('the nightly clean-up', () => {
       ...Array.from({ length: 7 }, (_, i) => seen(10 + i, '2025-01-01')),
       db.prepare(`INSERT INTO stickers VALUES (2, 'madison', 'Madison', '', 0, 0.5, 0.5, 0)`),
       db.prepare(`INSERT INTO passport_keys VALUES (3, x'00', '2025-11-23')`),
-      db.prepare(`INSERT INTO stamps (player_id, place_id, first_day) VALUES (1, 'gn:1', '2025-11-23')`),
+      db.prepare(`INSERT INTO stamps (player_id, stamp_id, first_day, name, is_ocean) VALUES (1, 'country:Chile', '2025-11-23', 'Chile', 0)`),
       dig('old', '2026-11-23'), dig('kept', '2026-11-24'),
       db.prepare(`INSERT INTO counters VALUES ('spent', 1, ?1), ('running', 1, ?2)`).bind(now, now + 1),
     ]);

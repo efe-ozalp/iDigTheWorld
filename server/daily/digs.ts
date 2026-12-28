@@ -211,7 +211,7 @@ export async function surface(playerId: number, digId: string, ctx: Ctx): Promis
     // Only the name is needed here. The page asks for the words and the photo by itself.
     const { place } = await places.at(dig, ctx, { wait: false });
     const { daily, extra } = await judge(dig, place.isOcean, ctx);
-    const { stamp, isNew } = await players.addStamp(playerId, place, dig.day, ctx);
+    const { stamp, isNew } = await players.addStamp(playerId, place, dig.day, ctx, dig);
     extra.push(ctx.env.GAME.prepare('UPDATE digs SET place_id = ?1 WHERE dig_id = ?2').bind(place.placeId ?? null, digId));
     return { answer: { stamp, isNewStamp: isNew, daily }, daily, extra };
   });

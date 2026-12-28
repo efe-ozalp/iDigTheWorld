@@ -22,7 +22,19 @@ describe('players', () => {
     expect(JSON.stringify(stored.results)).not.toContain(cookie.split('=')[1]);
   });
 
-  it('counts visits on one stamp per place, and keeps one sticker per day', async () => {
+  it('stamps a visa for the country, never the town, and one for each sea', async () => {
+    const ctx = testCtx();
+    const { playerId } = await players.ensure(withCookie(), ctx);
+    const stamped = async (lat: number, lon: number) => (await players.addStamp(playerId, (await places.at({ lat, lon }, ctx)).place, '2026-12-24', ctx, { lat, lon })).stamp;
+    expect(await stamped(40.4, -3.7)).toEqual({ id: 'country:Spain', name: 'Spain', isOcean: false, firstVisit: '2026-12-24', visits: 1 });
+    // Another town in the same country is the same visa.
+    expect(await stamped(41.39, 2.17)).toMatchObject({ id: 'country:Spain', visits: 2 });
+    expect(await stamped(-30, 80)).toMatchObject({ id: 'sea:indian-ocean', name: 'Indian Ocean', isOcean: true, visits: 1 });
+    // Land that more than one country claims goes by the name of the area.
+    expect(await stamped(33, 35.75)).toMatchObject({ id: 'land:golan-heights', name: 'Golan Heights', visits: 1 });
+  });
+
+  it('counts visits on one stamp per country, and keeps one sticker per day', async () => {
     const ctx = testCtx('2026-12-24T10:00:00Z');
     const { playerId } = await players.ensure(withCookie(), ctx);
     const { place } = await places.at({ lat: 40.4, lon: -3.7 }, ctx);

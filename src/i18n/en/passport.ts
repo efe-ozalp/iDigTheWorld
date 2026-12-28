@@ -22,13 +22,16 @@ export const passport = {
 
   // Visas
   'passport.visas': 'Visas',
-  'passport.visas.empty.title': 'Room for your first stamp',
-  'passport.visas.empty.text': 'Dig anywhere on Earth. Wherever you surface, the place will be stamped here in ink.',
+  'passport.visas.empty.title': 'Room for your first visa',
+  'passport.visas.empty.text': 'Dig anywhere on Earth. Every country you surface in, and every sea, will stamp its visa here in ink.',
   'passport.visas.loading': 'Finding the rest of your stamps…',
   'passport.visas.behind': 'The rest of your stamps will appear when our records can be reached.',
-  'passport.stamp': '{place}. First visited {date}.',
-  'passport.stamp.again': '{place}. First visited {date}, and more than once since.',
-  'passport.stamp.land': 'surfaced',
+  'passport.stamp': 'Visa: {place}. First visited {date}.',
+  'passport.stamp.again': 'Visa: {place}. First visited {date}, and more than once since.',
+  'passport.stamp.visa': 'visa',
+  'passport.stamp.admitted': 'admitted',
+  'passport.stamp.entry': 'entry',
+  'passport.stamp.arrived': 'arrived',
   'passport.stamp.sea': 'at sea',
 
   // The record page
@@ -38,7 +41,7 @@ export const passport = {
   'passport.record.issued': 'Issued',
   'passport.record.issued.never': 'On your first dig',
   'passport.record.digs': 'Digs',
-  'passport.record.places': 'Places stamped',
+  'passport.record.places': 'Countries and seas',
   'passport.record.stickers': 'Stickers',
 
   // The passport key

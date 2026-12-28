@@ -38,7 +38,7 @@ export function VisaPage({ copy, page, live }: { copy: PassportCopy; page: numbe
       ) : (
         <ol className="passport__stamps" start={from + 1}>
           {stamps.map((stamp) => (
-            <li key={stamp.placeId}>
+            <li key={stamp.id}>
               <PassportStamp stamp={stamp} />
             </li>
           ))}

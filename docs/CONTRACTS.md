@@ -147,11 +147,12 @@ export interface PassportSticker {
   foundAt: Timestamp;
 }
 
-/** One place the explorer has surfaced. */
+/** A visa in the passport: one for each country the explorer has surfaced in, and one for each sea. */
 export interface Stamp {
-  placeId: PlaceId;
+  /** "country:Japan", or the PlaceId of a sea or of land that no single country holds. */
+  id: string;
+  /** The country or the sea, never a town. */
   name: string;
-  country: string;
   isOcean: boolean;
   firstVisit: Day;
   visits: number;
@@ -649,13 +650,12 @@ CREATE INDEX digs_by_day ON digs (day);
 
 CREATE TABLE stamps (
   player_id INTEGER NOT NULL REFERENCES players ON DELETE CASCADE,
-  place_id TEXT NOT NULL,
+  stamp_id TEXT NOT NULL,         -- 'country:Japan', or the place id of a sea or of land no single country holds
+  name TEXT NOT NULL,             -- copied here, so a passport reads the same after `content` is rebuilt
+  is_ocean INTEGER NOT NULL,
   first_day TEXT NOT NULL,
   visits INTEGER NOT NULL DEFAULT 1,
-  name TEXT NOT NULL DEFAULT '',  -- these three are copied here, so a passport reads the same after `content` is rebuilt
-  country TEXT NOT NULL DEFAULT '',
-  is_ocean INTEGER NOT NULL DEFAULT 0,
-  PRIMARY KEY (player_id, place_id)
+  PRIMARY KEY (player_id, stamp_id)
 ) WITHOUT ROWID;
 
 CREATE TABLE stickers (
@@ -771,7 +771,8 @@ interface PlayerModule {
   current(request: Request, ctx: Ctx): Promise<{ playerId: number } | null>;
   /** The same, creating one if needed. Put setCookie on the response when it is set. */
   ensure(request: Request, ctx: Ctx): Promise<{ playerId: number; setCookie?: string }>;
-  addStamp(playerId: number, place: Place, day: Day, ctx: Ctx): Promise<{ stamp: Stamp; isNew: boolean }>;
+  /** Stamps the visa of the country or sea. `at` is where the dig came up, which can lie in a disputed area although the nearest town does not. */
+  addStamp(playerId: number, place: Place, day: Day, ctx: Ctx, at?: LatLon): Promise<{ stamp: Stamp; isNew: boolean }>;
   addDailySticker(playerId: number, found: { day: Day; place: string; image: string; foundAt: Date }, ctx: Ctx): Promise<PassportSticker>;
 }
 
@@ -779,7 +780,7 @@ interface PlayerModule {
 interface PlaceModule {
   at(point: LatLon, ctx: Ctx): Promise<{ place: Place; facts: string[]; thin: boolean }>;
   byId(placeId: PlaceId, ctx: Ctx): Promise<Place | null>;
-  /** Up to 100 at once, for the passport's stamps. Unknown ids are left out. */
+  /** Up to 100 at once. Unknown ids are left out. */
   many(placeIds: PlaceId[], ctx: Ctx): Promise<Map<PlaceId, Place>>;
   nearestCoast(point: LatLon, ctx: Ctx, options?: { wait?: boolean }): Promise<{ place: Place; facts: string[]; thin: boolean; distanceKm: number } | null>;
   /** Text to write from, best first, at most about 3,500 tokens. Fetched once, then stored. */

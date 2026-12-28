@@ -1,6 +1,5 @@
 import { HttpError } from '../../../server/http.js';
 import type { Ctx } from '../../../server/modules.js';
-import { places } from '../../../server/places.js';
 import { toSticker, type StickerRow } from '../../../server/players.js';
 import type { PassportResponse, PassportSticker, Player, PlayerExport, Stamp } from '../../../shared/contracts.js';
 
@@ -16,12 +15,11 @@ interface PlayerRow {
   has_key: number;
 }
 interface StampRow {
-  place_id: string;
+  stamp_id: string;
+  name: string;
+  is_ocean: number;
   first_day: string;
   visits: number;
-  name: string;
-  country: string;
-  is_ocean: number;
 }
 
 const playerQuery = (playerId: number, ctx: Ctx) =>
@@ -34,12 +32,12 @@ const stickersQuery = (playerId: number, ctx: Ctx) =>
   ctx.env.GAME.prepare('SELECT * FROM stickers WHERE player_id = ?1 ORDER BY found_at, sticker_id').bind(playerId);
 
 /** Newest first. `after` is where the last page ended. */
-const stampsQuery = (playerId: number, after: { day: string; placeId: string } | null, count: number, ctx: Ctx) =>
+const stampsQuery = (playerId: number, after: { day: string; id: string } | null, count: number, ctx: Ctx) =>
   ctx.env.GAME.prepare(
-    `SELECT place_id, first_day, visits, name, country, is_ocean FROM stamps
-      WHERE player_id = ?1 AND (?2 IS NULL OR (first_day, place_id) < (?2, ?3))
-      ORDER BY first_day DESC, place_id DESC LIMIT ?4`,
-  ).bind(playerId, after?.day ?? null, after?.placeId ?? null, count);
+    `SELECT stamp_id, name, is_ocean, first_day, visits FROM stamps
+      WHERE player_id = ?1 AND (?2 IS NULL OR (first_day, stamp_id) < (?2, ?3))
+      ORDER BY first_day DESC, stamp_id DESC LIMIT ?4`,
+  ).bind(playerId, after?.day ?? null, after?.id ?? null, count);
 
 /** The passport was deleted between finding out whose it is and reading it. */
 function player(row: PlayerRow | undefined): Player {
@@ -47,41 +45,21 @@ function player(row: PlayerRow | undefined): Player {
   return { since: row.created_day, hasKey: row.has_key === 1, digs: row.digs };
 }
 
-/** "sea:indian-ocean" as "Indian Ocean", for a stamp whose place has no name anywhere. */
-const nameFromId = (id: string): string =>
-  id.startsWith('sea:')
-    ? id.slice(4).replace(/-/g, ' ').replace(/\b[a-z]/g, (letter) => letter.toUpperCase())
-    : 'A place on Earth';
-
-/** Stamps carry their own names. Any that don't are looked up, a hundred at a time. */
-async function toStamps(rows: StampRow[], ctx: Ctx): Promise<Stamp[]> {
-  const nameless = rows.filter((row) => !row.name).map((row) => row.place_id);
-  const found = new Map<string, { name: string; country: string; isOcean: boolean }>();
-  for (let i = 0; i < nameless.length; i += 100) {
-    // A passport without a few names is better than no passport.
-    const some = await places.many(nameless.slice(i, i + 100), ctx).catch(() => null);
-    some?.forEach((place, id) => found.set(id, place));
-  }
-  return rows.map((row) => {
-    const place = found.get(row.place_id);
-    return {
-      placeId: row.place_id,
-      name: row.name || place?.name || nameFromId(row.place_id),
-      country: row.country || place?.country || '',
-      isOcean: row.is_ocean === 1 || (place?.isOcean ?? row.place_id.startsWith('sea:')),
-      firstVisit: row.first_day,
-      visits: row.visits,
-    };
-  });
-}
+const toStamp = (row: StampRow): Stamp => ({
+  id: row.stamp_id,
+  name: row.name,
+  isOcean: row.is_ocean === 1,
+  firstVisit: row.first_day,
+  visits: row.visits,
+});
 
 /** Where a page of stamps ended, as the text the browser sends back to get the next one. */
-const cursorOf = (row: StampRow) => `${row.first_day}~${row.place_id}`;
+const cursorOf = (row: StampRow) => `${row.first_day}~${row.stamp_id}`;
 function readCursor(text: string | null) {
   if (text === null) return null;
   const parts = /^(\d{4}-\d\d-\d\d)~(.{1,120})$/.exec(text);
   if (!parts) throw new HttpError(400, 'bad_request');
-  return { day: parts[1], placeId: parts[2] };
+  return { day: parts[1], id: parts[2] };
 }
 
 export async function readPlayer(playerId: number, ctx: Ctx): Promise<Player> {
@@ -101,7 +79,7 @@ export async function readPassport(playerId: number, cursor: string | null, ctx:
   return {
     player: player(who.results[0] as unknown as PlayerRow | undefined),
     stickers: (stickers.results as unknown as StickerRow[]).map(toSticker),
-    stamps: await toStamps(page, ctx),
+    stamps: page.map(toStamp),
     stampCount: (count.results[0] as { n: number }).n,
     nextStamps: rows.length > PAGE ? cursorOf(page[PAGE - 1]) : null,
   };
@@ -115,10 +93,10 @@ export async function exportPlayer(playerId: number, ctx: Ctx): Promise<PlayerEx
   let after: ReturnType<typeof readCursor> = null;
   for (;;) {
     const { results }: { results: StampRow[] } = await stampsQuery(playerId, after, EXPORT_PAGE, ctx).all<StampRow>();
-    stamps.push(...(await toStamps(results, ctx)));
+    stamps.push(...results.map(toStamp));
     const last = results.at(-1);
     if (!last || results.length < EXPORT_PAGE) break;
-    after = { day: last.first_day, placeId: last.place_id };
+    after = { day: last.first_day, id: last.stamp_id };
   }
   return { exportedAt: ctx.now().toISOString(), player: who, stickers, stamps };
 }

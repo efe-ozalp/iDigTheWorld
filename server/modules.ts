@@ -30,7 +30,8 @@ export interface PlayerModule {
   current(request: Request, ctx: Ctx): Promise<{ playerId: number } | null>;
   /** The same, creating one if needed. Put setCookie on the response when it is set. */
   ensure(request: Request, ctx: Ctx): Promise<{ playerId: number; setCookie?: string }>;
-  addStamp(playerId: number, place: Place, day: Day, ctx: Ctx): Promise<{ stamp: Stamp; isNew: boolean }>;
+  /** Stamps the visa of the country or sea. `at` is where the dig came up, which can lie in a disputed area although the nearest town does not. */
+  addStamp(playerId: number, place: Place, day: Day, ctx: Ctx, at?: LatLon): Promise<{ stamp: Stamp; isNew: boolean }>;
   addDailySticker(playerId: number, found: { day: Day; place: string; image: string; foundAt: Date }, ctx: Ctx): Promise<PassportSticker>;
 }
 
@@ -39,7 +40,7 @@ export interface PlaceModule {
   /** With wait false it answers at once, and fetches the words and picture of a new place after the reply. */
   at(point: LatLon, ctx: Ctx, options?: { wait?: boolean }): Promise<{ place: Place; facts: string[]; thin: boolean }>;
   byId(placeId: PlaceId, ctx: Ctx): Promise<Place | null>;
-  /** Up to 100 at once, for the passport's stamps. Unknown ids are left out. */
+  /** Up to 100 at once. Unknown ids are left out. */
   many(placeIds: PlaceId[], ctx: Ctx): Promise<Map<PlaceId, Place>>;
   nearestCoast(point: LatLon, ctx: Ctx, options?: { wait?: boolean }): Promise<{ place: Place; facts: string[]; thin: boolean; distanceKm: number } | null>;
   /** Text to write from, best first, at most about 3,500 tokens. Fetched once, then stored. */

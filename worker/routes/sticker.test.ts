@@ -136,7 +136,7 @@ describe('POST /api/digs/:digId/surface', () => {
     const visitor = new Visitor();
     const { answer } = await digTo(visitor, { lat: 35.69, lon: 139.69 });
     expect(answer).toEqual({
-      stamp: { placeId: 'gn:1850147', name: 'Tokyo', country: 'Japan', isOcean: false, firstVisit: DAY, visits: 1 },
+      stamp: { id: 'country:Japan', name: 'Japan', isOcean: false, firstVisit: DAY, visits: 1 },
       isNewStamp: true,
       daily: { status: 'missed', distanceKm: 11000, trend: 'first' },
     });
@@ -245,7 +245,7 @@ describe('POST /api/digs/:digId/swim', () => {
       isNewStamp: true,
       daily: { status: 'found', sticker: { place: 'Indian Ocean', day: DAY } },
     });
-    expect(body.stamp.placeId).toBe(body.place.placeId);
+    expect(body.stamp.name).toBe(body.place.country);
     // Both steps go on giving their first answers.
     expect(await json(await visitor.post(`/api/digs/${dig.digId}/swim`))).toEqual(body);
     expect(await json(await visitor.post(`/api/digs/${dig.digId}/surface`))).toEqual(answer);

@@ -67,11 +67,12 @@ export interface PassportSticker {
   foundAt: Timestamp;
 }
 
-/** One place the explorer has surfaced. */
+/** A visa in the passport: one for each country the explorer has surfaced in, and one for each sea. */
 export interface Stamp {
-  placeId: PlaceId;
+  /** "country:Japan", or the PlaceId of a sea or of land that no single country holds. */
+  id: string;
+  /** The country or the sea, never a town. */
   name: string;
-  country: string;
   isOcean: boolean;
   firstVisit: Day;
   visits: number;
