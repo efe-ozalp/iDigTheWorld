@@ -22,7 +22,7 @@ export type CardResult =
   | { kind: 'card'; card: TopicCard | WrittenCard }
   /** The encyclopedia's own words, sent by the server because no card could be written. */
   | { kind: 'encyclopedia'; card: EncyclopediaCard }
-  /** The same, put together here because the server could not be reached. */
+  /** The same, put together here because the server could not be reached or had no words. Empty when there are none here either. */
   | { kind: 'summary'; text: string; url?: string };
 
 /** A little over the longest the server takes to write a card and check it. */
@@ -105,9 +105,7 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /** The stand-in when the server cannot help: the opening of the encyclopedia text. */
 function summaryOf(place: Place, grounding: string): CardResult {
   const text = sentences(grounding || place.summary).slice(0, 3).join(' ');
-  return text
-    ? { kind: 'summary', text, url: place.summaryUrl }
-    : { kind: 'summary', text: `Nothing more has been written about ${place.name} yet.` };
+  return text ? { kind: 'summary', text, url: place.summaryUrl } : { kind: 'summary', text: '' };
 }
 
 const openingsPath = (placeId: string) => `/api/cards?placeId=${encodeURIComponent(placeId)}`;

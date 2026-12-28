@@ -127,6 +127,11 @@ export default function TopicCards({ place, topic, topicName, grounding, prepare
             <p className="topic-plate__next">{t('cards.extractNote', { site: siteName(result.card.source.site) })}</p>
             <ExtractFootnote sources={[result.card.source]} />
           </>
+        ) : !result.text ? (
+          <>
+            <h3 className="topic-plate__title">{place.name}</h3>
+            <p>{t('cards.nothing', { place: place.name })}</p>
+          </>
         ) : (
           <>
             <p className="card-extract__label">{t('cards.extract')}</p>

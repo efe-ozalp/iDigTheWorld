@@ -157,19 +157,20 @@ async function sourcesFor(place: Place, topicPath: string[], ctx: Ctx): Promise<
   }
 }
 
-/** What the encyclopedia itself says, word for word, for when there is no card. */
-async function encyclopedia(place: Place, topicPath: string[], ctx: Ctx): Promise<EncyclopediaCard> {
+/** What the encyclopedia itself says, word for word, for when there is no card. Null when we have none of its words. */
+async function encyclopedia(place: Place, topicPath: string[], ctx: Ctx): Promise<EncyclopediaCard | null> {
   const passage = encyclopediaPassage(topicPath, await sourcesFor(place, topicPath, ctx));
   if (passage) {
     const { title, url, site, lang, licence } = passage.source;
     return { placeId: place.placeId!, topicPath, title, text: passage.text, source: { title, url, site, lang, licence } };
   }
+  // The summary is the encyclopedia's words too, and nobody has read them first either.
+  if (!place.summary || unsafeReason(place.summary)) return null;
   return {
     placeId: place.placeId!,
     topicPath,
     title: place.name,
-    // Also the encyclopedia's words, and nobody has read them first either.
-    text: place.summary && !unsafeReason(place.summary) ? place.summary : `There is nothing to read here about ${place.name} yet.`,
+    text: place.summary,
     source: {
       title: place.name,
       url: place.summaryUrl || `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(place.name)}`,

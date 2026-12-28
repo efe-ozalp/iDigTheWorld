@@ -146,7 +146,8 @@ export interface CardRequest {
 
 export type CardResponse =
   | { card: WrittenCard }
-  | { encyclopedia: EncyclopediaCard; reason: 'budget' | 'unsupported' | 'failed' | 'no_source' };
+  /** The encyclopedia's words, or null when the server has none: the page then shows the summary it already has. */
+  | { encyclopedia: EncyclopediaCard | null; reason: 'budget' | 'unsupported' | 'failed' | 'no_source' };
 
 export interface CardReport {
   cardId: string;
