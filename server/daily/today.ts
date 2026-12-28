@@ -21,7 +21,10 @@ export async function daily(ctx: Ctx): Promise<{ body: DailyResponse; maxAgeSeco
 
   let today = await readyPick(day, ctx);
   if (!today && ctx.env.ENVIRONMENT === 'development') {
-    await fillForDevelopment(ctx);
+    // Finished even if the page is closed or reloaded: a half-made day would block the next try for 20 minutes.
+    const filling = fillForDevelopment(ctx);
+    ctx.waitUntil(filling);
+    await filling;
     today = await readyPick(day, ctx);
   }
   const before = await readyPick(addDays(day, -1), ctx);

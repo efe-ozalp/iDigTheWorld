@@ -84,14 +84,14 @@ These stay in place for now. Before the public launch, each needs an origin and 
 ## To settle before launch
 
 - **Owner:** which countries, if any, can't hold a sticker, for example places at war. The list in `config/sticker.ts` is empty.
-- **Owner:** replacement pictures, listed above.
+- **Owner:** replacement pictures, listed above. Put off until just before the public launch (2026-12-27).
 - **Owner:** what to do about other claimed places. PR #9 lists how each appears today, for example Crimea as Ukraine and Kunashir as Russia.
 - **Owner:** a contact address for Wikimedia (`CONTACT`). Without one it allows 10 requests a minute for the whole world.
 - **Owner:** a legal check of the privacy page, which is a draft.
 - **Lead:** load the full gazetteer (383 MB, 5.2 million rows) into Cloudflare. The loader has only been run locally.
 - **Lead:** browsers keep a place for a day, so taking a photo or text down reaches recent visitors late. Cards already written from a hidden text need the card actions.
 - **Lead:** choosing a spot on the globe with the keyboard. There is no way to do it yet.
-- **Owner:** the domain. Passports belong to the web address they were made on.
+- **Owner:** connect the domain, `idigtheworld.com` (owned since 2026-12-27), before the first public player. Passports belong to the web address they were made on.
 - **Owner:** whether production gets its own Cloudflare account. A Cloudflare token can't be limited to one database, so with one account only settings keep staging away from players' data.
 - **Lead:** three made-up players on one address can still take down about 20 cards an hour. Readers then see the encyclopedia text, and an admin can restore them all in one call.
 - **Lead:** the hint writer looks up the pick's antipode without the decoys the plain hints now use.
@@ -101,5 +101,5 @@ These stay in place for now. Before the public launch, each needs an origin and 
 ## Open questions
 
 - How does Wikimedia count requests that leave from Cloudflare's shared addresses? Tested in migration stage 2.
-- What does a card really cost, and how good is it? Answered by one live run of the evaluation set, about $1.20. Waiting for the owner's yes and a key.
+- What does a card really cost, and how good is it? Answered by one live run of the evaluation set, about $1.20. The owner said yes on 2026-12-27; it waits for the key.
 - Is Haiku 5.5 good enough to check cards as well as write them? The same run answers it.

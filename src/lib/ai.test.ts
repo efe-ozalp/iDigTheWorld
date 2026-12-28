@@ -169,6 +169,7 @@ test('an encyclopedia card is passed on as what it is, and asked for again next 
 test.each([
   ['is not offered', () => json({ error: 'not_offered' }, 409)],
   ['is one too many', () => json({ error: 'rate_limited' }, 429, { 'Retry-After': '600' })],
+  ['finds a server without a word about the place', () => json({ encyclopedia: null, reason: 'no_source' } satisfies CardResponse)],
   ['meets a dead server', () => Promise.reject(new Error('down'))],
   ['is answered with a web page', () => new Response('<!doctype html>', { status: 200 })],
   ['is answered with half a card', () => json({ card: { ...card('history'), facts: ['One.'] } })],
@@ -176,6 +177,11 @@ test.each([
 ])('shows the place’s summary when a request %s', async (_, reply) => {
   answer = reply;
   expect(await ai.getCard(MADRID, ['history'], '')).toEqual({ kind: 'summary', text: MADRID.summary, url: MADRID.summaryUrl });
+});
+
+test('with no words anywhere, it says nothing instead of putting words in the encyclopedia’s mouth', async () => {
+  answer = () => json({ encyclopedia: null, reason: 'no_source' } satisfies CardResponse);
+  expect(await ai.getCard({ ...MADRID, summary: '' }, ['history'], '')).toEqual({ kind: 'summary', text: '' });
 });
 
 test('a place the server never saw makes no request at all', async () => {

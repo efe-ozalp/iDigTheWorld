@@ -23,7 +23,7 @@ All **owner**. Secrets go into the services named here, never into the repo, a P
 |---|---|
 | Cloudflare account | Workers Paid plan, US$5 a month |
 | Cloudflare spending limit | Workers spending limit at US$25 a month to begin with, with a billing alert at half |
-| Domain | Chosen later, but before stage 4. Bought, with its nameservers pointed at Cloudflare. A custom domain for a Worker needs an active Cloudflare zone |
+| Domain | `idigtheworld.com`, owned since 2026-12-27. Its nameservers must point at Cloudflare before stage 4. A custom domain for a Worker needs an active Cloudflare zone |
 | Cloudflare API token | Workers, D1 and R2 edit rights on this one account only |
 | Anthropic API key | One for staging, one for production, each with a monthly limit in the console |
 | GitHub secrets | `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, in protected environments. The Anthropic keys are not kept on GitHub; the owner enters them straight into Cloudflare |
