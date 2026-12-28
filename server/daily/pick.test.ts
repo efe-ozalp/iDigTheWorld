@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { sticker as config } from '../../config/sticker.js';
 import { addDays } from '../http.js';
 import type { Candidate } from '../modules.js';
+import { COUNTRIES } from '../places/countries.js';
 import { choosePlace, secureRandom, type Rules, type Used } from './pick.js';
 
 const CONTINENTS: Record<Candidate['continent'], string[]> = {
@@ -133,6 +134,21 @@ describe('a pool that is too small', () => {
     expect(choosePlace(day, [place('a')], [{ day, placeId: 'a', subregion: '' }])).toBeNull();
     expect(choosePlace(day, [place('a')], [], { tried: new Set(['a']) })).toBeNull();
     expect(choosePlace(day, [], [])).toBeNull();
+  });
+});
+
+describe('places at war', () => {
+  const listed = new Set(Object.values(COUNTRIES).map(([name]) => name));
+
+  it('are spelled as the gazetteer spells them, or they would not be left out', () => {
+    expect(config.excludeCountries.filter((name) => !listed.has(name))).toEqual([]);
+  });
+
+  it('are never picked, and neither is land that more than one country claims', () => {
+    const day = '2026-12-28';
+    for (const country of [...config.excludeCountries, '']) expect(choosePlace(day, [place('a', { country })], []), country).toBeNull();
+    // Open water has no country either, and is fine.
+    expect(choosePlace(day, [place('sea', { country: '', isOcean: true })], [])).not.toBeNull();
   });
 });
 
