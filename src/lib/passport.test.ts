@@ -59,7 +59,7 @@ const MADISON: PassportSticker = {
   id: 'madison', image: '/stickers/madison.png', place: 'Madison', x: 0.75, y: 0.5, tilt: -6, kind: 'collectible', foundAt: '2026-12-24T00:00:00.000Z',
 };
 const DAILY: PassportSticker = { ...MADISON, id: 'daily:2026-12-24', place: 'Nairobi', image: '/api/stickers/a.svg', kind: 'daily', day: '2026-12-24' };
-const stamp = (placeId: string): Stamp => ({ placeId, name: placeId, country: '', isOcean: false, firstVisit: '2026-12-24', visits: 1 });
+const stamp = (id: string): Stamp => ({ id, name: id, isOcean: false, firstVisit: '2026-12-24', visits: 1 });
 const OLD = [{ id: 'madison', image: '/old.png', place: 'Madison', x: 0.2, y: 0.3, tilt: 4 }];
 
 let server: FakeServer;
@@ -166,7 +166,7 @@ describe('the passport in the browser', () => {
 
     app.startNewPassport();
     await app.refreshPassport();
-    expect(app.copy()).toMatchObject({ lost: false, stickers: [], stamps: [{ placeId: 'gn:2' }] });
+    expect(app.copy()).toMatchObject({ lost: false, stickers: [], stamps: [{ id: 'gn:2' }] });
   });
 
   it('sends a permanent sticker again if the server missed it', async () => {

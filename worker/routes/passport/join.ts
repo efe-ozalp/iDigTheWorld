@@ -38,7 +38,7 @@ export async function joinPlayers(from: number, into: number, ctx: Ctx): Promise
       `SELECT (SELECT COUNT(*) FROM stickers WHERE player_id = ?1
                 AND sticker_id NOT IN (SELECT sticker_id FROM stickers WHERE player_id = ?2)) AS stickers,
               (SELECT COUNT(*) FROM stamps WHERE player_id = ?1
-                AND place_id NOT IN (SELECT place_id FROM stamps WHERE player_id = ?2)) AS stamps`,
+                AND stamp_id NOT IN (SELECT stamp_id FROM stamps WHERE player_id = ?2)) AS stamps`,
     ),
     both(
       `UPDATE players SET
@@ -55,7 +55,7 @@ export async function joinPlayers(from: number, into: number, ctx: Ctx): Promise
     both(
       `UPDATE stamps SET first_day = MIN(stamps.first_day, other.first_day), visits = stamps.visits + other.visits
        FROM stamps AS other
-       WHERE stamps.player_id = ?2 AND other.player_id = ?1 AND other.place_id = stamps.place_id`,
+       WHERE stamps.player_id = ?2 AND other.player_id = ?1 AND other.stamp_id = stamps.stamp_id`,
     ),
     both(
       `UPDATE daily_players SET

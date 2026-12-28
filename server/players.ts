@@ -1,9 +1,11 @@
 import { limits as config } from '../config/limits.js';
 import type { PassportSticker } from '../shared/contracts.js';
 import { COLLECTIBLES, isCollectible, restingSpot } from '../shared/passport.js';
+import type { LatLon, Place } from '../shared/types.js';
 import { dayOf, HttpError } from './http.js';
 import { limits } from './limits.js';
 import type { Ctx, PlayerModule } from './modules.js';
+import { disputedAt } from './places/naming.js';
 import { hmac, randomId, secret } from './secrets.js';
 
 /**
@@ -23,6 +25,14 @@ function cookie(request: Request, ctx: Ctx, token: string, seconds: number): str
   // Safari refuses Secure cookies on http://localhost, so a developer's own machine goes without.
   const local = ctx.env.ENVIRONMENT === 'development' && new URL(request.url).protocol === 'http:';
   return `${COOKIE}=${token}; HttpOnly;${local ? '' : ' Secure;'} SameSite=Lax; Path=/; Max-Age=${seconds}`;
+}
+
+/** Whose visa a place gets: its country's, or the sea's. */
+function visaFor(place: Place, at: LatLon): { id: string; name: string } {
+  if (!place.isOcean && place.country) return { id: `country:${place.country}`, name: place.country };
+  // Land that more than one country claims goes by the name of the whole area, not of the village.
+  const area = place.isOcean ? null : disputedAt(at);
+  return { id: area?.placeId ?? place.placeId ?? 'unknown', name: area?.name ?? place.name };
 }
 
 /** Tells the browser to forget its token. */
@@ -138,26 +148,18 @@ export const players: PlayerModule = {
     return { playerId, setCookie };
   },
 
-  async addStamp(playerId, place, day, ctx) {
-    const placeId = place.placeId ?? 'unknown';
+  async addStamp(playerId, place, day, ctx, at = place) {
+    const { id, name } = visaFor(place, at);
     const row = await ctx.env.GAME.prepare(
-      `INSERT INTO stamps (player_id, place_id, first_day, name, country, is_ocean) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
-       ON CONFLICT (player_id, place_id) DO UPDATE SET
-         visits = visits + 1, name = excluded.name, country = excluded.country, is_ocean = excluded.is_ocean
+      `INSERT INTO stamps (player_id, stamp_id, name, is_ocean, first_day) VALUES (?1, ?2, ?3, ?4, ?5)
+       ON CONFLICT (player_id, stamp_id) DO UPDATE SET visits = visits + 1
        RETURNING first_day, visits`,
     )
-      .bind(playerId, placeId, day, place.name, place.country, place.isOcean ? 1 : 0)
+      .bind(playerId, id, name, place.isOcean ? 1 : 0, day)
       .first<{ first_day: string; visits: number }>();
     return {
       isNew: row!.visits === 1,
-      stamp: {
-        placeId,
-        name: place.name,
-        country: place.country,
-        isOcean: place.isOcean,
-        firstVisit: row!.first_day,
-        visits: row!.visits,
-      },
+      stamp: { id, name, isOcean: place.isOcean, firstVisit: row!.first_day, visits: row!.visits },
     };
   },
 

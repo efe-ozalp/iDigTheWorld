@@ -38,7 +38,7 @@ const rowsOf = async (table: string, playerId: number) =>
   (await all<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table} WHERE player_id = ?1`, playerId))[0].n;
 
 const place = (id: string, name = id): Place => ({
-  placeId: id, name, country: 'Testland', isOcean: false, lat: 0, lon: 0, summary: '', photoUrl: '', photoCredit: '',
+  placeId: id, name, country: '', isOcean: false, lat: 0, lon: 0, summary: '', photoUrl: '', photoCredit: '',
 });
 const idOf = async (visitor: Visitor) =>
   (await players.current(new Request('https://idig.test/', { headers: { Cookie: visitor.cookie! } }), testCtx()))!.playerId;
@@ -91,7 +91,7 @@ describe('joining two passports', () => {
     expect(passport).toEqual(await read(owner.visitor));
     expect(passport.stickers.map((s) => s.id).sort()).toEqual(['daily:2026-12-18', 'daily:2026-12-19', 'madison']);
     expect(passport.stickers.find((s) => s.id === 'madison')).toMatchObject({ x: 0.3, y: 0.3, foundAt: '1970-01-01T00:00:05.000Z' });
-    expect(passport.stamps.map((s: Stamp) => [s.placeId, s.firstVisit, s.visits])).toEqual([
+    expect(passport.stamps.map((s: Stamp) => [s.id, s.firstVisit, s.visits])).toEqual([
       ['gn:1', '2026-12-10', 1], ['gn:3', '2026-12-07', 1], ['gn:2', '2026-12-05', 3],
     ]);
     for (const table of await tablesAboutPlayers()) expect(await rowsOf(table, joiner.id), table).toBe(0);
@@ -118,7 +118,7 @@ describe('joining two passports', () => {
     const key = await keyOf(owner.visitor);
     const twice = await Promise.all([join(joiner.visitor, key), join(joiner.visitor, key)]);
     expect(twice.map((response) => response.status)).toEqual([200, 200]);
-    expect((await read(joiner.visitor)).stamps).toMatchObject([{ placeId: 'gn:9', visits: 1 }]);
+    expect((await read(joiner.visitor)).stamps).toMatchObject([{ id: 'gn:9', visits: 1 }]);
   });
 
   it('brings along every device of the passport that joins, and stops its key working', async () => {
@@ -165,7 +165,7 @@ describe('joining two passports', () => {
     expect(answers.some((answer) => answer.status === 200)).toBe(true);
     const passport = await read(a.visitor);
     expect(passport).toEqual(await read(b.visitor));
-    expect(passport.stamps.map((s) => s.placeId)).toEqual(['gn:8', 'gn:7']);
+    expect(passport.stamps.map((s) => s.id)).toEqual(['gn:8', 'gn:7']);
   });
 
   it('leaves a device’s passport alone when the other one has just been deleted', async () => {

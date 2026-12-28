@@ -13,7 +13,7 @@ import { api, type ApiResult } from './api';
 
 /**
  * The passport: every sticker the explorer has peeled off, where each one has
- * been stuck, and a stamp for each place they surfaced.
+ * been stuck, and a visa for each country and sea they surfaced in.
  *
  * The server keeps the real one. This keeps a copy in `localStorage`, so the
  * passport opens at once and works with no connection. Anything done in the
@@ -77,14 +77,16 @@ function parse(key: string): unknown {
 function read(): PassportCopy {
   const saved = parse(KEY);
   if (isObject(saved)) {
-    const stamps = list(saved.stamps).filter((s): s is Stamp => isObject(s) && typeof s.placeId === 'string');
+    const stamps = list(saved.stamps).filter((s): s is Stamp => isObject(s) && typeof s.id === 'string');
+    // Stamps were once for towns. Those are dropped, and the server has them by country.
+    const current = stamps.length === list(saved.stamps).length;
     return {
       ...EMPTY,
       player: isObject(saved.player) ? (saved.player as unknown as Player) : null,
       stickers: list(saved.stickers).filter(isPlaced) as unknown as PassportSticker[],
       stamps,
-      stampCount: Math.max(stamps.length, Number(saved.stampCount) || 0),
-      nextStamps: typeof saved.nextStamps === 'string' ? saved.nextStamps : null,
+      stampCount: current ? Math.max(stamps.length, Number(saved.stampCount) || 0) : 0,
+      nextStamps: current && typeof saved.nextStamps === 'string' ? saved.nextStamps : null,
       unsent: texts(saved.unsent),
       moved: texts(saved.moved),
       lost: saved.lost === true,
@@ -129,8 +131,8 @@ function adopt(answer: PassportResponse): void {
 
   const here = new Map(state.stickers.map((sticker) => [sticker.id, sticker]));
   const kept = state.stickers.filter((sticker) => !theirs.has(sticker.id));
-  const seen = new Set(answer.stamps.map((stamp) => stamp.placeId));
-  const stamps = lost ? [...answer.stamps, ...state.stamps.filter((stamp) => !seen.has(stamp.placeId))] : answer.stamps;
+  const seen = new Set(answer.stamps.map((stamp) => stamp.id));
+  const stamps = lost ? [...answer.stamps, ...state.stamps.filter((stamp) => !seen.has(stamp.id))] : answer.stamps;
   // A permanent sticker can always be sent again, so a missing one mends itself.
   const resend = lost ? [] : missing.map((sticker) => sticker.id);
   set({
