@@ -1,4 +1,4 @@
-import { hints as writtenHints } from '../../ai/hints.js';
+import { hints as writtenHints, STAND_INS } from '../../ai/hints.js';
 import { sticker as rules } from '../../config/sticker.js';
 import type { Day, Hint } from '../../shared/contracts.js';
 import { TOPICS } from '../../shared/types.js';
@@ -305,13 +305,14 @@ export async function rescueToday(ctx: Ctx, from: Suppliers = REAL): Promise<voi
 
 /**
  * On a developer's machine only: gives an empty database a sticker for today,
- * and one for yesterday so that the answer has something to show.
+ * and one for yesterday so that the answer has something to show. The hints are
+ * always stand-ins: real ones take minutes and cost money every day.
  */
 export async function fillForDevelopment(ctx: Ctx): Promise<void> {
   if (ctx.env.ENVIRONMENT !== 'development') return;
   const today = dayOf(ctx.now());
   // One call each, so that trouble with one day never costs the other its sticker.
-  for (const day of [addDays(today, -1), today]) await fillDays([day], () => 'always', REAL, ctx);
+  for (const day of [addDays(today, -1), today]) await fillDays([day], () => 'always', { ...REAL, hints: { write: async () => STAND_INS } }, ctx);
   // The page asks twice in quick succession. The second request waits for the first one's pick.
   for (let i = 0; i < 20 && !(await readyPick(today, ctx)); i++) await new Promise((resolve) => setTimeout(resolve, 250));
 }

@@ -69,7 +69,7 @@ export async function antipodeFacts(place: Place, ctx: Ctx): Promise<AntipodeFac
 }
 
 /** On a developer's machine without a key: texts that give nothing away, so the game can still be played. */
-const STAND_INS: HintSet = [
+export const STAND_INS: HintSet = [
   { level: 1, kind: 'region', text: 'A stand-in hint about the region and its climate.' },
   { level: 2, kind: 'culture', text: 'A stand-in hint about its culture or history.' },
   { level: 3, kind: 'giveaway', text: 'A stand-in hint that nearly gives it away.' },
