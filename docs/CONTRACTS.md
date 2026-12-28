@@ -498,7 +498,7 @@ export const sticker = {
   /** 0 to 100, from article length, sections, photo and languages. */
   minQuality: 60,
   /** Never pick these. For places in crisis, or where a treasure hunt would be in poor taste. */
-  excludeCountries: [] as string[],
+  excludeCountries: ['Russia', 'Ukraine', /* and the others at war: see config/sticker.ts */] as string[],
   excludePlaces: [] as string[],
 } as const;
 

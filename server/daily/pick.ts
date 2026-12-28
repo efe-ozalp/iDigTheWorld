@@ -140,6 +140,8 @@ export function choosePlace(
       !tried.has(place.placeId) &&
       // Skipped by an admin for this very day.
       gapOf(place) > 0 &&
+      // Land without a country is land that more than one claims.
+      (place.isOcean || place.country !== '') &&
       !rules.excludePlaces.includes(place.placeId) &&
       !rules.excludePlaces.includes(place.name) &&
       !rules.excludeCountries.includes(place.country),

@@ -83,7 +83,7 @@ These stay in place for now. Before the public launch, each needs an origin and 
 
 ## To settle before launch
 
-- **Owner:** which countries, if any, can't hold a sticker, for example places at war. The list in `config/sticker.ts` is empty.
+- **Lead:** read the list of countries at war in `config/sticker.ts` again just before launch, and every few months. The owner decided on 2026-12-27 that no sticker is hidden in a country at war or on disputed land.
 - **Owner:** replacement pictures, listed above. Put off until just before the public launch (2026-12-27).
 - **Owner:** what to do about other claimed places. PR #9 lists how each appears today, for example Crimea as Ukraine and Kunashir as Russia.
 - **Owner:** a contact address for Wikimedia (`CONTACT`). Without one it allows 10 requests a minute for the whole world.
